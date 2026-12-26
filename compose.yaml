@@ -1,0 +1,44 @@
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      # Local development only. PostgreSQL has no published host port.
+      POSTGRES_DB: wealth
+      POSTGRES_USER: wealth
+      POSTGRES_PASSWORD: local_only
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "wealth", "-d", "wealth"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    image: wealth-api:local
+    build: .
+    environment:
+      DATABASE_URL: &database_url postgresql+psycopg://wealth:local_only@db:5432/wealth
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["alembic", "upgrade", "head"]
+
+  api:
+    image: wealth-api:local
+    pull_policy: never
+    environment:
+      DATABASE_URL: *database_url
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${API_PORT:-8001}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:

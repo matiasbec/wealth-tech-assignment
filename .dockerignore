@@ -1,0 +1,9 @@
+# Only send the application and its build inputs.
+*
+!pyproject.toml
+!uv.lock
+!src/
+!alembic/
+!alembic.ini
+**/__pycache__/
+**/*.py[cod]
