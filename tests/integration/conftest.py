@@ -8,8 +8,11 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, create_engine, make_url
 from sqlalchemy.orm import Session, sessionmaker
 
-from wealth_api.api.dependencies import client_repository
-from wealth_api.infrastructure.db.repositories import SQLAlchemyClientRepository
+from wealth_api.api.dependencies import client_repository, document_repository
+from wealth_api.infrastructure.db.repositories import (
+    SQLAlchemyClientRepository,
+    SQLAlchemyDocumentRepository,
+)
 from wealth_api.main import app
 
 
@@ -48,13 +51,23 @@ def sessions(test_engine: Engine) -> Iterator[sessionmaker[Session]]:
             transaction.rollback()
 
 
+@pytest.fixture(scope="session")
+def running_api(test_engine: Engine) -> Iterator[TestClient]:
+    with TestClient(app) as client:
+        yield client
+
+
 @pytest.fixture
-def api(sessions: sessionmaker[Session]) -> Iterator[TestClient]:
+def api(
+    sessions: sessionmaker[Session], running_api: TestClient
+) -> Iterator[TestClient]:
     app.dependency_overrides[client_repository] = lambda: SQLAlchemyClientRepository(
         sessions
     )
+    app.dependency_overrides[document_repository] = lambda: (
+        SQLAlchemyDocumentRepository(sessions)
+    )
     try:
-        with TestClient(app) as client:
-            yield client
+        yield running_api
     finally:
-        del app.dependency_overrides[client_repository]
+        app.dependency_overrides.clear()

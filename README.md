@@ -41,6 +41,58 @@ with `{"detail":"Client already exists"}` and leaves the original unchanged.
 Two people with the same full name and shared email would also trigger this rule.
 The UUID remains the client identifier.
 
+## Create and retrieve a document
+
+Use the client ID from the previous response in `POST /clients/{client_id}/documents`.
+Send a JSON object with a title and plain text.
+
+```json
+{
+  "title": "June statement",
+  "content": "Electricity bill for Jane Doe.\nService address: 12 River Road, London."
+}
+```
+
+The API returns **201 Created** with `id`, `client_id`, `title`, `content` and a UTC
+`created_at`. Use the new document ID in `GET /documents/{document_id}` to read
+the same JSON, including the original whitespace. Repeated submissions create
+separate documents. A missing client or document returns **404**.
+
+**Why return the content on creation?** The assignment references the
+`Document` schema for the 201 response. It lists `content` without marking it
+as required. We return the full representation to match that schema and keep
+POST and GET responses consistent. This repeats text the caller already has
+and adds serialization and network costs. If we controlled the contract,
+we could return only `id` and `created_at` with a `Location: /documents/{id}`
+header and let callers fetch the full text on demand.
+
+The limit is **1,000,000 UTF-8 bytes** of decoded content, excluding the title
+and JSON syntax. Larger documents return **413** before inference. Blank fields
+return **422**. An inference failure returns **500** with
+`{"detail":"The document could not be indexed."}` and leaves no partial document.
+
+## Local indexing
+
+The first Docker build needs internet access to fetch the
+[BGE-small-en-v1.5 model and tokenizer](https://huggingface.co/BAAI/bge-small-en-v1.5/tree/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a)
+(about 134 MB, MIT license). The Dockerfile pins the revision and verifies
+both SHA-256 checksums. ONNX Runtime loads the model once per API process
+at startup and runs on CPU. Document indexing works offline.
+
+The encoder targets English. It processes up to 16 passages per batch, each
+with up to 256 content tokens and a 32-token overlap to retain context at
+boundaries. Each passage stores its text, a normalized 384-dimensional
+embedding and a generated English `tsvector` with a GIN index. Keeping the
+original text separately preserves exact reads and costs additional storage.
+
+Inference runs outside the write transaction. PostgreSQL commits the original
+and all passages together before the API returns 201. This makes the write
+synchronous, so latency increases with token count. In one local Docker run
+with a warm model and repeated English prose, 10 KB took 1.0 s, 100 KB took
+5.4 s and 1 MB took 62.5 s (749 passages). These are single observations,
+not service guarantees. For larger files, I would store the original bytes
+in object storage and index asynchronously with a visible processing status.
+
 ## Development checks
 
 Use uv with Python 3.14. The unit tests run without Docker.

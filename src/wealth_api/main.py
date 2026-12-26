@@ -1,8 +1,23 @@
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
+from pathlib import Path
+
 from fastapi import FastAPI
 
 from wealth_api.api.routes import router
+from wealth_api.application.documents import CHUNK_TOKENS, OVERLAP_TOKENS
+from wealth_api.infrastructure.embeddings import BgeEncoder
 
-app = FastAPI(title="Wealth Search API", version="0.1.0")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
+    app.state.encoder = BgeEncoder(
+        Path("model"), chunk_tokens=CHUNK_TOKENS, overlap=OVERLAP_TOKENS
+    )
+    yield
+
+
+app = FastAPI(title="Wealth Search API", version="0.1.0", lifespan=lifespan)
 app.include_router(router)
 
 

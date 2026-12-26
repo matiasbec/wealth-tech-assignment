@@ -1,12 +1,34 @@
 from typing import Annotated
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from wealth_api.api.dependencies import client_repository
-from wealth_api.api.schemas import ClientCreate, ClientResponse
+from wealth_api.api.dependencies import (
+    client_repository,
+    document_encoder,
+    document_repository,
+)
+from wealth_api.api.schemas import (
+    ClientCreate,
+    ClientResponse,
+    DocumentCreate,
+    DocumentResponse,
+)
 from wealth_api.application.clients import create_client
-from wealth_api.application.ports import ClientAlreadyExists, ClientRepository
-from wealth_api.domain.models import Client
+from wealth_api.application.documents import create_document
+from wealth_api.application.exceptions import (
+    ClientAlreadyExists,
+    ClientNotFound,
+    DocumentTooLarge,
+    EmbeddingFailed,
+    EmptyDocument,
+)
+from wealth_api.application.ports import (
+    ClientRepository,
+    DocumentEncoder,
+    DocumentRepository,
+)
+from wealth_api.domain.models import Client, Document
 
 router = APIRouter()
 
@@ -39,3 +61,54 @@ def register_client(
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT, detail="Client already exists"
         ) from exc
+
+
+@router.post(
+    "/clients/{client_id}/documents",
+    status_code=201,
+    response_model=DocumentResponse,
+    responses={
+        404: {"description": "Client not found."},
+        413: {"description": "Document content exceeds 1,000,000 UTF-8 bytes."},
+        500: {"description": "The document could not be indexed."},
+    },
+)
+def register_document(
+    client_id: UUID,
+    body: DocumentCreate,
+    repository: Annotated[DocumentRepository, Depends(document_repository)],
+    encoder: Annotated[DocumentEncoder, Depends(document_encoder)],
+) -> Document:
+    """Store text and index its passages synchronously. Repeated uploads create separate documents."""
+    try:
+        return create_document(
+            repository,
+            encoder,
+            client_id=client_id,
+            title=body.title,
+            content=body.content,
+        )
+    except ClientNotFound as exc:
+        raise HTTPException(404, "Client not found") from exc
+    except DocumentTooLarge as exc:
+        raise HTTPException(413, "Content exceeds 1,000,000 UTF-8 bytes") from exc
+    except EmptyDocument as exc:
+        raise HTTPException(422, "Content must contain searchable text") from exc
+    except EmbeddingFailed as exc:
+        raise HTTPException(500, detail="The document could not be indexed.") from exc
+
+
+@router.get(
+    "/documents/{document_id}",
+    response_model=DocumentResponse,
+    responses={404: {"description": "Document not found."}},
+)
+def get_document(
+    document_id: UUID,
+    repository: Annotated[DocumentRepository, Depends(document_repository)],
+) -> Document:
+    """Return the original title and complete text, preserving line breaks."""
+    document = repository.get(document_id)
+    if document is None:
+        raise HTTPException(404, "Document not found")
+    return document

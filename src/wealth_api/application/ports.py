@@ -1,11 +1,25 @@
+from dataclasses import dataclass
 from typing import Protocol
+from uuid import UUID
 
-from wealth_api.domain.models import Client
-
-
-class ClientAlreadyExists(Exception):
-    """A client with the same normalized name and email already exists."""
+from wealth_api.domain.models import Client, Document
 
 
 class ClientRepository(Protocol):
     def add(self, client: Client) -> None: ...
+
+
+@dataclass(frozen=True)
+class IndexedChunk:
+    content: str
+    embedding: list[float]
+
+
+class DocumentEncoder(Protocol):
+    def encode(self, content: str) -> list[IndexedChunk]: ...
+
+
+class DocumentRepository(Protocol):
+    def client_exists(self, client_id: UUID) -> bool: ...
+    def add(self, document: Document, chunks: list[IndexedChunk]) -> None: ...
+    def get(self, document_id: UUID) -> Document | None: ...

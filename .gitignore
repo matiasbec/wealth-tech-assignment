@@ -17,3 +17,6 @@ dist/
 htmlcov/
 .idea/
 .vscode/
+
+# Local embedding weights and tokenizer
+/model/
