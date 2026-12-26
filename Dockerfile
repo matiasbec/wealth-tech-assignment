@@ -7,7 +7,14 @@ RUN uv sync --locked --no-dev --no-install-project
 COPY src/ src/
 RUN uv sync --locked --no-dev --no-editable
 
-FROM python:3.14-slim
+FROM build AS tests
+RUN uv sync --locked --no-editable
+COPY alembic.ini ./
+COPY alembic/ alembic/
+COPY tests/ tests/
+CMD ["/app/.venv/bin/pytest", "-q"]
+
+FROM python:3.14-slim AS runtime
 WORKDIR /app
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONDONTWRITEBYTECODE=1

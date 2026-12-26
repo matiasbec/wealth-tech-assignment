@@ -3,6 +3,7 @@
 !pyproject.toml
 !uv.lock
 !src/
+!tests/
 !alembic/
 !alembic.ini
 **/__pycache__/
