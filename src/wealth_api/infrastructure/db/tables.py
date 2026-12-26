@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Self
 from uuid import UUID, uuid4
 
 from pgvector.sqlalchemy import VECTOR
@@ -14,6 +15,8 @@ from sqlalchemy import (
 )
 from sqlalchemy.dialects.postgresql import TSVECTOR
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+from wealth_api.domain.models import Client, Document
 
 CLIENT_IDENTITY_INDEX = "uq_clients_identity"
 
@@ -42,6 +45,27 @@ class ClientRow(Base):
         ),
     )
 
+    @classmethod
+    def from_domain(cls, client: Client) -> Self:
+        return cls(
+            id=client.id,
+            first_name=client.first_name,
+            last_name=client.last_name,
+            email=client.email,
+            description=client.description,
+            social_links=list(client.social_links),
+        )
+
+    def to_domain(self) -> Client:
+        return Client(
+            id=self.id,
+            first_name=self.first_name,
+            last_name=self.last_name,
+            email=self.email,
+            description=self.description,
+            social_links=tuple(self.social_links),
+        )
+
 
 DOCUMENT_CLIENT_FK = "fk_documents_client"
 
@@ -56,6 +80,25 @@ class DocumentRow(Base):
     title: Mapped[str] = mapped_column(Text)
     content: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+    @classmethod
+    def from_domain(cls, document: Document) -> Self:
+        return cls(
+            id=document.id,
+            client_id=document.client_id,
+            title=document.title,
+            content=document.content,
+            created_at=document.created_at,
+        )
+
+    def to_domain(self) -> Document:
+        return Document(
+            id=self.id,
+            client_id=self.client_id,
+            title=self.title,
+            content=self.content,
+            created_at=self.created_at,
+        )
 
 
 class DocumentChunkRow(Base):

@@ -1,4 +1,3 @@
-from dataclasses import asdict
 from uuid import UUID
 
 from psycopg.errors import ForeignKeyViolation, UniqueViolation
@@ -23,17 +22,9 @@ class SQLAlchemyClientRepository:
         self.sessions = sessions
 
     def add(self, client: Client) -> None:
-        row = ClientRow(
-            id=client.id,
-            first_name=client.first_name,
-            last_name=client.last_name,
-            email=client.email,
-            description=client.description,
-            social_links=list(client.social_links),
-        )
         try:
             with self.sessions.begin() as session:
-                session.add(row)
+                session.add(ClientRow.from_domain(client))
         except IntegrityError as exc:
             if (
                 isinstance(exc.orig, UniqueViolation)
@@ -57,7 +48,8 @@ class SQLAlchemyDocumentRepository:
     def add(self, document: Document, chunks: list[IndexedChunk]) -> None:
         try:
             with self.sessions.begin() as session:
-                session.execute(insert(DocumentRow), [asdict(document)])
+                session.add(DocumentRow.from_domain(document))
+                session.flush()  # Insert the parent before the bulk chunk insert.
                 session.execute(
                     insert(DocumentChunkRow),
                     [
@@ -82,8 +74,4 @@ class SQLAlchemyDocumentRepository:
     def get(self, document_id: UUID) -> Document | None:
         with self.sessions() as session:
             row = session.get(DocumentRow, document_id)
-            if row is None:
-                return None
-            return Document(
-                row.id, row.client_id, row.title, row.content, row.created_at
-            )
+            return row.to_domain() if row is not None else None
