@@ -1,0 +1,187 @@
+from unittest.mock import patch
+from uuid import UUID
+
+import pytest
+from fastapi.testclient import TestClient
+from scripts.seed import seed
+from sqlalchemy.orm import Session, sessionmaker
+
+from wealth_api.application.ports import IndexedChunk
+from wealth_api.infrastructure.db.search import PostgresDocumentSearchEngine
+from wealth_api.main import app
+
+
+@pytest.fixture
+def owner(api: TestClient) -> str:
+    response = api.post(
+        "/clients",
+        json={
+            "first_name": "Jane",
+            "last_name": "Doe",
+            "email": "jane@example.com",
+            "description": "Pension advice",
+        },
+    )
+    assert response.status_code == 201
+    return str(response.json()["id"])
+
+
+def upload(api: TestClient, owner: str, content: str) -> str:
+    response = api.post(
+        f"/clients/{owner}/documents", json={"title": "Statement", "content": content}
+    )
+    assert response.status_code == 201
+    return str(response.json()["id"])
+
+
+def test_mixed_results_and_document_round_trip(api: TestClient, owner: str) -> None:
+    text = "  Pension contributions for Jos\u00e9.\r\nAnnual review.  "
+    doc = upload(api, owner, text)
+    expected = {
+        "type": "document",
+        "id": doc,
+        "client_id": owner,
+        "title": "Statement",
+        "url": f"/documents/{doc}",
+    }
+    hits = api.get("/search", params={"q": "pension"}).json()
+    assert [h["id"] for h in hits] == [owner, doc]
+    assert hits == api.get("/search", params={"q": "pension", "type": "all"}).json()
+    result = api.get("/search", params={"q": "pension", "type": "document"})
+    assert result.status_code == 200
+    assert result.json() == hits[1:]
+    hit = hits[1]
+    assert "Pension" in hit["snippet"]
+    assert hit == {**expected, "snippet": hit["snippet"]}
+    assert api.get(hit["url"]).json()["content"] == text
+
+
+def test_semantic_search_with_real_model_and_seed(
+    api: TestClient, sessions: sessionmaker[Session]
+) -> None:
+    seed(sessions)
+    engine = PostgresDocumentSearchEngine(sessions)
+    for query, title in [
+        ("address proof", "June utility statement"),
+        ("proof of residence", "June utility statement"),
+        ("income verification", "May payroll statement"),
+    ]:
+        assert engine.search_lexical(query, limit=30) == []
+        hits = api.get("/search", params={"q": query, "type": "document"}).json()
+        assert title in [hit["title"] for hit in hits]
+    assert api.get("/search", params={"q": "chocolate cake"}).json() == []
+    hits = api.get("/search", params={"q": "asset allocation"}).json()
+    docs = [h for h in hits if h["type"] == "document"]
+    assert docs[0]["title"] == "Portfolio review minutes"
+    assert len({d["id"] for d in docs}) == len(docs)
+
+
+def test_lexical_hit_near_end_survives_semantic_cutoff(
+    api: TestClient, owner: str
+) -> None:
+    doc = upload(api, owner, "fund " * 850 + "Distributions to beneficiaries.")
+    with patch.object(
+        app.state.encoder, "encode_query", return_value=[1.0] + [0.0] * 383
+    ):
+        hits = api.get(
+            "/search", params={"q": "beneficiary", "type": "document"}
+        ).json()
+    assert [hit["id"] for hit in hits] == [doc]
+    assert "beneficiaries" in hits[0]["snippet"]
+    assert len(hits[0]["snippet"]) <= 300
+
+
+def test_query_token_limit(api: TestClient) -> None:
+    assert api.get("/search", params={"q": "fund " * 256}).status_code == 200
+    query = "fund " * 257
+    assert api.get("/search", params={"q": query}).status_code == 422
+    assert api.get("/search", params={"q": query, "type": "client"}).status_code == 200
+
+
+def test_query_encoder_failure_preserves_lexical_and_client_matches(
+    api: TestClient, owner: str, caplog: pytest.LogCaptureFixture
+) -> None:
+    doc = upload(api, owner, "Pension contributions for the current year.")
+    with (
+        patch.object(
+            app.state.encoder,
+            "encode_query",
+            side_effect=RuntimeError("sensitive detail"),
+        ),
+        patch.object(PostgresDocumentSearchEngine, "search_semantic") as semantic,
+    ):
+        mixed = api.get("/search", params={"q": "pension"})
+        docs = api.get("/search", params={"q": "pension", "type": "document"})
+        empty = api.get("/search", params={"q": "orchid", "type": "document"})
+        clients = api.get("/search", params={"q": "pension", "type": "client"})
+        semantic.assert_not_called()
+
+    for response in (mixed, docs, empty):
+        assert response.status_code == 200
+        assert response.headers["Search-Degraded"] == "semantic"
+    assert [hit["id"] for hit in mixed.json()] == [owner, doc]
+    assert docs.json() == mixed.json()[1:]
+    assert empty.json() == []
+    assert clients.json() == mixed.json()[:1]
+    assert "Search-Degraded" not in clients.headers
+    assert "using lexical search only" in caplog.text
+    assert "sensitive detail" not in caplog.text
+
+    recovered = api.get("/search", params={"q": "pension"})
+    assert recovered.status_code == 200
+    assert "Search-Degraded" not in recovered.headers
+
+
+def test_weighting_and_shortlist_rescore_whole_documents(
+    api: TestClient, owner: str, sessions: sessionmaker[Session]
+) -> None:
+    def index(*values: float) -> UUID:
+        chunks = [
+            IndexedChunk(f"similarity {s}", [s, (1 - s * s) ** 0.5] + [0.0] * 382)
+            for s in values
+        ]
+        with patch.object(app.state.encoder, "encode", return_value=chunks):
+            return UUID(upload(api, owner, "Test content"))
+
+    # The weak passage lowers 1.0 to 0.9, while negative similarities contribute zero.
+    mixed = index(0.5, 1.0, -1.0)
+    strong = index(0.93, 0.93)
+    index(0.0, -1.0)
+    engine = PostgresDocumentSearchEngine(sessions)
+
+    def ids(k: int | None, threshold: float, limit: int = 30) -> list[UUID]:
+        matches = engine.search_semantic(
+            [1.0] + [0.0] * 383,
+            candidate_chunks=k,
+            exponent=2,
+            threshold=threshold,
+            limit=limit,
+        )
+        for match in matches:
+            if match.id == mixed:
+                assert match.snippet == "similarity 1.0"
+        return [m.id for m in matches]
+
+    assert ids(None, 0.89) == [strong, mixed]
+    assert ids(None, 0.91) == [strong]
+    assert ids(None, 0.89, limit=1) == [strong]
+    assert ids(1, 0.89) == [mixed]
+    assert ids(1, 0.91) == []
+    assert ids(2, 0.89) == [strong, mixed]
+
+
+def test_lexical_search_ranks_distinct_documents_before_limit(
+    api: TestClient, owner: str, sessions: sessionmaker[Session]
+) -> None:
+    def index(*passages: str) -> UUID:
+        chunks = [IndexedChunk(p, [1.0] * 384) for p in passages]
+        with patch.object(app.state.encoder, "encode", return_value=chunks):
+            return UUID(upload(api, owner, " ".join(passages)))
+
+    weak = index("trust")
+    strong = index("trust trust", "trust trust trust", "trust trust")
+    index("unrelated")
+    engine = PostgresDocumentSearchEngine(sessions)
+    hits = engine.search_lexical("trust", limit=2)
+    assert [hit.id for hit in hits] == [strong, weak]
+    assert hits[0].snippet == "trust trust trust"

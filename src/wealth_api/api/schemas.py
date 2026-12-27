@@ -50,14 +50,16 @@ class SearchQuery(BaseModel):
     q: NonBlankText = Field(
         description=(
             "Match client names, full name, email or description, ignoring case. "
-            "Exact matches rank above prefixes, then other substrings."
+            "Exact matches rank above prefixes, then other substrings. "
+            "Document search (up to 256 tokens) combines English full-text "
+            "and semantic rankings of document content using reciprocal rank fusion."
         )
     )
     type: Literal["all", "client", "document"] = Field(
         default="all",
         description=(
-            "Choose 'client' or 'all' (default) to search clients. "
-            "The 'document' option returns 501 until document search is available."
+            "Search clients, documents or both. By default clients appear first, "
+            "followed by independently ranked documents."
         ),
     )
 

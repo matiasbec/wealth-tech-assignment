@@ -50,9 +50,15 @@ Try these queries after seeding clients.
 | [Alexander Wei Chen](http://localhost:8001/search?q=Alexander%20Wei%20Chen&type=client) | A full name with a compound first name |
 | [ESG](http://localhost:8001/search?q=ESG&type=client) | Olivia Bennett via her profile description |
 
-The documents include a residential utility bill, an email address change,
-a payslip and a multi-passage portfolio review. They can be indexed before
-document search is available.
+After the full seed, try these document searches.
+
+| Query | Expected demo results |
+| --- | --- |
+| [utility bill](http://localhost:8001/search?q=utility%20bill&type=document) | June utility statement ranks first |
+| [address proof](http://localhost:8001/search?q=address%20proof&type=document) | Includes June utility statement through semantic similarity |
+| [income verification](http://localhost:8001/search?q=income%20verification&type=document) | Includes May payroll statement |
+| [asset allocation](http://localhost:8001/search?q=asset%20allocation&type=document) | Portfolio review minutes ranks first |
+| [chocolate cake](http://localhost:8001/search?q=chocolate%20cake&type=document) | Empty array |
 
 ## Create a client
 
@@ -107,10 +113,62 @@ first, followed by prefixes and then other substrings. Ties are ordered by
 last name, first name and UUID. The API returns up to 10 clients and uses
 `[]` for no matches. A missing or blank `q` or an unknown `type` returns **422**.
 
-Omitting `type` selects `all`. Currently both `all` and `client` search clients
-only, without calling the encoder. The response contract distinguishes client
-and document hits by `type`. Until document retrieval is implemented,
-`type=document` returns **501**.
+Omitting `type` selects `all`. The response is a single array with up to 10
+clients followed by up to 10 documents. Each group is ranked independently.
+Every hit has a `type` field. Matching a client does not automatically return
+their documents. Use `type=client` to skip document retrieval and inference.
+
+## Search documents
+
+Use [GET /search?q=address%20proof&type=document](http://localhost:8001/search?q=address%20proof&type=document)
+to search document content. Each match includes `id`, `client_id`, `title`,
+a `snippet` of up to 300 characters and a relative `url` for the original
+document. Searches including documents require 1 to 256 BGE query tokens.
+Longer queries return **422** to avoid silently dropping terms.
+
+### When semantic search is unavailable
+
+If the query encoder fails during a request, `type=document` and `type=all`
+still return the usual JSON array with **200 OK** and this response header:
+
+```http
+Search-Degraded: semantic
+```
+
+Document results then come from keyword search alone. Client matches are
+unaffected. Check the header even when the array is empty. For example,
+`address proof` may miss a utility bill that uses different words. Clients
+can warn users and offer a retry. The header is absent during normal searches
+and for `type=client`. The API logs a warning when it falls back.
+
+Invalid queries still return **422**. The fallback does not cover database
+errors, model startup failures or document indexing.
+
+### Document ranking
+
+Two independent searches each return up to 30 distinct documents.
+
+- **Keywords.** PostgreSQL matches all non-stop words within a passage using
+  English `plainto_tsquery` and `@@`. The best `ts_rank_cd` score per document
+  determines its rank. The excerpt comes from that passage.
+- **Meaning.** The local encoder embeds the query as written. pgvector compares
+  it with every passage. For cosine similarity `s` clamped at zero, the document
+  score is `sum(s^3) / sum(s^2)`. Squared weights favor strong passages while
+  allowing other passages to influence the score. Only documents scoring at
+  least 0.50 qualify. The highest-scoring passage supplies the excerpt.
+
+Reciprocal rank fusion adds `1 / (1 + rank)` for each list containing the
+document, starting at rank 1. Ties use the document UUID. A document found
+by both paths appears once with its keyword excerpt. Search runs locally
+without a generative model.
+
+The cutoff is provisional. On the demo data, an email address change outranks
+the utility bill for `address proof`. Short acronyms such as `ESG` can also
+produce unrelated matches. Evaluate these cases on more queries before
+tuning the threshold. Exact vector search scans every passage. An optional
+internal chunk limit can shortlist parent documents, then score all their
+passages. This preserves each candidate's score but can miss relevant
+documents. The limit is disabled by default. No HNSW index is required.
 
 ## Create and retrieve a document
 

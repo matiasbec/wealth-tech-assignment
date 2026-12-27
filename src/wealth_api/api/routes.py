@@ -2,36 +2,41 @@ from dataclasses import asdict
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 
 from wealth_api.api.dependencies import (
     client_repository,
     document_encoder,
     document_repository,
+    document_search_engine,
 )
 from wealth_api.api.schemas import (
     ClientCreate,
     ClientHit,
     ClientResponse,
     DocumentCreate,
+    DocumentHit,
     DocumentResponse,
     SearchHit,
     SearchQuery,
 )
 from wealth_api.application.clients import create_client
-from wealth_api.application.documents import create_document
+from wealth_api.application.documents import CHUNK_TOKENS, create_document
 from wealth_api.application.exceptions import (
     ClientAlreadyExists,
     ClientNotFound,
     DocumentTooLarge,
     EmbeddingFailed,
     EmptyDocument,
+    InvalidSearchQuery,
 )
 from wealth_api.application.ports import (
     ClientRepository,
     DocumentEncoder,
     DocumentRepository,
+    DocumentSearchEngine,
 )
+from wealth_api.application.search import RESULT_LIMIT, search_documents
 from wealth_api.domain.models import Client, Document
 
 router = APIRouter()
@@ -119,14 +124,48 @@ def get_document(
 
 
 @router.get(
-    "/search", responses={501: {"description": "Document search is not available yet."}}
+    "/search",
+    responses={
+        200: {
+            "description": "Ranked matches, possibly empty.",
+            "headers": {
+                "Search-Degraded": {
+                    "description": "Present only when query encoding failed and documents were searched by keyword alone.",
+                    "schema": {"type": "string", "enum": ["semantic"]},
+                }
+            },
+        }
+    },
 )
 def search(
+    response: Response,
     params: Annotated[SearchQuery, Query()],
     repository: Annotated[ClientRepository, Depends(client_repository)],
+    engine: Annotated[DocumentSearchEngine, Depends(document_search_engine)],
+    encoder: Annotated[DocumentEncoder, Depends(document_encoder)],
 ) -> list[SearchHit]:
-    """Return up to 10 clients. Break ties by last name, first name and ID."""
-    if params.type == "document":
-        raise HTTPException(501, "Document search is not available yet")
-    clients = repository.search(params.q, limit=10)
-    return [ClientHit(type="client", **asdict(client)) for client in clients]
+    """Return up to 10 hits per type. Follow a document's URL to read its full text.
+
+    If query encoding fails for `all` or `document`, the API returns **200 OK**
+    with `Search-Degraded: semantic`. Only keywords contribute to document
+    matches. Client search is unaffected. Even an empty array may miss
+    semantically related documents in this mode.
+    """
+    hits: list[SearchHit] = []
+    if params.type != "client":
+        try:
+            result = search_documents(engine, encoder, params.q)
+        except InvalidSearchQuery as exc:
+            raise HTTPException(
+                422, f"Document search requires 1 to {CHUNK_TOKENS} query tokens."
+            ) from exc
+        if result.semantic_unavailable:
+            response.headers["Search-Degraded"] = "semantic"
+        hits.extend(
+            DocumentHit(type="document", **asdict(doc), url=f"/documents/{doc.id}")
+            for doc in result.matches
+        )
+    if params.type != "document":
+        clients = repository.search(params.q, limit=RESULT_LIMIT)
+        return [ClientHit(type="client", **asdict(c)) for c in clients] + hits
+    return hits

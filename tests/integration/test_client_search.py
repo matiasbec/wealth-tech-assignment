@@ -22,7 +22,7 @@ def create_profile(api: TestClient, **changes: str) -> dict[str, object]:
 def test_match_profile_fields_without_inference(api: TestClient, q: str) -> None:
     client = create_profile(api, description="Retirement planning")
     create_profile(api, first_name="Sam", last_name="Lee", email="sam@example.org")
-    with patch.object(app.state.encoder, "encode") as encode:
+    with patch.object(app.state.encoder, "encode_query") as encode:
         response = api.get("/search", params={"q": q, "type": "client"})
         encode.assert_not_called()
     assert response.status_code == 200
@@ -80,23 +80,22 @@ def test_invalid_query(api: TestClient, params: dict[str, str]) -> None:
     assert api.get("/search", params=params).status_code == 422
 
 
-def test_document_scope_is_explicitly_unavailable(api: TestClient) -> None:
-    assert (
-        api.get("/search", params={"q": "bill", "type": "document"}).status_code == 501
-    )
-
-
 def test_search_openapi(api: TestClient) -> None:
     openapi = api.get("/openapi.json").json()
     for hit in ("ClientHit", "DocumentHit"):
         assert "type" in openapi["components"]["schemas"][hit]["required"]
     spec = openapi["paths"]["/search"]["get"]
     fields = {field["name"]: field for field in spec["parameters"]}
+    assert "501" not in spec["responses"]
+    assert "reciprocal rank fusion" in fields["q"]["description"]
     assert fields["q"]["required"]
     assert "prefix" in fields["q"]["description"]
     assert fields["type"]["schema"]["enum"] == ["all", "client", "document"]
     assert fields["type"]["schema"]["default"] == "all"
     assert "client" in fields["type"]["description"]
+    header = spec["responses"]["200"]["headers"]["Search-Degraded"]
+    assert header["schema"]["enum"] == ["semantic"]
+    assert not header.get("required", False)
     schema = spec["responses"]["200"]["content"]["application/json"]["schema"]
     assert schema["type"] == "array"
     assert schema["items"]["discriminator"]["propertyName"] == "type"

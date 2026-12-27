@@ -6,11 +6,13 @@ from wealth_api.application.ports import (
     ClientRepository,
     DocumentEncoder,
     DocumentRepository,
+    DocumentSearchEngine,
 )
 from wealth_api.infrastructure.db.repositories import (
     SQLAlchemyClientRepository,
     SQLAlchemyDocumentRepository,
 )
+from wealth_api.infrastructure.db.search import PostgresDocumentSearchEngine
 from wealth_api.infrastructure.db.session import session_factory
 
 
@@ -24,3 +26,7 @@ def document_repository() -> DocumentRepository:
 
 def document_encoder(request: Request) -> DocumentEncoder:
     return cast(DocumentEncoder, request.app.state.encoder)
+
+
+def document_search_engine() -> DocumentSearchEngine:
+    return PostgresDocumentSearchEngine(session_factory())

@@ -18,9 +18,34 @@ class IndexedChunk:
 
 class DocumentEncoder(Protocol):
     def encode(self, content: str) -> list[IndexedChunk]: ...
+    def encode_query(self, query: str) -> list[float]: ...
 
 
 class DocumentRepository(Protocol):
     def client_exists(self, client_id: UUID) -> bool: ...
     def add(self, document: Document, chunks: list[IndexedChunk]) -> None: ...
     def get(self, document_id: UUID) -> Document | None: ...
+
+
+@dataclass(frozen=True)
+class DocumentMatch:
+    id: UUID
+    client_id: UUID
+    title: str
+    snippet: str
+
+
+class DocumentSearchEngine(Protocol):
+    """Each path returns distinct documents in descending relevance order."""
+
+    def search_lexical(self, query: str, *, limit: int) -> list[DocumentMatch]: ...
+
+    def search_semantic(
+        self,
+        embedding: list[float],
+        *,
+        candidate_chunks: int | None,
+        exponent: int,
+        threshold: float,
+        limit: int,
+    ) -> list[DocumentMatch]: ...

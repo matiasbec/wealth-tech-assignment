@@ -16,3 +16,7 @@ class DocumentTooLarge(Exception):
 
 class EmptyDocument(Exception):
     pass
+
+
+class InvalidSearchQuery(Exception):
+    pass

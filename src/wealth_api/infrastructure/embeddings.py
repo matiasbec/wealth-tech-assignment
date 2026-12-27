@@ -5,6 +5,7 @@ import numpy as np
 import onnxruntime as ort  # type: ignore[import-untyped]
 from tokenizers import Encoding, Tokenizer
 
+from wealth_api.application.exceptions import InvalidSearchQuery
 from wealth_api.application.ports import IndexedChunk
 
 BATCH_SIZE = 16
@@ -22,6 +23,12 @@ class BgeEncoder:
         self.session = ort.InferenceSession(
             str(directory / "model.onnx"), providers=["CPUExecutionProvider"]
         )
+
+    def encode_query(self, query: str) -> list[float]:
+        window = self.tokenizer.encode(query)
+        if window.overflowing or len(window.ids) <= 2:
+            raise InvalidSearchQuery
+        return self._embed((window,))[0]
 
     def encode(self, content: str) -> list[IndexedChunk]:
         # Keep every overflow window. The offsets refer to the original text.

@@ -8,11 +8,16 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, create_engine, make_url
 from sqlalchemy.orm import Session, sessionmaker
 
-from wealth_api.api.dependencies import client_repository, document_repository
+from wealth_api.api.dependencies import (
+    client_repository,
+    document_repository,
+    document_search_engine,
+)
 from wealth_api.infrastructure.db.repositories import (
     SQLAlchemyClientRepository,
     SQLAlchemyDocumentRepository,
 )
+from wealth_api.infrastructure.db.search import PostgresDocumentSearchEngine
 from wealth_api.main import app
 
 
@@ -66,6 +71,9 @@ def api(
     )
     app.dependency_overrides[document_repository] = lambda: (
         SQLAlchemyDocumentRepository(sessions)
+    )
+    app.dependency_overrides[document_search_engine] = lambda: (
+        PostgresDocumentSearchEngine(sessions)
     )
     try:
         yield running_api
