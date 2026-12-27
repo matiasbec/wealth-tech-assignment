@@ -1,7 +1,8 @@
+from dataclasses import asdict
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from wealth_api.api.dependencies import (
     client_repository,
@@ -10,9 +11,12 @@ from wealth_api.api.dependencies import (
 )
 from wealth_api.api.schemas import (
     ClientCreate,
+    ClientHit,
     ClientResponse,
     DocumentCreate,
     DocumentResponse,
+    SearchHit,
+    SearchQuery,
 )
 from wealth_api.application.clients import create_client
 from wealth_api.application.documents import create_document
@@ -112,3 +116,17 @@ def get_document(
     if document is None:
         raise HTTPException(404, "Document not found")
     return document
+
+
+@router.get(
+    "/search", responses={501: {"description": "Document search is not available yet."}}
+)
+def search(
+    params: Annotated[SearchQuery, Query()],
+    repository: Annotated[ClientRepository, Depends(client_repository)],
+) -> list[SearchHit]:
+    """Return up to 10 clients. Break ties by last name, first name and ID."""
+    if params.type == "document":
+        raise HTTPException(501, "Document search is not available yet")
+    clients = repository.search(params.q, limit=10)
+    return [ClientHit(type="client", **asdict(client)) for client in clients]

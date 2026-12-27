@@ -41,6 +41,41 @@ with `{"detail":"Client already exists"}` and leaves the original unchanged.
 Two people with the same full name and shared email would also trigger this rule.
 The UUID remains the client identifier.
 
+## Search clients
+
+After creating Jane, try [GET /search?q=EXAMPLE&type=client](http://localhost:8001/search?q=EXAMPLE&type=client).
+A fresh database with that one client returns **200 OK** and an array like this
+(the ID is generated on creation).
+
+```json
+[
+  {
+    "type": "client",
+    "id": "4664b412-3ab4-4a3d-9265-d7a178aeb904",
+    "first_name": "Jane",
+    "last_name": "Doe",
+    "email": "jane@example.com",
+    "description": null,
+    "social_links": []
+  }
+]
+```
+
+`q` matches first name, last name, full name (first and last joined by a
+space), email or description. Surrounding query whitespace and case are
+ignored. PostgreSQL's `strpos` treats `%` and `_` literally. This keeps the
+query simple for a small dataset, at the cost of scanning client records.
+
+Each client appears once, ranked by its best match. Exact matches come
+first, followed by prefixes and then other substrings. Ties are ordered by
+last name, first name and UUID. The API returns up to 10 clients and uses
+`[]` for no matches. A missing or blank `q` or an unknown `type` returns **422**.
+
+Omitting `type` selects `all`. Currently both `all` and `client` search clients
+only, without calling the encoder. The response contract distinguishes client
+and document hits by `type`. Until document retrieval is implemented,
+`type=document` returns **501**.
+
 ## Create and retrieve a document
 
 Use the client ID from the previous response in `POST /clients/{client_id}/documents`.

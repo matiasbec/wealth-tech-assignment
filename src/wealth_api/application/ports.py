@@ -7,6 +7,7 @@ from wealth_api.domain.models import Client, Document
 
 class ClientRepository(Protocol):
     def add(self, client: Client) -> None: ...
+    def search(self, query: str, *, limit: int) -> list[Client]: ...
 
 
 @dataclass(frozen=True)

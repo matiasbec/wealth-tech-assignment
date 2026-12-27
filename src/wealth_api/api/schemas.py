@@ -1,17 +1,19 @@
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import AfterValidator, BaseModel, EmailStr, Field, StringConstraints
 
 # PostgreSQL text fields cannot store the NUL character.
 TextValue = Annotated[str, StringConstraints(pattern=r"^[^\u0000]*$")]
-Name = Annotated[TextValue, StringConstraints(strip_whitespace=True, min_length=1)]
+NonBlankText = Annotated[
+    TextValue, StringConstraints(strip_whitespace=True, min_length=1)
+]
 
 
 class ClientCreate(BaseModel):
-    first_name: Name
-    last_name: Name
+    first_name: NonBlankText
+    last_name: NonBlankText
     email: EmailStr
     description: TextValue | None = None
     social_links: tuple[TextValue, ...] = ()
@@ -42,3 +44,35 @@ class DocumentResponse(DocumentCreate):
     id: UUID
     client_id: UUID
     created_at: datetime
+
+
+class SearchQuery(BaseModel):
+    q: NonBlankText = Field(
+        description=(
+            "Match client names, full name, email or description, ignoring case. "
+            "Exact matches rank above prefixes, then other substrings."
+        )
+    )
+    type: Literal["all", "client", "document"] = Field(
+        default="all",
+        description=(
+            "Choose 'client' or 'all' (default) to search clients. "
+            "The 'document' option returns 501 until document search is available."
+        ),
+    )
+
+
+class ClientHit(ClientResponse):
+    type: Literal["client"]
+
+
+class DocumentHit(BaseModel):
+    type: Literal["document"]
+    id: UUID
+    client_id: UUID
+    title: str
+    snippet: str
+    url: str
+
+
+SearchHit = Annotated[ClientHit | DocumentHit, Field(discriminator="type")]

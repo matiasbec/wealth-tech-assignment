@@ -1,7 +1,7 @@
 from uuid import UUID
 
 from psycopg.errors import ForeignKeyViolation, UniqueViolation
-from sqlalchemy import insert, select
+from sqlalchemy import case, func, insert, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -32,6 +32,33 @@ class SQLAlchemyClientRepository:
             ):
                 raise ClientAlreadyExists from exc
             raise
+
+    def search(self, query: str, *, limit: int) -> list[Client]:
+        first = func.lower(ClientRow.first_name)
+        last = func.lower(ClientRow.last_name)
+        fields = (
+            first,
+            last,
+            first + " " + last,
+            func.lower(ClientRow.email),
+            func.lower(ClientRow.description),
+        )
+        term = func.lower(query)
+        # strpos treats user input literally, including SQL wildcard characters.
+        positions = [func.strpos(field, term) for field in fields]
+        rank = case(
+            (or_(*(field == term for field in fields)), 0),
+            (or_(*(position == 1 for position in positions)), 1),
+            else_=2,
+        )
+        statement = (
+            select(ClientRow)
+            .where(or_(*(position > 0 for position in positions)))
+            .order_by(rank, last, first, ClientRow.id)
+            .limit(limit)
+        )
+        with self.sessions() as session:
+            return [row.to_domain() for row in session.scalars(statement)]
 
 
 class SQLAlchemyDocumentRepository:
