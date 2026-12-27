@@ -18,6 +18,42 @@ The migration container should exit with code 0. No API key or environment file 
 To change the host port, copy `.env.example` to `.env` and set `API_PORT`.
 Run `docker compose down` to stop the services and keep the database volume.
 
+## Optional demo data
+
+After the first build, run either command from a second terminal. Normal
+startup leaves the database unchanged apart from schema migrations.
+
+```sh
+# Add 12 fictional clients with email addresses and profile descriptions.
+docker compose run --rm seed --clients-only
+
+# Add any missing demo clients and their 24 documents, including embeddings.
+docker compose run --rm seed
+```
+
+The [demo dataset](scripts/data/clients.json) groups each client's documents
+with their profile. The loader uses the same validation and creation logic as
+the API. It matches clients by first name, last name and email, ignoring case
+and surrounding spaces. For matching demo profiles, the loader fills empty
+social links with fictional URLs. It skips profiles with a different description
+or conflicting non-empty links. Search returns social links but does not match
+against them. Document titles are unique within each demo profile. Running
+the command again skips existing titles without recomputing embeddings.
+Regular API uploads still allow duplicates.
+
+Try these queries after seeding clients.
+
+| Query | Expected demo results |
+| --- | --- |
+| [NevisWealth](http://localhost:8001/search?q=NevisWealth&type=client) | John Doe via `john.doe@neviswealth.com` |
+| [smith.household@example.com](http://localhost:8001/search?q=smith.household%40example.com&type=client) | Daniel and Emma Smith share an inbox |
+| [Alexander Wei Chen](http://localhost:8001/search?q=Alexander%20Wei%20Chen&type=client) | A full name with a compound first name |
+| [ESG](http://localhost:8001/search?q=ESG&type=client) | Olivia Bennett via her profile description |
+
+The documents include a residential utility bill, an email address change,
+a payslip and a multi-passage portfolio review. They can be indexed before
+document search is available.
+
 ## Create a client
 
 Send a JSON body to [POST /clients](http://localhost:8001/docs) using Swagger UI.

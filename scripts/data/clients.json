@@ -1,0 +1,208 @@
+[
+  {
+    "first_name": "John",
+    "last_name": "Doe",
+    "email": "john.doe@neviswealth.com",
+    "description": "Technology entrepreneur with a high risk tolerance. Planning for a partial sale of his software company.",
+    "social_links": [
+      "https://network.example.com/in/john-doe",
+      "https://social.example.org/@johndoe"
+    ],
+    "documents": [
+      {
+        "title": "June utility statement",
+        "content": "Northbank Energy | Residential electricity account\nBill issued 8 June 2026 to John Doe, 14 Alder Walk, York, YO1 0XX.\nThis utility bill covers electricity supplied to the customer's home during May. The meter recorded 246 kWh and the total charge was GBP 81.60. The name and street address on this statement match the household record."
+      },
+      {
+        "title": "Founder share sale",
+        "content": "The buyer acquired a minority stake in John Doe's software business. The completion statement records GBP 350,000 in proceeds from the sale of ordinary shares. The solicitor transferred the funds from the client account into John's personal account on 3 April. The remaining shares are subject to a two-year lock-up."
+      }
+    ]
+  },
+  {
+    "first_name": "Jane",
+    "last_name": "Doe",
+    "email": "jane.doe@example.com",
+    "description": "Conservative investor preparing for retirement. Interested in a predictable monthly income.",
+    "documents": [
+      {
+        "title": "Annual pension forecast",
+        "content": "The workplace pension statement estimates an annual payment of GBP 18,600 if Jane retires at age 67. Moving the retirement date forward by two years reduces the projected benefit. The figures exclude the state pension. The administrator will prepare an updated forecast using her latest working hours."
+      },
+      {
+        "title": "Contact preferences",
+        "content": "Jane asked to update the email address used for account notifications. Statements should be delivered to the secure portal, with an email alert when a new message is available. Her telephone number remains unchanged."
+      }
+    ]
+  },
+  {
+    "first_name": "William",
+    "last_name": "Thompson",
+    "email": "william.thompson@example.com",
+    "description": "Retired executive focused on capital preservation and regular withdrawals.",
+    "documents": [
+      {
+        "title": "Quarterly withdrawal record",
+        "content": "Between January and March, William withdrew GBP 1,800 each month to cover household spending. The payments came from the cash reserve. Coupon payments from government bonds replenished the reserve in February."
+      },
+      {
+        "title": "Portfolio review minutes",
+        "content": "The annual review took place in March. William brought the last four account statements and a list of questions about the reporting period. He asked to see the balance at the beginning of each quarter and the cash movements during that quarter. The adviser agreed to show deposits and withdrawals separately in the next report.\n\nThe first part of the meeting covered the family budget. Spending on travel was higher last summer because two family members visited from overseas. The household also replaced an old heating system. William expects both expenses to be lower this year. He will send the revised figures after checking them with his partner.\n\nThe second part covered the reporting calendar. William prefers a printed copy of the year end report and a shorter electronic statement for the remaining periods. He would like the annual meeting to take place in March each year. The assistant will send the invitation several weeks in advance and include time for questions about changes in the statement format.\n\nThe adviser reviewed the list of accounts and confirmed that two older entries referred to the same fund under different names. The administrative team will retain the earlier entry in the archive and show only the current name on the next report. A copy of the fund manager's letter was placed in the client file.\n\nAppendix A. Holdings at the end of the quarter\nThe portfolio allocation was 55 percent UK government bonds, 25 percent global equities, 15 percent cash and 5 percent short duration corporate debt. Equity exposure rose by three percentage points during the quarter. William requested a comparison of the current asset mix against the previous year."
+      }
+    ]
+  },
+  {
+    "first_name": "Charlotte",
+    "last_name": "Williams",
+    "email": "charlotte.williams@example.com",
+    "description": "Real estate investor managing rental properties and mortgage repayments.",
+    "documents": [
+      {
+        "title": "Mortgage statement",
+        "content": "The outstanding balance on the residential mortgage is GBP 182,400. The lender received twelve monthly repayments on time. The fixed interest period ends next April. A fee applies if the loan is repaid before the end of that period."
+      },
+      {
+        "title": "Property manager ledger",
+        "content": "Two tenants paid monthly rent for the flats on Rowan Street. The letting agent deducted maintenance costs and a management fee before remitting the remaining rental income to Charlotte. One property was vacant in February."
+      }
+    ]
+  },
+  {
+    "first_name": "James",
+    "last_name": "Wilson",
+    "email": "james.wilson@example.com",
+    "description": "Business owner reviewing tax efficiency and succession plans for a family firm.",
+    "documents": [
+      {
+        "title": "Personal tax return",
+        "content": "The self assessment return records director fees, dividend payments and interest received on deposits for the tax year. The accountant reconciled the dividend vouchers against the company accounts and filed the return in January."
+      },
+      {
+        "title": "Board resolution",
+        "content": "The directors of the family business approved a succession arrangement. Over three years James will transfer voting rights to the incoming management team. Ownership of the premises will remain with the founders until a separate agreement is signed."
+      }
+    ]
+  },
+  {
+    "first_name": "Sophia",
+    "last_name": "Patel",
+    "email": "sophia.patel@example.com",
+    "description": "Early-career engineer building long-term savings with monthly contributions.",
+    "social_links": [
+      "https://network.example.com/in/sophia-patel"
+    ],
+    "documents": [
+      {
+        "title": "May payroll statement",
+        "content": "Payslip for Sophia Patel | May 2026\nEmployer: Linden Design Studio. Gross monthly salary GBP 4,200. Payroll deductions GBP 970. Net pay GBP 3,230. The employer deposited these wages into the employee's bank account on 29 May. The amount excludes any annual bonus."
+      },
+      {
+        "title": "Savings instruction",
+        "content": "Sophia arranged a standing order for GBP 450 on the second day of each month. The money moves from her current account to her investment account. She plans to review the contribution amount in September."
+      }
+    ]
+  },
+  {
+    "first_name": "Alexander Wei",
+    "last_name": "Chen",
+    "email": "alexander.chen@example.com",
+    "description": "International investor with assets in London and Singapore and exposure to multiple currencies.",
+    "documents": [
+      {
+        "title": "Passport verification",
+        "content": "The reviewer inspected an original passport presented by Alexander Wei Chen. The photograph and full legal name matched the applicant. The travel document was in date and the issuing authority was recorded. No passport number is included in this demonstration file."
+      },
+      {
+        "title": "Foreign currency statement",
+        "content": "The bank statement lists sterling deposits, a transfer to Singapore and two conversions from US dollars. Exchange rates and transaction charges appear on separate lines. The closing cash balances are reported in each account's original currency."
+      }
+    ]
+  },
+  {
+    "first_name": "Olivia",
+    "last_name": "Bennett",
+    "email": "olivia.bennett@example.com",
+    "description": "Sustainable investing and ESG screening are priorities for her family portfolio.",
+    "social_links": [
+      "https://social.example.org/@oliviabennett"
+    ],
+    "documents": [
+      {
+        "title": "Investment preferences",
+        "content": "Olivia requested that future fund reviews include carbon emissions, labour standards and board independence. She prefers managers that publish voting records and excludes companies whose primary activity is coal extraction."
+      },
+      {
+        "title": "Fund manager report",
+        "content": "The investment manager voted on shareholder resolutions concerning executive remuneration and board oversight. The annual stewardship report lists each vote and the outcome of discussions with company directors."
+      }
+    ]
+  },
+  {
+    "first_name": "Daniel",
+    "last_name": "Smith",
+    "email": "smith.household@example.com",
+    "description": "Pension consolidation after a change of employer. Shares a household inbox with Emma.",
+    "documents": [
+      {
+        "title": "Transfer request",
+        "content": "Daniel has two deferred workplace pensions from previous employers. He requested transfer values for both plans and a comparison of annual administration charges before combining them in a single retirement account."
+      },
+      {
+        "title": "Benefits schedule",
+        "content": "The older company scheme includes a guaranteed survivor benefit. The administrator has been asked to confirm whether the benefit would be lost if the member moved the balance to another provider."
+      }
+    ]
+  },
+  {
+    "first_name": "Emma",
+    "last_name": "Smith",
+    "email": "smith.household@example.com",
+    "description": "First-time investor with low risk tolerance. Saving for a home deposit.",
+    "documents": [
+      {
+        "title": "Investor questionnaire",
+        "content": "Emma completed the investment risk questionnaire. She would be uncomfortable with a large fall in the value of her savings and expects to need most of the balance within three years. Her stated willingness to accept losses is low."
+      },
+      {
+        "title": "Home purchase notes",
+        "content": "A first home purchase is planned for next spring. Emma has set aside a deposit of GBP 28,000. The solicitor has provided a separate estimate for legal fees, moving costs and a building survey."
+      }
+    ]
+  },
+  {
+    "first_name": "Isabella",
+    "last_name": "Rossi",
+    "email": "isabella.rossi@example.com",
+    "description": "Self-employed consultant with irregular earnings and a need for flexible cash reserves.",
+    "social_links": [
+      "https://network.example.com/in/isabella-rossi",
+      "https://portfolio.example.com/isabella-rossi"
+    ],
+    "documents": [
+      {
+        "title": "Consulting invoices",
+        "content": "Isabella issued three invoices for consulting services in April. Two customers settled within thirty days. A third payment arrived in June. The attached ledger records each fee separately from reimbursed travel expenses."
+      },
+      {
+        "title": "Business account statement",
+        "content": "The current account statement shows an opening balance of GBP 6,400, incoming client payments of GBP 3,800 and business expenses of GBP 1,100. The closing balance is GBP 9,100. The bookkeeper reconciled all transactions with receipts."
+      }
+    ]
+  },
+  {
+    "first_name": "Henry José",
+    "last_name": "Davies",
+    "email": "henry.davies@example.com",
+    "description": "Estate planning after an inheritance. Wants to support his grandchildren's education.",
+    "documents": [
+      {
+        "title": "Executor's letter",
+        "content": "The executor confirmed that Henry received a distribution of GBP 120,000 from his late aunt's estate. The inheritance was paid after probate was granted and the estate's outstanding expenses were settled. The executor enclosed a statement tracing the funds from the sale of the family home."
+      },
+      {
+        "title": "Education planning notes",
+        "content": "Henry plans to provide support for two grandchildren when they begin university. The family discussed tuition fees, living expenses and the timing of each gift. The adviser will prepare a schedule showing the expected payment dates."
+      }
+    ]
+  }
+]
