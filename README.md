@@ -467,6 +467,14 @@ retries in either mode. A document within the upload limit can still
 exceed the provider's context window. The API sends the full text without
 truncation and reports provider failures through the stream.
 
+### Evaluate document summaries
+
+Replay [16 synthetic Luna responses](docs/summary-evaluation.md) locally
+with `uv run --locked python -m scripts.evaluate_summaries`. No API key
+or database is needed. The report compares fact coverage, compression,
+stream latency and token usage. It also documents an unlabelled calculation
+and an ambiguous funding claim. Live capture is a separate paid opt-in.
+
 ## Local indexing
 
 The first Docker build needs internet access to fetch the
