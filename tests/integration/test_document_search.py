@@ -56,6 +56,78 @@ def test_mixed_results_and_document_round_trip(api: TestClient, owner: str) -> N
     assert api.get(hit["url"]).json()["content"] == text
 
 
+@pytest.mark.parametrize("scope", [None, "all", "client"])
+def test_client_filter_requires_document_search(
+    api: TestClient, owner: str, scope: str | None
+) -> None:
+    params = {"q": "pension", "client_id": owner}
+    if scope is not None:
+        params["type"] = scope
+    with patch.object(app.state.encoder, "encode_query") as encode:
+        response = api.get("/search", params=params)
+        encode.assert_not_called()
+    assert response.status_code == 422
+    assert "client_id requires type=document" in response.json()["detail"][0]["msg"]
+
+
+def test_unknown_and_invalid_client_filters(api: TestClient, owner: str) -> None:
+    upload(api, owner, "Pension contributions")
+    params = {"q": "pension", "type": "document"}
+    unknown = api.get("/search", params={**params, "client_id": str(UUID(int=0))})
+    assert unknown.status_code == 200
+    assert unknown.json() == []
+    for value in ("", "not-a-uuid"):
+        response = api.get("/search", params={**params, "client_id": value})
+        assert response.status_code == 422
+
+
+def test_client_filter_precedes_candidate_limits_and_survives_fallback(
+    api: TestClient, owner: str, sessions: sessionmaker[Session]
+) -> None:
+    # A shared email must not expand the scope beyond the selected UUID.
+    other = api.post(
+        "/clients",
+        json={"first_name": "John", "last_name": "Doe", "email": "jane@example.com"},
+    ).json()["id"]
+
+    def index(client: str, text: str, similarity: float) -> str:
+        vector = [similarity, (1 - similarity**2) ** 0.5] + [0.0] * 382
+        with patch.object(
+            app.state.encoder, "encode", return_value=[IndexedChunk(text, vector)]
+        ):
+            return upload(api, client, text)
+
+    lexical = index(owner, "pension", 0.0)
+    semantic = index(owner, "retirement", 0.8)
+    # Stronger hits from a different client would exhaust both global lists.
+    for _ in range(30):
+        index(other, "pension pension pension", 1.0)
+
+    query = [1.0] + [0.0] * 383
+    params = {"q": "pension", "type": "document", "client_id": owner}
+    with patch.object(app.state.encoder, "encode_query", return_value=query):
+        response = api.get("/search", params=params)
+    assert response.status_code == 200
+    assert sorted(hit["id"] for hit in response.json()) == sorted([lexical, semantic])
+    assert all(hit["client_id"] == owner for hit in response.json())
+
+    shortlist = PostgresDocumentSearchEngine(sessions).search_semantic(
+        query,
+        client_id=UUID(owner),
+        candidate_chunks=1,
+        pooling="max",
+        threshold=0.55,
+        limit=1,
+    )
+    assert [hit.id for hit in shortlist] == [UUID(semantic)]
+
+    with patch.object(app.state.encoder, "encode_query", side_effect=RuntimeError):
+        degraded = api.get("/search", params=params)
+    assert degraded.status_code == 200
+    assert degraded.headers["Search-Degraded"] == "semantic"
+    assert [hit["id"] for hit in degraded.json()] == [lexical]
+
+
 def test_semantic_search_with_real_model_and_baseline_seed(
     api: TestClient, sessions: sessionmaker[Session]
 ) -> None:

@@ -1,8 +1,15 @@
 from datetime import datetime
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 from uuid import UUID
 
-from pydantic import AfterValidator, BaseModel, EmailStr, Field, StringConstraints
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    EmailStr,
+    Field,
+    StringConstraints,
+    model_validator,
+)
 
 # PostgreSQL text fields cannot store the NUL character.
 TextValue = Annotated[str, StringConstraints(pattern=r"^[^\u0000]*$")]
@@ -63,6 +70,16 @@ class SearchQuery(BaseModel):
             "followed by independently ranked documents."
         ),
     )
+    client_id: UUID | None = Field(
+        default=None,
+        description="Restrict results to one client's documents. Requires type=document.",
+    )
+
+    @model_validator(mode="after")
+    def validate_client_filter(self) -> Self:
+        if self.client_id is not None and self.type != "document":
+            raise ValueError("client_id requires type=document")
+        return self
 
 
 class ClientHit(ClientResponse):

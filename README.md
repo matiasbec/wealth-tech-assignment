@@ -202,6 +202,26 @@ a `snippet` of up to 300 characters and a relative `url` for the original
 document. Searches including documents require 1 to 256 BGE query tokens.
 Longer queries return **422** to avoid silently dropping terms.
 
+### Search one client's documents
+
+After seeding, [find John Doe](http://localhost:8001/search?q=john.doe%40neviswealth.com&type=client)
+and copy his `id`. In [Swagger UI](http://localhost:8001/docs), set
+`type=document`, paste that UUID into `client_id` and try `utility bill`.
+
+```http
+GET /search?q=utility%20bill&type=document&client_id=<client-uuid>
+```
+
+The results include *June utility statement* and exclude other clients'
+bills, even when clients share an email. Both ranking paths filter by owner
+before selecting candidates. The filter also applies during keyword-only
+fallback. Omitting `client_id` searches across clients.
+
+A valid UUID with no matching documents (including an unknown client) returns
+**200 OK** with `[]`. A malformed UUID or a filter without an explicit
+`type=document` returns **422**. This filter scopes search results only.
+The API does not enforce access permissions.
+
 ### When semantic search is unavailable
 
 If the query encoder fails during a request, `type=document` and `type=all`

@@ -93,6 +93,11 @@ def test_search_openapi(api: TestClient) -> None:
     assert fields["type"]["schema"]["enum"] == ["all", "client", "document"]
     assert fields["type"]["schema"]["default"] == "all"
     assert "client" in fields["type"]["description"]
+    assert not fields["client_id"]["required"]
+    assert "type=document" in fields["client_id"]["description"]
+    assert any(
+        t.get("format") == "uuid" for t in fields["client_id"]["schema"]["anyOf"]
+    )
     header = spec["responses"]["200"]["headers"]["Search-Degraded"]
     assert header["schema"]["enum"] == ["semantic"]
     assert not header.get("required", False)

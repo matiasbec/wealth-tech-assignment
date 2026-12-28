@@ -1,15 +1,29 @@
+from uuid import UUID
+
 from pgvector.sqlalchemy import VECTOR
 from sqlalchemy import bindparam, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from wealth_api.application.ports import DocumentMatch, Pooling
 
-LEXICAL = text("""
-    WITH best AS (
+# Apply the same scope before scoring and before any optional chunk shortlist.
+SCOPED_CHUNKS = """
+    WITH scoped_chunks AS NOT MATERIALIZED (
+        SELECT c.*
+        FROM document_chunks AS c
+        WHERE CAST(:client_id AS uuid) IS NULL
+           OR c.document_id IN (SELECT id FROM documents WHERE client_id = :client_id)
+    ),
+"""
+
+LEXICAL = text(
+    SCOPED_CHUNKS
+    + """
+    best AS (
         SELECT DISTINCT ON (c.document_id)
             c.document_id, c.id, t.query,
             ts_rank_cd(c.search_vector, t.query) AS score
-        FROM document_chunks AS c
+        FROM scoped_chunks AS c
         CROSS JOIN plainto_tsquery('english', :query) AS t(query)
         WHERE c.search_vector @@ t.query
         ORDER BY c.document_id, score DESC, c.position
@@ -22,13 +36,14 @@ LEXICAL = text("""
     JOIN document_chunks AS c ON c.id = b.id
     ORDER BY b.score DESC, d.id
     LIMIT :limit
-""")
+"""
+)
 
 # The optional shortlist selects parents only. Score every passage of each parent.
 CANDIDATES = """
     WHERE c.document_id IN (
         SELECT candidate.document_id
-        FROM document_chunks AS candidate
+        FROM scoped_chunks AS candidate
         ORDER BY candidate.embedding <=> :embedding, candidate.document_id, candidate.position
         LIMIT :candidate_chunks
     )
@@ -40,11 +55,13 @@ WEIGHTED_SCORE = """
     / nullif(sum(power(s.similarity, :exponent)) OVER doc, 0)
 """
 
-SEMANTIC = """
-    WITH similarities AS MATERIALIZED (
+SEMANTIC = (
+    SCOPED_CHUNKS
+    + """
+    similarities AS MATERIALIZED (
         SELECT c.id, c.document_id, c.position,
                greatest(0, 1 - (c.embedding <=> :embedding)) AS similarity
-        FROM document_chunks AS c
+        FROM scoped_chunks AS c
         {candidates}
     ), best AS (
         SELECT DISTINCT ON (s.document_id)
@@ -61,21 +78,27 @@ SEMANTIC = """
     ORDER BY b.score DESC, d.id
     LIMIT :limit
 """
+)
 
 
 class PostgresDocumentSearchEngine:
     def __init__(self, sessions: sessionmaker[Session]) -> None:
         self.sessions = sessions
 
-    def search_lexical(self, query: str, *, limit: int) -> list[DocumentMatch]:
+    def search_lexical(
+        self, query: str, *, limit: int, client_id: UUID | None = None
+    ) -> list[DocumentMatch]:
         with self.sessions() as session:
-            rows = session.execute(LEXICAL, {"query": query, "limit": limit})
+            rows = session.execute(
+                LEXICAL, {"query": query, "limit": limit, "client_id": client_id}
+            )
             return [DocumentMatch(*row) for row in rows]
 
     def search_semantic(
         self,
         embedding: list[float],
         *,
+        client_id: UUID | None = None,
         candidate_chunks: int | None,
         pooling: Pooling,
         threshold: float,
@@ -91,6 +114,7 @@ class PostgresDocumentSearchEngine:
                 statement,
                 {
                     "embedding": embedding,
+                    "client_id": client_id,
                     "candidate_chunks": candidate_chunks,
                     "exponent": pooling,
                     "threshold": threshold,

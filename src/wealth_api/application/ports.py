@@ -41,12 +41,15 @@ type Pooling = int | Literal["max"]
 class DocumentSearchEngine(Protocol):
     """Each path returns distinct documents in descending relevance order."""
 
-    def search_lexical(self, query: str, *, limit: int) -> list[DocumentMatch]: ...
+    def search_lexical(
+        self, query: str, *, limit: int, client_id: UUID | None = None
+    ) -> list[DocumentMatch]: ...
 
     def search_semantic(
         self,
         embedding: list[float],
         *,
+        client_id: UUID | None = None,
         candidate_chunks: int | None,
         pooling: Pooling,
         threshold: float,

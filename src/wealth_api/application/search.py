@@ -42,7 +42,11 @@ def fuse_rankings(
 
 
 def search_documents(
-    engine: DocumentSearchEngine, encoder: DocumentEncoder, query: str
+    engine: DocumentSearchEngine,
+    encoder: DocumentEncoder,
+    query: str,
+    *,
+    client_id: UUID | None = None,
 ) -> DocumentSearchResult:
     try:
         embedding = encoder.encode_query(query)
@@ -53,12 +57,16 @@ def search_documents(
             "Query encoding failed (%s), using lexical search only", type(exc).__name__
         )
         return DocumentSearchResult(
-            engine.search_lexical(query, limit=RESULT_LIMIT), semantic_unavailable=True
+            engine.search_lexical(query, limit=RESULT_LIMIT, client_id=client_id),
+            semantic_unavailable=True,
         )
 
-    lexical = engine.search_lexical(query, limit=RANKING_CANDIDATES)
+    lexical = engine.search_lexical(
+        query, limit=RANKING_CANDIDATES, client_id=client_id
+    )
     semantic = engine.search_semantic(
         embedding,
+        client_id=client_id,
         candidate_chunks=VECTOR_CANDIDATE_CHUNKS,
         pooling=SEMANTIC_POOLING,
         threshold=SEMANTIC_THRESHOLD,

@@ -146,6 +146,9 @@ def search(
 ) -> list[SearchHit]:
     """Return up to 10 hits per type. Follow a document's URL to read its full text.
 
+    With `type=document`, pass `client_id` to search only that client's documents.
+    An unknown UUID returns an empty array. Other types reject the filter with 422.
+
     If query encoding fails for `all` or `document`, the API returns **200 OK**
     with `Search-Degraded: semantic`. Only keywords contribute to document
     matches. Client search is unaffected. Even an empty array may miss
@@ -154,7 +157,9 @@ def search(
     hits: list[SearchHit] = []
     if params.type != "client":
         try:
-            result = search_documents(engine, encoder, params.q)
+            result = search_documents(
+                engine, encoder, params.q, client_id=params.client_id
+            )
         except InvalidSearchQuery as exc:
             raise HTTPException(
                 422, f"Document search requires 1 to {CHUNK_TOKENS} query tokens."
