@@ -5,10 +5,9 @@ from typing import Annotated
 from anyio import from_thread
 from pydantic import BaseModel, Field, StringConstraints
 from pydantic_ai import Agent
-from pydantic_ai.settings import ModelSettings
 from pydantic_ai.usage import UsageLimits
 
-from wealth_api.config import LUNA_MODEL
+from wealth_api.infrastructure.llm import model_settings
 
 Phrase = Annotated[
     str,
@@ -29,22 +28,11 @@ class PydanticQueryExpander:
 
     @cached_property
     def agent(self) -> Agent[None, QueryExpansion]:
-        settings = ModelSettings()
-        if self.model.startswith("openai:"):
-            from pydantic_ai.models.openai import OpenAIResponsesModelSettings
-
-            options = OpenAIResponsesModelSettings(openai_store=False)
-            if self.model == LUNA_MODEL:
-                options["openai_reasoning_effort"] = "none"
-            settings = options
-        settings["max_tokens"] = 256
-        settings["request_timeout"] = 6
-        settings["max_retries"] = 0
         return Agent(
             self.model,
             output_type=QueryExpansion,
             instructions=PROMPT.read_text(encoding="utf-8").strip(),
-            model_settings=settings,
+            model_settings=model_settings(self.model, max_tokens=256, timeout=6),
             retries=0,
         )
 

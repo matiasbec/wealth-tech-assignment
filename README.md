@@ -395,6 +395,78 @@ and JSON syntax. Larger documents return **413** before inference. Blank fields
 return **422**. An inference failure returns **500** with
 `{"detail":"The document could not be indexed."}` and leaves no partial document.
 
+## Stream a document summary
+
+`POST /documents/{document_id}/summary` generates a short English summary on
+demand. It takes no request body. Use the document ID returned by an upload
+or a document search. Set `OPENAI_API_KEY` in `.env` for GPT-6 Luna, or set
+`LLM_MODEL` and the matching [provider key](#llm-based-query-expansion-with-reciprocal-rank-fusion).
+Run `docker compose up -d --build` after changing configuration.
+
+The API counts whitespace-separated words in the document body. It ignores
+`detailed` for documents of 150 words or fewer. For longer documents,
+`detailed=true` asks for more coverage of figures, conditions, exceptions
+and pending actions.
+
+| Document length | Mode | Requested length | Output token cap |
+| --- | --- | ---: | ---: |
+| Up to 150 words | Brief for either flag value | 30% | 512 |
+| Over 150 words | Brief (default) | 20%, up to 120 words | 512 |
+| Over 150 words | Detailed | 40%, up to 400 words | 1,024 |
+
+The API rounds down to whole words, with a minimum of one. For example,
+an 80-word document targets 24 words in both modes. A 688-word document
+targets 120 words by default or 275 with `detailed=true`. Word counts are
+prompt instructions, so output length may vary. The provider enforces
+the token cap.
+
+Each request can incur a charge. It sends the full stored text of **one**
+document to the provider with the [summary instructions](src/wealth_api/infrastructure/summary.md).
+The API adds no title, client profile, IDs or other documents. The text itself
+may contain personal information. Use synthetic data for the demo. Summaries
+are neither stored nor indexed. Both modes ask the model to label derived
+figures with "Calculated from" and identify the inputs. The API does not
+verify the arithmetic. Check important details against the original.
+
+```sh
+curl -N -X POST -H 'Accept: text/event-stream' 'http://localhost:8001/documents/<document-uuid>/summary'
+curl -N -X POST -H 'Accept: text/event-stream' 'http://localhost:8001/documents/<document-uuid>/summary?detailed=true'
+```
+
+The response uses Server-Sent Events (SSE). Each `delta` carries new text.
+Parse the JSON in each `data` field, concatenate the `text` values in order
+and preserve whitespace. A shortened example follows.
+
+```text
+event: delta
+data: {"text": "The bill"}
+
+event: delta
+data: {"text": " totals GBP 81.60."}
+
+event: done
+data: {}
+
+```
+
+Invalid UUIDs return **422**, unknown documents **404** and missing provider
+configuration **503** before streaming. Once the stream starts, HTTP **200**
+alone does not guarantee success. Accept the summary only after `done`.
+Discard partial text if the connection closes early or the stream ends with
+an `error` event.
+
+```text
+event: error
+data: {"detail": "Could not generate summary"}
+
+```
+
+The repository releases its database session before inference. PydanticAI
+makes at most one provider request, with a 30-second run timeout and no
+retries in either mode. A document within the upload limit can still
+exceed the provider's context window. The API sends the full text without
+truncation and reports provider failures through the stream.
+
 ## Local indexing
 
 The first Docker build needs internet access to fetch the

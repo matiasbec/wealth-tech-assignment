@@ -9,6 +9,7 @@ from wealth_api.application.documents import CHUNK_TOKENS, OVERLAP_TOKENS
 from wealth_api.config import configured_model
 from wealth_api.infrastructure.embeddings import BgeEncoder
 from wealth_api.infrastructure.query_expansion import PydanticQueryExpander
+from wealth_api.infrastructure.summaries import PydanticDocumentSummarizer
 
 
 @asynccontextmanager
@@ -18,6 +19,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     )
     model = configured_model()
     app.state.expander = PydanticQueryExpander(model) if model else None
+    app.state.summarizer = PydanticDocumentSummarizer(model) if model else None
     yield
 
 

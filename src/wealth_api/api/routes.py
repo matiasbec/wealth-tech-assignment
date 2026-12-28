@@ -1,15 +1,21 @@
+import logging
+from collections.abc import AsyncIterator
+from contextlib import aclosing
 from dataclasses import asdict
 from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from fastapi.sse import EventSourceResponse, ServerSentEvent
 
 from wealth_api.api.dependencies import (
     client_repository,
     document_encoder,
     document_repository,
     document_search_engine,
+    document_summarizer,
     query_expander,
+    required_document,
 )
 from wealth_api.api.schemas import (
     ClientCreate,
@@ -36,11 +42,14 @@ from wealth_api.application.ports import (
     DocumentEncoder,
     DocumentRepository,
     DocumentSearchEngine,
+    DocumentSummarizer,
     QueryExpander,
 )
 from wealth_api.application.search import RESULT_LIMIT, search_documents
+from wealth_api.application.summaries import stream_summary
 from wealth_api.domain.models import Client, Document
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
@@ -115,14 +124,58 @@ def register_document(
     responses={404: {"description": "Document not found."}},
 )
 def get_document(
-    document_id: UUID,
-    repository: Annotated[DocumentRepository, Depends(document_repository)],
+    document: Annotated[Document, Depends(required_document)],
 ) -> Document:
     """Return the original title and complete text, preserving line breaks."""
-    document = repository.get(document_id)
-    if document is None:
-        raise HTTPException(404, "Document not found")
     return document
+
+
+@router.post(
+    "/documents/{document_id}/summary",
+    response_class=EventSourceResponse,
+    responses={
+        200: {"description": "SSE text deltas followed by done or error."},
+        404: {"description": "Document not found."},
+        503: {"description": "Document summaries are not configured."},
+    },
+)
+async def summarize_document(
+    document: Annotated[Document, Depends(required_document)],
+    summarizer: Annotated[DocumentSummarizer, Depends(document_summarizer)],
+    detailed: Annotated[
+        bool,
+        Query(
+            description=(
+                "Ignored for documents of 150 words or fewer, which target 30% of the original length. "
+                "For longer documents, request 40% (up to 400 words) instead of the default "
+                "20% (up to 120 words)."
+            )
+        ),
+    ] = False,
+) -> AsyncIterator[ServerSentEvent]:
+    """Send the full document text to the configured LLM and stream a new summary.
+
+    Append the JSON text field of each delta event. Only a done event confirms
+    completion. Discard partial output on error or disconnect. Summaries are not stored.
+    """
+    has_text = False
+    try:
+        async with aclosing(
+            stream_summary(summarizer, document.content, detailed=detailed)
+        ) as stream:
+            async for delta in stream:
+                if delta.strip():
+                    has_text = True
+                yield ServerSentEvent(event="delta", data={"text": delta})
+        if not has_text:
+            raise ValueError("Empty summary")
+    except Exception as exc:
+        logger.warning("Summary failed (%s)", type(exc).__name__)
+        yield ServerSentEvent(
+            event="error", data={"detail": "Could not generate summary"}
+        )
+        return
+    yield ServerSentEvent(event="done", data={})
 
 
 @router.get(

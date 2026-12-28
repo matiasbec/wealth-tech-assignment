@@ -1416,7 +1416,7 @@ dev = [
 requires-dist = [
     { name = "alembic", specifier = ">=1.16,<2" },
     { name = "anyio", specifier = ">=4,<5" },
-    { name = "fastapi", specifier = ">=0.120,<1" },
+    { name = "fastapi", specifier = ">=0.168.5,<1" },
     { name = "numpy", specifier = ">=2.3,<3" },
     { name = "onnxruntime", specifier = ">=1.24,<2" },
     { name = "pgvector", specifier = ">=0.4,<1" },

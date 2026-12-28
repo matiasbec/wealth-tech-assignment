@@ -1,3 +1,4 @@
+from collections.abc import AsyncGenerator
 from dataclasses import dataclass
 from typing import Literal, Protocol
 from uuid import UUID
@@ -23,6 +24,12 @@ class DocumentEncoder(Protocol):
 
 class QueryExpander(Protocol):
     def expand(self, query: str) -> list[str]: ...
+
+
+class DocumentSummarizer(Protocol):
+    def stream(
+        self, content: str, *, max_words: int, detailed: bool
+    ) -> AsyncGenerator[str, None]: ...
 
 
 class DocumentRepository(Protocol):
