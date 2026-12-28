@@ -15,3 +15,17 @@ def configured_model() -> str | None:
     if not name or not key or not os.getenv(key, "").strip():
         return None
     return model
+
+
+def configured_basic_auth() -> tuple[str, str] | None:
+    environment = os.getenv("APP_ENV", "production")
+    if environment == "local":
+        return None
+    if environment != "production":
+        raise RuntimeError("APP_ENV must be 'local' or 'production'")
+
+    username = os.getenv("BASIC_AUTH_USERNAME", "")
+    password = os.getenv("BASIC_AUTH_PASSWORD", "")
+    if not username.strip() or ":" in username or not password.strip():
+        raise RuntimeError("Set a valid BASIC_AUTH_USERNAME and BASIC_AUTH_PASSWORD")
+    return username, password

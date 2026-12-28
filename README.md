@@ -19,6 +19,30 @@ The migration container should exit with code 0. No API key or environment file 
 To change the host port, copy `.env.example` to `.env` and set `API_PORT`.
 Run `docker compose down` to stop the services and keep the database volume.
 
+## Hosted demo
+
+Both environments run `wealth_api.main:app`. The default `APP_ENV=production`
+requires HTTP Basic authentication. Local Compose explicitly sets `APP_ENV=local`
+and binds the API to loopback. Any other value prevents startup.
+
+1. Set `DATABASE_URL` to a private `postgresql+psycopg://` connection string.
+   Run `alembic upgrade head` against that database before starting the API.
+2. Set `BASIC_AUTH_USERNAME` and `BASIC_AUTH_PASSWORD` as runtime secrets.
+   Use a unique, randomly generated password. The hosted app refuses to start
+   if either value is missing or blank. The username cannot contain a colon.
+3. Run the image with its default command behind HTTPS on port 8000.
+   Use a TCP probe because all HTTP routes, including `/health`, require
+   credentials. Open `/docs` or `/demo` and sign in at the browser prompt.
+
+The shared account grants access to every document and write operation.
+Use fictional data only. For curl, pass the username and enter the password
+at the prompt. Add `-N` to see summary events as they arrive.
+
+```sh
+curl -u "$BASIC_AUTH_USERNAME" "$BASE_URL/documents"
+curl -u "$BASIC_AUTH_USERNAME" -N -X POST "$BASE_URL/documents/$DOCUMENT_ID/summary"
+```
+
 ## Optional demo data
 
 After the first build, run the seed from a second terminal. Normal

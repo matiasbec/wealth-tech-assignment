@@ -34,4 +34,4 @@ COPY --from=build /app/.venv /app/.venv
 COPY alembic.ini ./
 COPY alembic/ alembic/
 USER 10001:10001
-CMD ["uvicorn", "wealth_api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "wealth_api.main:app", "--no-access-log", "--host", "0.0.0.0", "--port", "8000"]
