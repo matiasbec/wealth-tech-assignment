@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Literal, Protocol
 from uuid import UUID
 
 from wealth_api.domain.models import Client, Document
@@ -35,6 +35,9 @@ class DocumentMatch:
     snippet: str
 
 
+type Pooling = int | Literal["max"]
+
+
 class DocumentSearchEngine(Protocol):
     """Each path returns distinct documents in descending relevance order."""
 
@@ -45,7 +48,7 @@ class DocumentSearchEngine(Protocol):
         embedding: list[float],
         *,
         candidate_chunks: int | None,
-        exponent: int,
+        pooling: Pooling,
         threshold: float,
         limit: int,
     ) -> list[DocumentMatch]: ...

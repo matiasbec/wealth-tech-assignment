@@ -1,0 +1,662 @@
+[
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Emma",
+      "last_name": "Smith",
+      "email": "smith.household@example.com"
+    },
+    "title": "September water statement",
+    "content": "Brookmere Water\nBilling period 1 July to 30 September 2026\nAccount holder Emma Smith\nService and billing address 18 Willow Mews, Leeds, LS1 0ZZ\n\nThis utility bill covers water and wastewater services at your home. Your meter reading increased from 302 to 331 cubic metres. We will collect the balance of GBP 67.40 by direct debit on 14 October."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Charlotte",
+      "last_name": "Williams",
+      "email": "charlotte.williams@example.com"
+    },
+    "title": "Final account for Flat 2",
+    "content": "Rowan Street, Flat 2 | Closing electricity bill\nCharlotte Williams paid GBP 46.20 for the supply between tenants. The property manager took the opening reading when the previous tenant handed back the keys and the final reading when the new tenant moved in. Charlotte owns the flat and lives elsewhere. Send the receipt to the letting agent for the rental accounts."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "James",
+      "last_name": "Wilson",
+      "email": "james.wilson@example.com"
+    },
+    "title": "Notice of change of address",
+    "content": "The directors of Wilson Workshop Ltd have moved the registered office to Unit 4, Mill Yard, Sheffield. James Wilson signed the change of address form on behalf of the company. Route all statutory correspondence to the company secretary at the new office. The directors' personal details remain unchanged."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Alexander Wei",
+      "last_name": "Chen",
+      "email": "alexander.chen@example.com"
+    },
+    "title": "Account opening file review",
+    "content": "Review date 18 September 2026\nApplicant Alexander Wei Chen\n\nThe application arrived through the London office. Alexander asked for a single view of the accounts he holds in the UK and Singapore. The first meeting covered who would have access to the online service and the reports he would be able to download at the end of each quarter.\n\nThe original passport was inspected during the appointment. The machine readable line and the name printed beside the photograph agree with the application. An older statement abbreviates the middle name to an initial. Alexander confirmed that the two versions refer to the same person. The reviewer retained a note of the discrepancy with the identity check.\n\nThe overseas bank sends statements in the currency of each account. We received the July and August statements together. The July file was missing its last page, which contained the closing balance and the date of issue. A complete copy arrived through the secure portal on Tuesday. The balances now agree with the opening entries for August.\n\nAlexander would like his quarterly report in sterling, with the original currency shown next to each holding. He will operate the account himself. His assistant may arrange meetings but has no authority to give instructions or receive copies of the reports. The operations team recorded that distinction in the contact log.\n\nItem received after the meeting\n\nThe council tax demand names Alexander Wei Chen as the sole occupant of 7 Linden Court, London, N1 0ZZ. It covers his main residence from April 2026 to March 2027. The reviewer matched the property and postcode to the home listed on his application and closed the outstanding check."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "Sophia",
+      "last_name": "Patel",
+      "email": "sophia.patel@example.com"
+    },
+    "title": "Letter from personnel",
+    "content": "Linden Design Studio | 12 June 2026\n\nWe confirm that Sophia Patel has worked for us as a full-time engineer since 3 February 2025. Her permanent contract provides basic pay of GBP 50,400 a year, paid in twelve equal instalments. The figure excludes discretionary bonuses and reimbursement of travel costs.\n\nSigned by the payroll manager at the employee's request."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "Jane",
+      "last_name": "Doe",
+      "email": "jane.doe@example.com"
+    },
+    "title": "Illustration for the next review",
+    "content": "Jane Doe asked what she might receive each month if she stopped work at age 67. The scheme administrator illustrated GBP 1,550 a month before tax, assuming she continues to contribute at the current rate. Jane is still employed. The pension remains unclaimed and the first payment date has yet to be chosen."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "Daniel",
+      "last_name": "Smith",
+      "email": "smith.household@example.com"
+    },
+    "title": "Leaving statement",
+    "content": "Daniel Smith | Final pay period ending 31 August 2026\nBasic pay GBP 3,100\nAccrued holiday paid on leaving GBP 620\nTax and other deductions GBP 830\nNet amount credited GBP 2,890\n\nThe last working day was 31 August. This payment closes the payroll record. Any request for details of the deferred pension should go to the scheme administrator."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "Isabella",
+      "last_name": "Rossi",
+      "email": "isabella.rossi@example.com"
+    },
+    "title": "Year-end reconciliation",
+    "content": "Isabella Rossi | Independent design consultancy\nWorking papers for the year ended 31 March 2026\n\nThe accounts cover twelve months of trading as a sole practitioner. Isabella designs exhibition spaces for museums and private galleries. Her contracts normally provide for an initial fee on appointment, a second payment when the client signs off the drawings and a final instalment on completion. The number of deposits in a month varies considerably.\n\nFees received\n\nThe cash book records GBP 72,600 in fees from completed projects and agreed milestones. The largest commission was paid in three instalments over the summer. Two smaller commissions finished in February. Both clients paid before the end of March. The engagement register shows one further invoice awaiting settlement at the year end. We carried this item into the next period because these figures follow the dates on which cash arrived.\n\nReimbursements\n\nThe galleries paid a further GBP 2,400 towards rail fares and overnight accommodation. Isabella booked the travel on their behalf and forwarded each receipt with her invoice. The bank therefore shows GBP 75,000 received from customers. We separated the reimbursements from design fees and removed the matching travel costs from the expense schedule. The adjustment leaves the trading result unchanged.\n\nOther credits\n\nAn incoming transfer in November came from Isabella's personal savings. She moved money into the practice account to cover the studio rent while waiting for a gallery to settle its account. We matched the two sides of the transfer against the bank statements and recorded it as capital introduced. A second credit was a refund of an annual software subscription. We deducted the refund from software costs.\n\nCosts of the practice\n\nStudio rent and shared services came to GBP 9,600. Fees paid to freelance draughtspeople totalled GBP 5,400. Insurance, subscriptions and other running costs came to GBP 3,600 after the software refund. The total of GBP 18,600 agrees with the expense ledger. Personal drawings appear separately in the capital account.\n\nCash movements\n\nIsabella usually transfers GBP 3,000 a month to her household account. In two months she delayed the transfer until a customer had paid. In December she drew an additional amount for a family trip. The payments to her personal account reflect the timing of household spending. The drawings schedule cannot be used on its own to establish what the practice earned.\n\nAccountant's confirmation\n\nI have reconciled the books to the bank records and signed the annual accounts. Isabella's net profit from self-employment was GBP 54,000 before personal tax, equivalent to GBP 4,500 a month averaged across the year. The previous year's signed accounts showed GBP 49,800 on the same basis. These figures exclude transfers from savings and sums collected on behalf of clients."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "William",
+      "last_name": "Thompson",
+      "email": "william.thompson@example.com"
+    },
+    "title": "June custody report",
+    "content": "William Thompson | Holdings at 30 June 2026\n\nThe account closed at GBP 400,000. UK government bonds accounted for GBP 200,000, global shares for GBP 120,000, cash for GBP 60,000 and short-dated corporate bonds for GBP 20,000. A purchase of global shares in April raised the equity weighting from 25 to 30 percent. The custodian settled the trade on 16 April."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Olivia",
+      "last_name": "Bennett",
+      "email": "olivia.bennett@example.com"
+    },
+    "title": "Signed mandate amendment",
+    "content": "Olivia Bennett approved the following restrictions for the family portfolio with effect from 1 July. Exclude issuers that derive most of their revenue from mining thermal coal. For pooled funds, obtain the underlying holdings and check for indirect exposure before placing an order. Report exceptions at the next review. The existing target weights for shares and bonds remain in place."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Henry José",
+      "last_name": "Davies",
+      "email": "henry.davies@example.com"
+    },
+    "title": "Family meeting illustration",
+    "content": "The adviser used a hypothetical asset allocation of 60 percent equities and 40 percent bonds to illustrate how tuition payments could affect the value of a university fund for Henry's two grandchildren. The family asked for a second illustration with lower annual fees. Henry has kept the inheritance on deposit while the family considers the options. No trades were authorised."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "John",
+      "last_name": "Doe",
+      "email": "john.doe@neviswealth.com"
+    },
+    "title": "Review following completion",
+    "content": "John Doe | Investment committee record\nMeeting held on 24 September 2026\n\nPurpose of the review\n\nJohn asked the adviser to revisit the arrangements made in April when the minority investor joined his software business. The family had received the cash consideration and the first report from the custodian. John wanted to understand why that report showed a very different investment mix from the schedule he had prepared for the family meeting.\n\nCompletion records\n\nThe solicitor's statement records a payment of GBP 350,000 to John's personal account on 3 April. The purchase agreement identifies the shares sold, the price paid and the date on which ownership passed to the buyer. The amount agrees with the incoming entry on the bank statement. A separate payment to the company for new shares belongs to the business and sits outside the family accounts.\n\nThe finance director supplied the revised register of shareholders. John still owns a substantial interest in the company he founded. The shareholder agreement restricts any further sale for two years from completion. The committee used the transaction price as a reference for the retained interest and recorded the date of that estimate. There is no daily market price for these shares.\n\nScope of the custody report\n\nThe first page of the report lists the instruments held through the custodian. It includes a global equity fund, a short maturity government bond fund and a cash balance. A note on page three explains that privately held company shares are outside the service. The report also omits the balance left at the bank to meet commitments falling due over the winter.\n\nJohn had added the original sale proceeds to the closing value shown on the statement. The adviser traced the transfers from the bank to the custodian and marked each matching entry. Most of the money from the sale was already included in the statement. Adding the proceeds a second time had overstated the resources available for new investments.\n\nNear-term commitments\n\nThe family has set aside cash for school fees and work on the house. The contractor has agreed to split the invoice between November and January. John will ask for the second invoice before the next meeting so the adviser can update the cash schedule. The family wants these sums kept available until both payments have cleared.\n\nThe accountant will send a separate estimate of the amount due on the share disposal. John has asked that the adviser record the estimate separately from the contractor's invoices. The bank will continue to hold the reserve while the accountant completes that work.\n\nRisk discussion\n\nJohn said he would accept large movements in quoted share prices over a long period. He also expects most of his earned income to come from the software business for the next three years. The committee discussed what would happen if a major customer delayed a renewal and the company had to reduce both its dividend and its directors' pay. The family would then need to meet its spending from the assets it could sell readily.\n\nThe adviser showed two schedules using the same valuation date. The first covered the quoted investments alone. The second brought together those investments, the separate cash account and the interest that John still owns in the company. John asked for both schedules to be included in future reports so he can see the effect of the restriction on selling his shares.\n\nAgreed actions\n\nThe custodian will show the underlying holdings of the global fund in the next quarterly pack. The adviser will check the largest positions against the businesses that supply John's company. The accountant will confirm the cash reserve before the committee considers any new purchase. John has yet to approve a transaction.\n\nAppendix A | Combined position at 31 August\n\nThe family schedule values the unlisted founder shares at GBP 650,000, the global equity fund at GBP 150,000, government bonds at GBP 100,000 and cash across both accounts at GBP 100,000. A single private company therefore represents 65 percent of the family's financial assets. John requested a staged diversification plan for the end of the lock-up period in April 2028."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Jane",
+      "last_name": "Doe",
+      "email": "jane.doe@example.com"
+    },
+    "title": "Winter heating account",
+    "content": "Fenbridge Heat | Domestic gas supply\nJane Doe, 43 Westmere Lane, Bath BA1 0ZZ\nThis bill covers your home from 6 October to 5 November 2026. Actual readings were taken at both ends of the period. We received your monthly payment of GBP 58 by direct debit. The remaining credit of GBP 12.70 will carry forward to December."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Sophia",
+      "last_name": "Patel",
+      "email": "sophia.patel@example.com"
+    },
+    "title": "Notice from the letting office",
+    "content": "We confirm that Sophia Patel has occupied Flat 8, 16 Baytree Street, Bristol BS1 0ZZ as her principal home since 1 March 2025. She signed a further twelve-month tenancy in February. The rent includes heating and hot water, so the energy supplier invoices the landlord directly."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Daniel",
+      "last_name": "Smith",
+      "email": "smith.household@example.com"
+    },
+    "title": "Secure inbox receipt",
+    "content": "Daniel Smith confirmed the link sent to the household email address. Pension statements will now appear under his own profile in the shared mailbox. Emma's delivery choices have not changed. Delete the earlier invitation when the new one arrives."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Olivia",
+      "last_name": "Bennett",
+      "email": "olivia.bennett@example.com"
+    },
+    "title": "Courier instructions",
+    "content": "Olivia Bennett asked the courier to deliver the signed pack to the reception desk at her office. The building has a separate entrance for parcels. Use the delivery address on the label for this shipment only and keep the residential details on file unchanged."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Henry José",
+      "last_name": "Davies",
+      "email": "henry.davies@example.com"
+    },
+    "title": "Returned envelope",
+    "content": "The post office returned the annual statement marked 'addressee gone away'. Henry's daughter called to say that the house had been sold. The team suspended paper correspondence pending confirmation of his new home. The forwarding slip was unsigned."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "John",
+      "last_name": "Doe",
+      "email": "john.doe@neviswealth.com"
+    },
+    "title": "Receipt for deferred consideration",
+    "content": "The buyer paid John Doe a further GBP 12,000 on 3 December under the completion accounts adjustment. The solicitor linked the credit to the April disposal of ordinary shares. This was a single payment from the buyer, separate from John's director salary."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "Isabella",
+      "last_name": "Rossi",
+      "email": "isabella.rossi@example.com"
+    },
+    "title": "April fee note",
+    "content": "Isabella Rossi billed the exhibition organiser GBP 2,750 for concept drawings and GBP 86 for train fares. The client accepted the drawings but disputed the travel charge. The invoice remains open in the debtor ledger. No money has arrived in the business account."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "James",
+      "last_name": "Wilson",
+      "email": "james.wilson@example.com"
+    },
+    "title": "Distribution voucher",
+    "content": "Wilson Workshop Ltd | Dividend paid 17 June 2026\nRegistered holder James Wilson. The company paid GBP 0.42 on each of 15,000 ordinary shares. The registrar sent GBP 6,300 to the nominated current account. Retain this voucher with the annual tax papers."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "William",
+      "last_name": "Thompson",
+      "email": "william.thompson@example.com"
+    },
+    "title": "Annuity advice",
+    "content": "William Thompson received GBP 945 on 28 August. The provider deducted GBP 105 from a gross monthly annuity of GBP 1,050. The next instalment is due on the last working day of September. Payments continue for the rest of William's life."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Olivia",
+      "last_name": "Bennett",
+      "email": "olivia.bennett@example.com"
+    },
+    "title": "Screening exception",
+    "content": "The manager found a coal producer inside the index tracker held by Olivia Bennett. Its weight in the tracker was 0.7 percent. New purchases are on hold while the manager compares replacement funds against the family's exclusion policy."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Emma",
+      "last_name": "Smith",
+      "email": "smith.household@example.com"
+    },
+    "title": "Deposit deadline",
+    "content": "Emma Smith expects to exchange contracts in March. Keep the GBP 28,000 house deposit in an instant access account until the solicitor calls for it. Emma declined the offer to move that money into an equity fund because a fall before completion would leave a shortfall."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Alexander Wei",
+      "last_name": "Chen",
+      "email": "alexander.chen@example.com"
+    },
+    "title": "Hedge confirmation",
+    "content": "The custodian booked a three-month forward contract for Alexander Wei Chen to sell USD 40,000 against sterling on 9 December. The hedge covers part of his US equity exposure. It leaves the Singapore dollar balance untouched."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Daniel",
+      "last_name": "Smith",
+      "email": "smith.household@example.com"
+    },
+    "title": "Transfer on hold",
+    "content": "The old scheme has confirmed that Daniel's spouse would lose the guaranteed income payable on his death if he moved the entire pot. Daniel has withdrawn the consolidation request for that scheme. The transfer of his smaller workplace pension may proceed."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "John",
+      "last_name": "Doe",
+      "email": "john.doe@neviswealth.com"
+    },
+    "title": "Domestic meter history",
+    "content": "Northbank Energy | 14 Alder Walk, York YO1 0XX\nCustomer John Doe | Residential tariff\nThe consumption data below support the annual review of your direct debit. The smart meter sends a reading shortly after midnight on the first day of each month. The usage against each month is the difference between consecutive readings. Charges include the standing charge.\n\nMonth | Opening kWh | Closing kWh | Used kWh | Billed GBP\nJan 2026 | 12265 | 12597 | 332 | 107.40\nFeb 2026 | 12597 | 12895 | 298 | 97.20\nMar 2026 | 12895 | 13170 | 275 | 90.30\nApr 2026 | 13170 | 13414 | 244 | 81.00\nMay 2026 | 13414 | 13660 | 246 | 81.60\nJun 2026 | 13660 | 13889 | 229 | 76.50\nJul 2026 | 13889 | 14103 | 214 | 72.00\nAug 2026 | 14103 | 14296 | 193 | 65.70\nSep 2026 | 14296 | 14517 | 221 | 74.10\nOct 2026 | 14517 | 14772 | 255 | 84.30\nNov 2026 | 14772 | 15059 | 287 | 93.90\nDec 2026 | 15059 | 15384 | 325 | 105.30\n\nThe May entry corresponds to the bill sent in June. We replaced the display inside the house in August. The outdoor meter remained in service, so the register sequence is continuous. John asked us to keep the original bills available for the household records."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Jane",
+      "last_name": "Doe",
+      "email": "jane.doe@example.com"
+    },
+    "title": "Direct debit instalment notice",
+    "content": "Bath district revenue office\nCouncil tax for the dwelling at 43 Westmere Lane, Bath BA1 0ZZ\nLiable occupier Jane Doe\n\nOur register shows that you have lived at the property throughout the charge year. The annual charge is GBP 1,740. You chose to spread it over ten collections. We have received the amounts shown as cleared. Keep this notice with your current household papers. You can present the complete page if a third party needs to check where you live.\n\nCollection date | Amount GBP | Amount left after collection | Status\n05 Apr 2026 | 174.00 | 1566.00 | Cleared\n05 May 2026 | 174.00 | 1392.00 | Cleared\n05 Jun 2026 | 174.00 | 1218.00 | Cleared\n05 Jul 2026 | 174.00 | 1044.00 | Cleared\n05 Aug 2026 | 174.00 | 870.00 | Cleared\n05 Sep 2026 | 174.00 | 696.00 | Cleared\n05 Oct 2026 | 174.00 | 522.00 | Scheduled\n05 Nov 2026 | 174.00 | 348.00 | Scheduled\n05 Dec 2026 | 174.00 | 174.00 | Scheduled\n05 Jan 2027 | 174.00 | 0.00 | Scheduled\n\nPlease allow three working days for a change of bank details. If you move during the year we will calculate the charge up to your last day of occupation and issue a revised schedule. The date printed on a bank statement may differ if a collection falls on a weekend."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "William",
+      "last_name": "Thompson",
+      "email": "william.thompson@example.com"
+    },
+    "title": "Building society statement",
+    "content": "Oakfield Building Society | Personal current account\nPeriod 1 to 31 July 2026\nWilliam Thompson, 6 Orchard Rise, Keswick CA12 0ZZ\nAccount ending 0831\n\nYour registered home is printed above. You asked us to issue this paper statement at the branch on 4 August. The cashier checked your signature and stamped each page. This copy shows settled entries only.\n\nJuly | Description | Change GBP | Available GBP\n1 | Opening balance | 0.00 | 3100.00\n5 | Monthly household transfer | 1800.00 | 4900.00\n7 | District rates | -155.00 | 4745.00\n9 | Grocer | -42.60 | 4702.40\n11 | Rail ticket | -86.00 | 4616.40\n13 | Pharmacy | -16.50 | 4599.90\n15 | Direct debit for power | -95.00 | 4504.90\n17 | Home insurance | -28.10 | 4476.80\n19 | Garden maintenance | -60.00 | 4416.80\n21 | Cash machine | -100.00 | 4316.80\n23 | Annuity | 945.00 | 5261.80\n25 | Interest | 3.27 | 5265.07\n\nThe branch will continue to send annual statements by post. Any corrections must identify the transaction date and amount and include the last four digits of the account."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Charlotte",
+      "last_name": "Williams",
+      "email": "charlotte.williams@example.com"
+    },
+    "title": "Inspection and handover record",
+    "content": "Flat 2, Rowan Street | Inventory at change of tenancy\nPrepared for Charlotte Williams by the managing agent. A contractor visited the premises after the outgoing tenant surrendered the keys. The incoming household took possession the following Friday. The owner was away and authorised the agent to sign. Both tenants agreed to rely on the photographs for the condition of the fittings.\n\nRoom or fitting | Condition on departure | Action before handover\nEntrance latch | Key sticks in lock | Lubricated barrel and tested both sets\nHall carpet | Light mark by stairs | Cleaned on Tuesday\nKitchen sink | Seal split on rear edge | Applied new seal\nOven | Grill pan missing | Replacement supplied\nHot water cylinder | Timer resets after power loss | New battery fitted\nBedroom window | Frame intact | Supplied spare handle key\nBathroom extractor | Fan noisy at start | Bearings replaced\nLiving room | Curtains left in place | Recorded with new tenant's consent\nMeter cabinet | Readable and dry | Photographs sent to supplier\nFront door | Two sets of keys | Both received by new occupant\n\nThe electricity supplier will charge the owner only for the interval between tenancies. The service address on that closing statement belongs to the rental business. Direct personal correspondence to Charlotte through her usual channel.\n\nAgent's note, 12 March\n\nThe owner queried a standing charge on the electricity account because no one slept in the flat between inspection and handover. The supplier explained that the connection remained live for the contractor's tools. The managing agent submitted the invoice as an expense of the vacant unit and kept the photographs with the tenancy file."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "James",
+      "last_name": "Wilson",
+      "email": "james.wilson@example.com"
+    },
+    "title": "Business premises renewal",
+    "content": "Wilson Workshop Ltd | Renewal of industrial lease\nPremises at Unit 4, Mill Yard, Sheffield\nJames Wilson signed the lease on behalf of the tenant company. The business makes fitted cabinets. Only staff and contractors may occupy the premises during the working day. The landlord retains the gates and the shared vehicle entrance. Overnight accommodation is prohibited.\n\nThe company will use the front room to receive visitors and keep the stock of timber at the back of the building. The inventory below forms part of the agreement. Both parties initialled the inventory after inspecting the premises on 29 June.\n\nSpace | Permitted use | Party responsible for repairs\nFront office | Accounts and reception | Company\nNorth bay | Timber storage | Company\nSouth bay | Assembly benches | Company\nLoading apron | Short stays for vans | Landlord\nRear yard | Refuse collection | Landlord\nExternal wall | Company sign | Landlord\nShared gate | Site security | Landlord\nMeter room | Supply equipment | Landlord\n\nService of notices\n\nThe landlord will send notices to the registered office at this address. Send copies of quarterly rent demands to the bookkeeper. James will arrange a separate contract for workshop electricity. The previous tenant has settled the closing account. The lease runs for three years with a review after eighteen months.\n\nAnnex to the rent agreement\n\nA quarterly advance covers the space occupied by the business. The landlord apportions the cost of lighting the common yard by floor area. The company is responsible for its machines and the extraction system. A separate reading will be taken at the start of the lease.\n\nThe rent schedule below excludes the shared yard. The last column is the amount falling due on the first day of the quarter.\n\nRental quarter | Workshop GBP | Office GBP | Total GBP\nQ3 2026 | 4350.00 | 900.00 | 5250.00\nQ4 2026 | 4350.00 | 900.00 | 5250.00\nQ1 2027 | 4350.00 | 900.00 | 5250.00\nQ2 2027 | 4350.00 | 900.00 | 5250.00\nQ3 2027 | 4350.00 | 900.00 | 5250.00\nQ4 2027 | 4350.00 | 900.00 | 5250.00\nQ1 2028 | 4500.00 | 930.00 | 5430.00\nQ2 2028 | 4500.00 | 930.00 | 5430.00\nQ3 2028 | 4500.00 | 930.00 | 5430.00\nQ4 2028 | 4500.00 | 930.00 | 5430.00\nQ1 2029 | 4500.00 | 930.00 | 5430.00\nQ2 2029 | 4500.00 | 930.00 | 5430.00\n\nThe increase assumes both parties accept the proposed review figure. James has asked for a written quote for the optional mezzanine before the review date. The landlord will send the documents to the company secretary."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Sophia",
+      "last_name": "Patel",
+      "email": "sophia.patel@example.com"
+    },
+    "title": "Annual tenancy ledger",
+    "content": "Baytree Lettings | Statement issued 1 December 2026\nTenant Sophia Patel\nFlat 8, 16 Baytree Street, Bristol BS1 0ZZ\n\nSophia has held the keys continuously since March 2025. The lease renewed on 1 March 2026. Her payments include the communal heating charge. The landlord pays the energy company directly. A separate deposit is registered under the original agreement.\n\nMonth | Rent due GBP | Rent received GBP | Receipt number\nDec 2025 | 925.00 | 925.00 | BR-6712\nJan 2026 | 925.00 | 925.00 | BR-6729\nFeb 2026 | 925.00 | 925.00 | BR-6746\nMar 2026 | 950.00 | 950.00 | BR-6763\nApr 2026 | 950.00 | 950.00 | BR-6780\nMay 2026 | 950.00 | 950.00 | BR-6797\nJun 2026 | 950.00 | 950.00 | BR-6814\nJul 2026 | 950.00 | 950.00 | BR-6831\nAug 2026 | 950.00 | 950.00 | BR-6848\nSep 2026 | 950.00 | 950.00 | BR-6865\nOct 2026 | 950.00 | 950.00 | BR-6882\nNov 2026 | 950.00 | 950.00 | BR-6899\n\nOur inspector met Sophia at the flat in October to arrange the replacement of a window catch. She remains the sole named tenant and the property is her usual home. There are no arrears. This copy was issued at her request for the bank's customer file. Please contact the tenancy desk if you need the signed renewal page."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Olivia",
+      "last_name": "Bennett",
+      "email": "olivia.bennett@example.com"
+    },
+    "title": "Mailing list correction",
+    "content": "Service ticket 4381 | Communications team\nOlivia Bennett reported that an invitation to the fund manager's annual meeting had gone to a former work inbox. She received the printed notice on time. The case concerns the online distribution list used by the events team.\n\n3 October | Client services\nThe client confirmed the email address already shown on the investment portal. Login alerts and ordinary statements reach her there. She asked us to stop copying her former employer on meeting invitations. We suspended the old entry in the events system while investigating.\n\n4 October | Events team\nThe organiser imported last year's attendee list when setting up the new event. That file predates Olivia's change of employer. We found a second entry under the correct name with a different domain. The organiser removed the old row and checked the exports scheduled for the following week.\n\n7 October | Adviser\nI sent a fresh invitation from the live list. Olivia accepted it while we were on the phone. She would like to receive the slides by email afterwards. The invitation now appears once in her calendar.\n\n9 October | Resolution\nThe events team will take its next list directly from the portal. Old spreadsheets will be archived with access restricted to the event lead. The team checked the separate postal delivery settings and left them as they were. The client agreed to close the ticket after receiving the test message."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Emma",
+      "last_name": "Smith",
+      "email": "smith.household@example.com"
+    },
+    "title": "Moving cost comparison",
+    "content": "Emma Smith | Notes from two viewing days\nThe estate agent gave Emma a list of costs for two possible first homes. Neither offer has been accepted. Emma currently rents her flat in Leeds and can remain there until the end of the spring term. She wants to avoid paying for two properties over the same month.\n\nEstimates in pounds | Terrace on Moor Road | Apartment at Station Court\nPurchase price | 182,000 | 177,500\nProposed deposit | 28,000 | 28,000\nBuilding survey | 630 | 480\nSolicitor | 1,180 | 1,260\nSearch pack | 310 | 310\nRemoval van | 390 | 320\nInitial repairs | 2,450 | 650\nYearly service charge | 0 | 1,350\nEstimated annual heating | 1,380 | 840\nParking permit | 85 | 220\n\nThe apartment brochure shows the address of the sales office on the cover. The actual unit has a different street entrance. The agent will confirm the plot number if Emma makes an offer. She asked us to keep sending all financial papers to her present flat until a move is complete. Both sets of figures are working estimates.\n\nFollow-up call with the conveyancer\n\nThe solicitor needs a recent statement showing the balance held for the deposit. The property agent's reservation form confirms an intention to buy, but the lender also wants to see how long the funds have been in Emma's savings account. Emma will download statements for the last six months. She asked the solicitor to check the notice period before setting an exchange date."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "Sophia",
+      "last_name": "Patel",
+      "email": "sophia.patel@example.com"
+    },
+    "title": "Employer payment register",
+    "content": "Linden Design Studio | Sophia Patel\nThe employee joined in February 2025. This register covers the first twelve complete pay periods. The payment date in each row is the date the bank accepted the payroll file. Basic pay remained at the annual rate of GBP 50,400. All figures are in pounds.\n\nPeriod | Gross pay | Deductions | Net pay | Bank reference\nMar 2025 | 4200.00 | 960.00 | 3240.00 | LD4036\nApr 2025 | 4200.00 | 964.00 | 3236.00 | LD4055\nMay 2025 | 4200.00 | 970.00 | 3230.00 | LD4074\nJun 2025 | 4200.00 | 970.00 | 3230.00 | LD4093\nJul 2025 | 4200.00 | 970.00 | 3230.00 | LD4112\nAug 2025 | 4200.00 | 973.00 | 3227.00 | LD4131\nSep 2025 | 4200.00 | 972.00 | 3228.00 | LD4150\nOct 2025 | 4200.00 | 970.00 | 3230.00 | LD4169\nNov 2025 | 4200.00 | 970.00 | 3230.00 | LD4188\nDec 2025 | 4200.00 | 976.00 | 3224.00 | LD4207\nJan 2026 | 4200.00 | 970.00 | 3230.00 | LD4226\nFeb 2026 | 4200.00 | 970.00 | 3230.00 | LD4245\n\nThe payroll officer checked the transfers against the employee record. Expense claims are paid by accounts payable on a different run. The small variations above arose from changes in taxable benefits. Sophia requested a signed copy to support her application for a mortgage."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "Charlotte",
+      "last_name": "Williams",
+      "email": "charlotte.williams@example.com"
+    },
+    "title": "Rowan Street rent roll",
+    "content": "Statement for Charlotte Williams\nThe agent collected rent on the first flat throughout the year. The second stood empty in February while contractors replaced a section of flooring. The landlord pays a management fee of eight percent on amounts collected. Repairs are shown separately.\n\n2026 | Flat 1 | Flat 2 | Management fee | Repairs | Remittance in GBP\nJan | 850 | 900 | 140.00 | 0 | 1610.00\nFeb | 850 | 0 | 68.00 | 625 | 157.00\nMar | 850 | 900 | 140.00 | 160 | 1450.00\nApr | 850 | 900 | 140.00 | 0 | 1610.00\nMay | 850 | 900 | 140.00 | 0 | 1610.00\nJun | 850 | 900 | 140.00 | 94 | 1516.00\nJul | 850 | 900 | 140.00 | 0 | 1610.00\nAug | 850 | 900 | 140.00 | 0 | 1610.00\nSep | 850 | 900 | 140.00 | 0 | 1610.00\nOct | 850 | 900 | 140.00 | 180 | 1430.00\nNov | 850 | 900 | 140.00 | 0 | 1610.00\nDec | 850 | 900 | 140.00 | 0 | 1610.00\n\nThe amount sent to the landlord excludes tenancy deposits. Those are held separately. Amounts shown for December are scheduled and will be confirmed on receipt of the last standing order. The mortgage lender collects the monthly instalment from Charlotte directly."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "Alexander Wei",
+      "last_name": "Chen",
+      "email": "alexander.chen@example.com"
+    },
+    "title": "Currency conversion confirmations",
+    "content": "Alexander Wei Chen | Consolidated settlement report\nThe bank exchanged surplus dollars for sterling in small amounts during the spring. Each order moved money between two accounts held in Alexander's name. Neither account paid interest during the period. The contract note states the number of pounds paid for each dollar and the fixed charge taken at settlement.\n\nTrade date | USD sold | Rate | Charge GBP | GBP credited\nApr 2025 | 1000 | 0.7710 | 4.00 | 767.00\nMay 2025 | 1250 | 0.7730 | 4.00 | 962.25\nJun 2025 | 1500 | 0.7750 | 4.00 | 1158.50\nJul 2025 | 1750 | 0.7770 | 4.00 | 1355.75\nAug 2025 | 1000 | 0.7790 | 4.00 | 775.00\nSep 2025 | 1250 | 0.7810 | 4.00 | 972.25\nOct 2025 | 1500 | 0.7830 | 4.00 | 1170.50\nNov 2025 | 1750 | 0.7850 | 4.00 | 1369.75\nDec 2025 | 1000 | 0.7870 | 4.00 | 783.00\nJan 2026 | 1250 | 0.7890 | 4.00 | 982.25\n\nUse the order dates above to trace the credits on the personal statement. The bank processed the payments as internal transfers. An earlier spreadsheet showed both sides as deposits after dropping the original currency column. The adviser corrected the import before preparing the review of household receipts."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "James",
+      "last_name": "Wilson",
+      "email": "james.wilson@example.com"
+    },
+    "title": "Quarterly drawings and salary",
+    "content": "Wilson Workshop Ltd | Director account reconciliation\nJames Wilson receives a salary for managing the workshop and may draw additional sums against his loan account. The company pays a dividend only after a separate resolution. For the review the accountant marked each transfer with its source and cross checked it against the relevant company record.\n\nPeriod | Salary after deductions | Loan repayments | Dividends | Total GBP\nQ1 2024 | 8100.00 | 0.00 | 0.00 | 8100.00\nQ2 2024 | 8100.00 | 0.00 | 0.00 | 8100.00\nQ3 2024 | 8100.00 | 0.00 | 0.00 | 8100.00\nQ4 2024 | 8100.00 | 900.00 | 0.00 | 9000.00\nQ1 2025 | 8100.00 | 0.00 | 0.00 | 8100.00\nQ2 2025 | 8100.00 | 0.00 | 0.00 | 8100.00\nQ3 2025 | 8100.00 | 0.00 | 0.00 | 8100.00\nQ4 2025 | 8100.00 | 1250.00 | 0.00 | 9350.00\nQ1 2026 | 8100.00 | 0.00 | 0.00 | 8100.00\nQ2 2026 | 8100.00 | 0.00 | 6300.00 | 14400.00\n\nThe loan repayments return cash James advanced to buy equipment. Only the payroll entries recur each quarter. The final line includes the June distribution for the shares held by James. Use the dividend voucher for the payment date and number of shares."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "Henry José",
+      "last_name": "Davies",
+      "email": "henry.davies@example.com"
+    },
+    "title": "Distribution account",
+    "content": "Estate of the late aunt of Henry Davies\nClosing statement prepared for the beneficiary\nThe executor sold the house in May and received the final bank interest in June. All payments to creditors cleared before the balance was divided. The ledger lists receipts as positive amounts and expenses as negative amounts. The estate account held no money before the first transfer.\n\nEntry | Amount GBP | Running balance GBP\nBank deposits | 12500.00 | 12500.00\nBuilding society balance | 18500.00 | 31000.00\nHouse completion | 228000.00 | 259000.00\nAccrued interest | 400.00 | 259400.00\nFuneral account | -4800.00 | 254600.00\nProperty clearance | -1200.00 | 253400.00\nConveyancing costs | -1750.00 | 251650.00\nAgent commission | -3150.00 | 248500.00\nUnpaid care account | -4900.00 | 243600.00\nUtilities | -600.00 | 243000.00\nExecutor fees | -3000.00 | 240000.00\nFirst distribution to co-beneficiary | -120000.00 | 120000.00\nDistribution to Henry Davies | -120000.00 | 0.00\n\nThe final two transfers represent equal shares of the remaining estate. Henry's payment was a capital distribution following probate. The estate will make no further scheduled payments. The signed receipt is enclosed with the completion paperwork."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "Daniel",
+      "last_name": "Smith",
+      "email": "smith.household@example.com"
+    },
+    "title": "Offer for the new post",
+    "content": "Private correspondence for Daniel Smith | 6 September 2026\n\nWe are pleased to offer you the position of operations lead at Harthill Print. The intended start date is 2 November. This offer depends on references and completion of the usual checks. The terms below replace the figures discussed by telephone.\n\nRemuneration\nThe proposed gross annual salary is GBP 43,200, payable monthly in arrears. The first pay run after joining will cover only the days worked in November. The annual performance award depends on the results of the division. No amount has been approved for the coming year.\n\nHours and location\nThe ordinary working week is thirty seven hours. You will attend the main office on Mondays and Wednesdays. Travel to the other sites may be claimed at the rates in the staff handbook. The line manager must approve overnight stays before booking.\n\nBenefits\nThe company offers a workplace pension through a separate provider. The administrator will issue an enrolment letter once your employment record is active. Please list any existing arrangements you wish to discuss during induction.\n\nNext steps\nPlease return the enclosed acceptance form before the end of the month. Until then the recruitment team will keep the vacancy open. This letter sets out the proposed terms. Payroll can issue confirmation of your first payment once you have joined and the bank has accepted the file."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "Jane",
+      "last_name": "Doe",
+      "email": "jane.doe@example.com"
+    },
+    "title": "Hours and pension estimates",
+    "content": "Jane Doe | Planning session with the benefits office\n\nJane expects to reduce her weekly hours before leaving work. The administrator modelled the effect of several retirement dates using her latest contributions. The table is an illustration prepared in September. Each line describes an alternative starting date for the same benefit.\n\nAge at first draw | Annual pension | Monthly equivalent | Quoted currency\n61 | 12000.00 | 1000.00 | GBP\n62 | 13080.00 | 1090.00 | GBP\n63 | 14160.00 | 1180.00 | GBP\n64 | 15120.00 | 1260.00 | GBP\n65 | 16200.00 | 1350.00 | GBP\n66 | 17400.00 | 1450.00 | GBP\n67 | 18600.00 | 1550.00 | GBP\n68 | 19920.00 | 1660.00 | GBP\n69 | 21360.00 | 1780.00 | GBP\n70 | 22920.00 | 1910.00 | GBP\n\nJane asked whether the figure at age sixty seven includes her state pension. The administrator confirmed that the table covers the occupational scheme alone. She will bring the separate state forecast to the next meeting. The options assume no cash lump sum at retirement. Payment will begin only after she returns a signed election and the scheme confirms the date. No election is recorded in this file."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "Isabella",
+      "last_name": "Rossi",
+      "email": "isabella.rossi@example.com"
+    },
+    "title": "Studio orders awaiting settlement",
+    "content": "Isabella Rossi | Outstanding invoices at the end of July\nThe studio bills one fee when a design is approved and another on completion of installation. Several open items relate to the same exhibition. The travel column records costs recharged at the amount paid. Figures are in GBP.\n\nReference | Project | Professional fee | Travel | Due date | Collection status\nIR-231 | Local history gallery | 440.00 | 0.00 | 4 Aug 2026 | Invoice sent\nIR-232 | Maritime collection | 505.00 | 22.00 | 6 Aug 2026 | Awaiting sign-off\nIR-233 | North wing lighting | 570.00 | 44.00 | 8 Aug 2026 | Purchase order requested\nIR-234 | Travelling display | 635.00 | 66.00 | 10 Aug 2026 | Invoice sent\nIR-235 | Botanical prints | 700.00 | 0.00 | 12 Aug 2026 | Awaiting sign-off\nIR-236 | Museum foyer | 765.00 | 22.00 | 14 Aug 2026 | Purchase order requested\nIR-237 | Riverside gallery | 830.00 | 44.00 | 16 Aug 2026 | Invoice sent\nIR-238 | Children's workshop | 895.00 | 66.00 | 18 Aug 2026 | Awaiting sign-off\nIR-239 | Picture store | 960.00 | 0.00 | 20 Aug 2026 | Purchase order requested\nIR-240 | Oral history room | 1025.00 | 22.00 | 22 Aug 2026 | Invoice sent\nIR-241 | Print fair | 1090.00 | 44.00 | 24 Aug 2026 | Awaiting sign-off\nIR-242 | Festival entrance | 1155.00 | 66.00 | 26 Aug 2026 | Purchase order requested\n\nThe bookkeeper will remove an item from the list on receipt of cleared funds. The gallery at the riverside has queried the travel charge. The remaining clients have acknowledged receipt of the invoice. These orders belong to the next collection cycle and are excluded from the cash figures for July."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "William",
+      "last_name": "Thompson",
+      "email": "william.thompson@example.com"
+    },
+    "title": "Coupon credit advices",
+    "content": "William Thompson | Custody income account\nThe bank collected interest from six government bonds held in the pension portfolio. Each holding pays twice a year. The face values stayed constant during the period. Payments were credited to the cash reserve on the dates below.\n\nSettlement | Holding | Nominal GBP | Annual coupon | Cash received GBP\n15 Jan 2026 | Treasury 2028 | 15000 | 2% | 150.00\n15 Feb 2026 | Treasury 2029 | 35000 | 3% | 525.00\n15 Mar 2026 | Treasury 2030 | 40000 | 4% | 800.00\n15 Apr 2026 | Treasury 2031 | 20000 | 3.5% | 350.00\n15 May 2026 | Treasury 2032 | 24000 | 2.5% | 300.00\n15 Jun 2026 | Treasury 2033 | 45000 | 4.5% | 1012.50\n15 Jul 2026 | Treasury 2028 | 15000 | 2% | 150.00\n15 Aug 2026 | Treasury 2029 | 35000 | 3% | 525.00\n15 Sep 2026 | Treasury 2030 | 40000 | 4% | 800.00\n15 Oct 2026 | Treasury 2031 | 20000 | 3.5% | 350.00\n15 Nov 2026 | Treasury 2032 | 24000 | 2.5% | 300.00\n15 Dec 2026 | Treasury 2033 | 45000 | 4.5% | 1012.50\n\nThe adviser reconciled the bank credits against the custody record. Market price movements have no entry here. The January remittance arrived after the holiday and appears on the next working day's statement. William asked that the receipts be held in cash for upcoming household withdrawals."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "William",
+      "last_name": "Thompson",
+      "email": "william.thompson@example.com"
+    },
+    "title": "Custodian weighting history",
+    "content": "William Thompson | Quarterly look-through\nEach figure is a percentage of the market value at quarter end. The custodian reports corporate credit separately from sovereign debt. Cash includes accrued interest once it has settled. Fees have already been deducted.\n\nPeriod | UK government bonds | Global equities | Cash | Corporate debt\nQ1 2024 | 58% | 19% | 18% | 5%\nQ2 2024 | 57% | 20% | 18% | 5%\nQ3 2024 | 55% | 22% | 18% | 5%\nQ4 2024 | 56% | 21% | 18% | 5%\nQ1 2025 | 54% | 23% | 18% | 5%\nQ2 2025 | 53% | 24% | 18% | 5%\nQ3 2025 | 53% | 24% | 18% | 5%\nQ4 2025 | 58% | 22% | 15% | 5%\nQ1 2026 | 55% | 25% | 15% | 5%\nQ2 2026 | 50% | 30% | 15% | 5%\nQ3 2026 | 51% | 29% | 15% | 5%\nQ4 2026 | 52% | 28% | 15% | 5%\n\nThe first quarter of 2026 saw a three point rise in shares. In April the manager switched part of the government bond holding into a global tracker. The subsequent changes reflect relative price moves. William asked for the December report to be printed with this history on the facing page so that he can compare the present mix with the preceding two years."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Olivia",
+      "last_name": "Bennett",
+      "email": "olivia.bennett@example.com"
+    },
+    "title": "Manager voting register",
+    "content": "Stewardship review for Olivia Bennett\nThe investment team requested a sample of decisions made on behalf of the pooled fund. The manager supplied the following extract for the year. The decision column records how the fund cast its votes. It does not measure how much money the fund invested in the company.\n\nIssuer | Resolution | Vote | Reason\nFen Freight|Climate disclosure|For|Report omits leased fleet\nMill Paper|Chair election|Against|Chair also serves as chief executive\nHolloway Foods|Packaging plan|For|Annual waste target proposed\nAlder Bank|Bonus award|Against|Performance hurdle removed\nRed Kite Power|Safety report|For|Contract labour excluded from statistics\nHarbour Glass|Director election|Abstain|Nominee biography incomplete\nBlue Bell Retail|Workforce survey|For|Staff turnover increasing\nNorth Metal|Auditor renewal|Against|Long tenure without review\nAsh Telecom|Pay policy|Against|Share awards lack cap\nQuarry Logistics|Supplier checks|For|Independent review requested\n\nThe manager will send Olivia the minutes of the meetings with the two boards that amended their proposals. The voting record will be discussed separately from the check on fossil fuel exclusions.\n\nFollow-up minutes\n\nAt Fen Freight the board agreed to publish mileage from hired vehicles with the next set of operating figures. Olivia asked for the figures to be broken down by vehicle type because the refrigerated fleet accounts for most of the fuel used on night runs. The manager agreed to compare actual fuel purchases with the assumptions used in the annual climate report.\n\nAt Alder Bank the remuneration committee agreed to reinstate a minimum period before senior staff can sell shares awarded under the bonus scheme. The investment team will review the revised pay policy at the next meeting. The manager kept the opposing vote on record because the change was announced after the ballot closed.\n\nExclusions review\n\nOlivia separately asked the team to check the index tracker against the family's signed mandate. The screen uses the share of revenue from thermal coal extraction. A holding can breach that restriction even when the fund has voted in favour of every climate disclosure motion put to its shareholders. The team requested the underlying issuer list and a breakdown of sales from the mining division.\n\nAt the next quarterly meeting Olivia wants to see which of the two managers sought a change in the board's behaviour and which reduced their holdings. The secretary will circulate the voting register with the meeting invitation. An exception report will follow when the manager has delivered the underlying revenue figures."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Alexander Wei",
+      "last_name": "Chen",
+      "email": "alexander.chen@example.com"
+    },
+    "title": "Location and currency schedule",
+    "content": "Alexander Wei Chen | Combined custody accounts at 30 June\nThe accounts use their local reporting currencies. The currency in the third column is the currency of the holding. Location identifies the custodian. Market values have been translated into pounds for this report using the same closing time.\n\nMarket | Holding | Currency | GBP value | Custodian location\nLondon | UK government bonds | GBP | 8400.00 | Singapore\nNew York | North American shares | USD | 10520.00 | London\nSingapore | Asia dividend fund | SGD | 12640.00 | London\nDublin | Euro corporate bonds | EUR | 14760.00 | Singapore\nLondon | Pacific index | GBP | 16880.00 | London\nNew York | US treasury notes | USD | 19000.00 | London\nSingapore | Global infrastructure | SGD | 21120.00 | Singapore\nDublin | Cash reserve | EUR | 23240.00 | London\nLondon | Investment grade credit | GBP | 25360.00 | London\nNew York | Small companies | USD | 27480.00 | Singapore\nSingapore | Property fund | SGD | 29600.00 | London\nDublin | Settlement cash | EUR | 31720.00 | London\n\nThe September forward was arranged after this valuation date. Derivative positions will appear on a separate sheet in the next report. Alexander requested a breakdown by currency because an account held in London can contain instruments that settle in dollars."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Sophia",
+      "last_name": "Patel",
+      "email": "sophia.patel@example.com"
+    },
+    "title": "Regular purchase confirmations",
+    "content": "Sophia Patel | Monthly plan\nThe platform receives GBP 450 by standing order. It invests the full amount in units of the broad market fund at the next dealing point. Fractional units are credited to four decimal places. The table records units acquired in each trade, before any later sales.\n\nTrade month | Cash GBP | Unit price GBP | Units | Contract\nDec 2025 | 450.00 | 11.00 | 40.9091 | RP-3577\nJan 2026 | 450.00 | 11.15 | 40.3587 | RP-3586\nFeb 2026 | 450.00 | 10.70 | 42.0561 | RP-3595\nMar 2026 | 450.00 | 10.30 | 43.6893 | RP-3604\nApr 2026 | 450.00 | 10.45 | 43.0622 | RP-3613\nMay 2026 | 450.00 | 10.87 | 41.3983 | RP-3622\nJun 2026 | 450.00 | 11.34 | 39.6825 | RP-3631\nJul 2026 | 450.00 | 11.89 | 37.8469 | RP-3640\nAug 2026 | 450.00 | 11.56 | 38.9273 | RP-3649\nSep 2026 | 450.00 | 11.30 | 39.8230 | RP-3658\nOct 2026 | 450.00 | 11.73 | 38.3632 | RP-3667\nNov 2026 | 450.00 | 12.10 | 37.1901 | RP-3676\n\nAt the September review Sophia kept the order unchanged. She asked the platform to continue reinvesting distributions inside the accumulation class. The account summary shows the value at the end of each month separately from the cash that went in."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Emma",
+      "last_name": "Smith",
+      "email": "smith.household@example.com"
+    },
+    "title": "Access terms on savings accounts",
+    "content": "Comparison prepared for Emma Smith\nThe solicitor expects to give five working days' notice of the amount needed on exchange. Emma asked which accounts could release the deposit within that interval. These are the conditions in the product sheets she brought to the meeting.\n\nProduct | Notice period | Penalty if released early | Access method\nEveryday saver | None | None | Online transfer\nBranch book | Same day | None | In person with passbook\nThirty day account | 30 days | One month of interest | Secure message\nSeasonal bond | Until September | Access unavailable | Maturity instruction\nCash reserve | One working day | None | Online transfer\nRegular saver | None | Reduced bonus | Telephone\nNotice deposit | 90 days | Three months of interest | Signed form\nFixed term deposit | Twelve months | Access unavailable | Maturity instruction\nReward account | None | Monthly reward lost | Mobile application\nPostal saver | Seven working days | None | Written request\n\nEmma crossed out the two fixed term products because completion might move forward. She wants to keep a small amount in the branch account for the survey fee. The remainder must be available by bank transfer. She has not authorised a change to the existing savings arrangement.\n\nTelephone note\n\nEmma asked the bank how long it would take a new payee to clear the security checks. The branch advised her to register the solicitor in advance and to confirm the account details by calling the office on its usual number. The bank applies a daily transfer ceiling. The branch manager offered to arrange a single payment in person once the completion notice arrives."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Daniel",
+      "last_name": "Smith",
+      "email": "smith.household@example.com"
+    },
+    "title": "Charges comparison",
+    "content": "Daniel Smith | Figures supplied by the two providers\nThe smaller deferred pot has a transfer value of GBP 32,000. The new plan administrator quoted a fixed annual platform charge plus a percentage of the balance. The old administrator quoted a single annual rate. The comparison uses round amounts to show where the charges cross over. It assumes a constant balance for a full year.\n\nBalance GBP | Existing plan at 0.65 percent | New plan at 0.30 percent plus GBP 60 | Difference\n4000 | 26.00 | 72.00 | -46.00\n8000 | 52.00 | 84.00 | -32.00\n12000 | 78.00 | 96.00 | -18.00\n16000 | 104.00 | 108.00 | -4.00\n20000 | 130.00 | 120.00 | 10.00\n24000 | 156.00 | 132.00 | 24.00\n28000 | 182.00 | 144.00 | 38.00\n32000 | 208.00 | 156.00 | 52.00\n36000 | 234.00 | 168.00 | 66.00\n40000 | 260.00 | 180.00 | 80.00\n44000 | 286.00 | 192.00 | 94.00\n48000 | 312.00 | 204.00 | 108.00\n\nThe old plan's exit fee has expired. The team requested a separate illustration of dealing costs and the time the account could spend in cash during a transfer. The larger scheme carries a benefit for the surviving partner and is outside the scope of this calculation."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Henry José",
+      "last_name": "Davies",
+      "email": "henry.davies@example.com"
+    },
+    "title": "University payment calendar",
+    "content": "Henry Davies | Two grandchildren\nThe family estimated the first term of university for each child and agreed to revisit the figures once courses have been chosen. The proposed payments cover accommodation and books. The figures below are placeholders in pounds. The family has yet to decide whether to pay the universities directly.\n\nAcademic year | Term | Older child | Younger child | Total\n2028/29 | Autumn | 2000 | 0 | 2000\n2028/29 | Spring | 2000 | 0 | 2000\n2028/29 | Summer | 2000 | 0 | 2000\n2029/30 | Autumn | 2000 | 0 | 2000\n2029/30 | Spring | 2000 | 0 | 2000\n2029/30 | Summer | 2000 | 0 | 2000\n2030/31 | Autumn | 2000 | 2200 | 4200\n2030/31 | Spring | 2000 | 2200 | 4200\n2030/31 | Summer | 2000 | 2200 | 4200\n2031/32 | Autumn | 0 | 2200 | 2200\n2031/32 | Spring | 0 | 2200 | 2200\n2031/32 | Summer | 0 | 2200 | 2200\n2032/33 | Autumn | 0 | 2200 | 2200\n2032/33 | Spring | 0 | 2200 | 2200\n2032/33 | Summer | 0 | 2200 | 2200\n\nThe peak requirement falls in the academic year in which both children may be studying. Henry asked for a separate illustration of living costs if one child stays at home. The executor's distribution is already in his bank account. No payment to a university or child appears in the current statement."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Isabella",
+      "last_name": "Rossi",
+      "email": "isabella.rossi@example.com"
+    },
+    "title": "Reserve adequacy exercise",
+    "content": "Isabella Rossi | Workshop with adviser\nThe studio pays rent on the first day of each month. Isabella often receives project fees several weeks after signing off a design. The adviser tested a delay in payments from a major museum. Each line below represents a different scenario starting from the same reserve of GBP 24,000. The figures are illustrative.\n\nWeeks without receipts | Drawings GBP | Studio costs GBP | Cash remaining GBP\n1 | 680.00 | 290.00 | 23030.00\n2 | 1360.00 | 580.00 | 22060.00\n3 | 2040.00 | 870.00 | 21090.00\n4 | 2720.00 | 1160.00 | 20120.00\n5 | 3400.00 | 1450.00 | 19150.00\n6 | 4080.00 | 1740.00 | 18180.00\n7 | 4760.00 | 2030.00 | 17210.00\n8 | 5440.00 | 2320.00 | 16240.00\n9 | 6120.00 | 2610.00 | 15270.00\n10 | 6800.00 | 2900.00 | 14300.00\n11 | 7480.00 | 3190.00 | 13330.00\n12 | 8160.00 | 3480.00 | 12360.00\n\nIsabella marked the point at which she would prefer to postpone a discretionary purchase. The adviser will compare the cost of keeping cash on instant access with using a short notice account for part of the balance. Isabella asked that no money be locked away before the client approves the next stage of the exhibition."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Jane",
+      "last_name": "Doe",
+      "email": "jane.doe@example.com"
+    },
+    "title": "Spending priorities after work",
+    "content": "Jane Doe | Household planning sheet\nJane estimated her regular outgoings once commuting ends. She split the list into items that must be paid every month and those she could postpone. The figures are drawn from her notebook and will be updated when the next set of household bills arrives.\n\nItem | Monthly GBP | Priority | Timing\nCouncil tax|145|Essential|Average over twelve months\nHeating|58|Essential|Direct debit\nElectricity|41|Essential|Direct debit\nFood|245|Essential|Weekly\nInsurance|46|Essential|Annual renewal\nTelephone|19|Essential|Monthly\nTrain fares|58|Flexible|Family visits\nSwimming|26|Flexible|Monthly membership\nRoof repairs|80|Essential|Reserve for winter\nGardening|35|Flexible|Spring and summer\nDay trips|60|Flexible|Summer\nBirthday gifts|30|Flexible|Several dates\n\nShe would like predictable receipts to cover the first group and is comfortable paying for travel from savings. The adviser will compare the spending schedule with the workplace scheme illustrations once Jane has made a decision about her final working year. She has yet to request a pension payment.\n\nAnnual costs\n\nThe first draft used a full annual insurance premium in the renewal month and a monthly reserve for the same policy. Jane removed the duplicate item. The reserve is now the only allowance for insurance in the regular spending table. She also included the cost of a weekly return rail fare during school holidays in the travel figure.\n\nThe adviser tested an alternative under which Jane continues to work three days a week. The figures represent changes in planned monthly expenditure measured against complete retirement. A positive amount means the item costs more while she continues working.\n\nMonth | Commuting GBP | Lunches GBP | Fewer day trips GBP | Difference GBP\nJan | 80.00 | 40.00 | -30.00 | 90.00\nFeb | 96.00 | 48.00 | -30.00 | 114.00\nMar | 112.00 | 56.00 | -30.00 | 138.00\nApr | 72.00 | 36.00 | -30.00 | 78.00\nMay | 80.00 | 40.00 | -30.00 | 90.00\nJun | 96.00 | 48.00 | -30.00 | 114.00\nJul | 64.00 | 32.00 | -30.00 | 66.00\nAug | 48.00 | 24.00 | -30.00 | 42.00\nSep | 104.00 | 52.00 | -30.00 | 126.00\nOct | 112.00 | 56.00 | -30.00 | 138.00\nNov | 96.00 | 48.00 | -30.00 | 114.00\nDec | 72.00 | 36.00 | -30.00 | 78.00\n\nThe office may allow two days at home during the winter. Jane will bring the proposed timetable to the next meeting. She asked the adviser to keep the expenses in this comparison separate from the estimate of her future pension. The benefits administrator has yet to calculate the effect of reduced working hours on the final pension."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Charlotte",
+      "last_name": "Williams",
+      "email": "charlotte.williams@example.com"
+    },
+    "title": "Landlord service account archive",
+    "content": "Rowan Street | Management file for Charlotte Williams\nThe landlord requested a combined record of work on the two rental flats to support a claim for repairs. The agent supplied the maintenance file followed by the check on the account holder. The contractor bills the agency separately for parts and labour. Each job carries the date on which the invoice was approved.\n\nJob | Month | Unit | Work completed | Contractor | Parts GBP | Labour GBP | Total GBP\nRW-2055 | Jan 2024 | 1 | Adjust stiff window latch | Dale Works | 12.00 | 30.00 | 42.00\nRW-2056 | Feb 2024 | 2 | Trace shower leak | Vale Repairs | 19.00 | 45.00 | 64.00\nRW-2057 | Mar 2024 | 1 | Repair outside light | Fox Maintenance | 26.00 | 60.00 | 86.00\nRW-2058 | Apr 2024 | 2 | Replace faulty stopcock | Dale Works | 33.00 | 75.00 | 108.00\nRW-2059 | May 2024 | 1 | Fit new cylinder lock | Vale Repairs | 40.00 | 30.00 | 70.00\nRW-2060 | Jun 2024 | 2 | Replace smoke detector | Fox Maintenance | 47.00 | 45.00 | 92.00\nRW-2061 | Jul 2024 | 1 | Clear blocked waste pipe | Dale Works | 54.00 | 60.00 | 114.00\nRW-2062 | Aug 2024 | 2 | Seal rear window | Vale Repairs | 61.00 | 75.00 | 136.00\nRW-2063 | Sep 2024 | 1 | Clean kitchen extractor | Fox Maintenance | 68.00 | 30.00 | 98.00\nRW-2064 | Oct 2024 | 2 | Replace cracked socket | Dale Works | 75.00 | 45.00 | 120.00\nRW-2065 | Nov 2024 | 1 | Repair garden gate | Vale Repairs | 82.00 | 60.00 | 142.00\nRW-2066 | Dec 2024 | 2 | Pressure test radiator | Fox Maintenance | 89.00 | 75.00 | 164.00\nRW-2067 | Jan 2025 | 1 | Refit kitchen cupboard | Dale Works | 14.00 | 30.00 | 44.00\nRW-2068 | Feb 2025 | 2 | Renew bathroom seal | Vale Repairs | 21.00 | 45.00 | 66.00\nRW-2069 | Mar 2025 | 1 | Check boiler controls | Fox Maintenance | 28.00 | 60.00 | 88.00\nRW-2070 | Apr 2025 | 2 | Fix stair handrail | Dale Works | 35.00 | 75.00 | 110.00\nRW-2071 | May 2025 | 1 | Bleed heating circuit | Vale Repairs | 42.00 | 30.00 | 72.00\nRW-2072 | Jun 2025 | 2 | Replace front door bell | Fox Maintenance | 49.00 | 45.00 | 94.00\nRW-2073 | Jul 2025 | 1 | Inspect loft insulation | Dale Works | 56.00 | 60.00 | 116.00\nRW-2074 | Aug 2025 | 2 | Repair sash cord | Vale Repairs | 63.00 | 75.00 | 138.00\nRW-2075 | Sep 2025 | 1 | Replace worn hinge | Fox Maintenance | 70.00 | 30.00 | 100.00\nRW-2076 | Oct 2025 | 2 | Renew drain cover | Dale Works | 77.00 | 45.00 | 122.00\nRW-2077 | Nov 2025 | 1 | Reset hot water timer | Vale Repairs | 84.00 | 60.00 | 144.00\nRW-2078 | Dec 2025 | 2 | Install safety catch | Fox Maintenance | 91.00 | 75.00 | 166.00\nRW-2079 | Jan 2026 | 1 | Reseal bath panel | Dale Works | 16.00 | 30.00 | 46.00\nRW-2080 | Feb 2026 | 2 | Check fuse box | Vale Repairs | 23.00 | 45.00 | 68.00\nRW-2081 | Mar 2026 | 1 | Replace vent grille | Fox Maintenance | 30.00 | 60.00 | 90.00\nRW-2082 | Apr 2026 | 2 | Rehang inner door | Dale Works | 37.00 | 75.00 | 112.00\nRW-2083 | May 2026 | 1 | Service gas boiler | Vale Repairs | 44.00 | 30.00 | 74.00\nRW-2084 | Jun 2026 | 2 | Replace dimmer switch | Fox Maintenance | 51.00 | 45.00 | 96.00\n\nContractors used the street entrance in the morning to avoid disturbing the residents in the evening. The agent matched the photographs on each invoice to the inventory. The landlord queried the October callout and received a copy of the contractor's note. The agency will attach this archive to the year-end statement.\n\nOwner identification, received separately\nCharlotte's bank issued a certified personal statement on 8 October 2026. The first page identifies Charlotte Williams and her residential address at 11 Fern Bank, Derby DE1 0ZZ. The agent verified that she lives at Fern Bank. Neither of the Rowan Street tenants appears on this statement."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "James",
+      "last_name": "Wilson",
+      "email": "james.wilson@example.com"
+    },
+    "title": "Workshop dispatch archive",
+    "content": "Wilson Workshop Ltd | Dispatch register\nThe office manager asked James Wilson to authorise a review of deliveries after the move to Mill Yard. Orders placed before the move can still show the old collection point. The list records where goods were delivered. Several business customers operate more than one branch.\n\nWeek | Order | Consignee | Delivery address | Items | Packages | Delivery record\n2026-01-05 | WW741 | Firth School | 2 School Lane | shelving | 1 | Signed at goods entrance\n2026-01-12 | WW744 | Lime Cafe | 4 Market Walk | counter tops | 2 | Accepted by duty manager\n2026-01-19 | WW747 | West Park Books | 6 Park Street | drawer fronts | 3 | Delivered to store room\n2026-01-26 | WW750 | Northlight Design | 8 Mill Court | pine benches | 4 | Collected from van\n2026-02-02 | WW753 | The Gallery | 10 Dock Road | display cases | 5 | Signed at goods entrance\n2026-02-09 | WW756 | Beck Library | 12 Beech Avenue | shelving | 1 | Accepted by duty manager\n2026-02-16 | WW759 | Grove Stores | 14 South Parade | counter tops | 2 | Delivered to store room\n2026-02-23 | WW762 | Firth School | 2 School Lane | drawer fronts | 3 | Collected from van\n2026-03-02 | WW765 | Lime Cafe | 4 Market Walk | pine benches | 4 | Signed at goods entrance\n2026-03-09 | WW768 | West Park Books | 6 Park Street | display cases | 5 | Accepted by duty manager\n2026-03-16 | WW771 | Northlight Design | 8 Mill Court | shelving | 1 | Delivered to store room\n2026-03-23 | WW774 | The Gallery | 10 Dock Road | counter tops | 2 | Collected from van\n2026-03-30 | WW777 | Beck Library | 12 Beech Avenue | drawer fronts | 3 | Signed at goods entrance\n2026-04-06 | WW780 | Grove Stores | 14 South Parade | pine benches | 4 | Accepted by duty manager\n2026-04-13 | WW783 | Firth School | 2 School Lane | display cases | 5 | Delivered to store room\n2026-04-20 | WW786 | Lime Cafe | 4 Market Walk | shelving | 1 | Collected from van\n2026-04-27 | WW789 | West Park Books | 6 Park Street | counter tops | 2 | Signed at goods entrance\n2026-05-04 | WW792 | Northlight Design | 8 Mill Court | drawer fronts | 3 | Accepted by duty manager\n2026-05-11 | WW795 | The Gallery | 10 Dock Road | pine benches | 4 | Delivered to store room\n2026-05-18 | WW798 | Beck Library | 12 Beech Avenue | display cases | 5 | Collected from van\n2026-05-25 | WW801 | Grove Stores | 14 South Parade | shelving | 1 | Signed at goods entrance\n2026-06-01 | WW804 | Firth School | 2 School Lane | counter tops | 2 | Accepted by duty manager\n2026-06-08 | WW807 | Lime Cafe | 4 Market Walk | drawer fronts | 3 | Delivered to store room\n2026-06-15 | WW810 | West Park Books | 6 Park Street | pine benches | 4 | Collected from van\n2026-06-22 | WW813 | Northlight Design | 8 Mill Court | display cases | 5 | Signed at goods entrance\n2026-06-29 | WW816 | The Gallery | 10 Dock Road | shelving | 1 | Accepted by duty manager\n2026-07-06 | WW819 | Beck Library | 12 Beech Avenue | counter tops | 2 | Delivered to store room\n2026-07-13 | WW822 | Grove Stores | 14 South Parade | drawer fronts | 3 | Collected from van\n2026-07-20 | WW825 | Firth School | 2 School Lane | pine benches | 4 | Signed at goods entrance\n2026-07-27 | WW828 | Lime Cafe | 4 Market Walk | display cases | 5 | Accepted by duty manager\n2026-08-03 | WW831 | West Park Books | 6 Park Street | shelving | 1 | Delivered to store room\n2026-08-10 | WW834 | Northlight Design | 8 Mill Court | counter tops | 2 | Collected from van\n2026-08-17 | WW837 | The Gallery | 10 Dock Road | drawer fronts | 3 | Signed at goods entrance\n2026-08-24 | WW840 | Beck Library | 12 Beech Avenue | pine benches | 4 | Accepted by duty manager\n2026-08-31 | WW843 | Grove Stores | 14 South Parade | display cases | 5 | Delivered to store room\n\nThe dispatch clerk issued corrected labels for the remaining stock. The warehouse retained the signed delivery slips for the quarter. The finance team uses the order number to reconcile invoice queries. All locations in this extract belong to trade customers. The register cannot establish where a director or employee lives."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Henry José",
+      "last_name": "Davies",
+      "email": "henry.davies@example.com"
+    },
+    "title": "Redirection case history",
+    "content": "Henry Davies | Service history\nThe branch prepared this record after several items were returned. It brings together the outgoing mail register, the notes of two calls with the family and the record of the visit at which contact details were restored. Items marked held have not left the branch.\n\nPart 1. Distribution record\nReference | Period | Channel | Enclosure | Recipient | Delivery status\nHD-3301 | Nov 2025 | Second class | Account statement | Henry Davies | Sent to previous home\nHD-3302 | Nov 2025 | Registered post | Portfolio report | Henry Davies | Sent to previous home\nHD-3303 | Nov 2025 | Secure inbox | Valuation | Account holder | Opened\nHD-3304 | Dec 2025 | Second class | Fee receipt | Henry Davies | Sent to previous home\nHD-3305 | Dec 2025 | Registered post | Meeting letter | Henry Davies | Sent to previous home\nHD-3306 | Dec 2025 | Secure inbox | Interest schedule | Account holder | Opened\nHD-3307 | Jan 2026 | Second class | Contract note | Henry Davies | Sent to previous home\nHD-3308 | Jan 2026 | Registered post | Account statement | Henry Davies | Sent to previous home\nHD-3309 | Jan 2026 | Secure inbox | Portfolio report | Account holder | Available\nHD-3310 | Feb 2026 | Second class | Valuation | Henry Davies | Sent to previous home\nHD-3311 | Feb 2026 | Registered post | Fee receipt | Henry Davies | Sent to previous home\nHD-3312 | Feb 2026 | Secure inbox | Meeting letter | Account holder | Opened\nHD-3313 | Mar 2026 | Second class | Interest schedule | Henry Davies | Sent to previous home\nHD-3314 | Mar 2026 | Registered post | Contract note | Henry Davies | Sent to previous home\nHD-3315 | Mar 2026 | Secure inbox | Account statement | Account holder | Opened\nHD-3316 | Apr 2026 | Second class | Portfolio report | Henry Davies | Sent to previous home\nHD-3317 | Apr 2026 | Registered post | Valuation | Henry Davies | Sent to previous home\nHD-3318 | Apr 2026 | Secure inbox | Fee receipt | Account holder | Opened\nHD-3319 | May 2026 | Second class | Meeting letter | Henry Davies | Sent to previous home\nHD-3320 | May 2026 | Registered post | Interest schedule | Henry Davies | Sent to previous home\nHD-3321 | May 2026 | Secure inbox | Contract note | Account holder | Available\nHD-3322 | Jun 2026 | Second class | Account statement | Henry Davies | Sent to previous home\nHD-3323 | Jun 2026 | Registered post | Portfolio report | Henry Davies | Sent to previous home\nHD-3324 | Jun 2026 | Secure inbox | Valuation | Account holder | Opened\nHD-3325 | Jul 2026 | Second class | Fee receipt | Henry Davies | Sent to previous home\nHD-3326 | Jul 2026 | Registered post | Meeting letter | Henry Davies | Returned unopened\nHD-3327 | Jul 2026 | Secure inbox | Interest schedule | Account holder | Opened\nHD-3328 | Aug 2026 | Second class | Contract note | Henry Davies | Returned unopened\nHD-3329 | Aug 2026 | Registered post | Account statement | Henry Davies | Returned unopened\nHD-3330 | Aug 2026 | Secure inbox | Portfolio report | Account holder | Opened\nHD-3331 | Sep 2026 | Second class | Valuation | Henry Davies | Held at branch\nHD-3332 | Sep 2026 | Registered post | Fee receipt | Henry Davies | Held at branch\nHD-3333 | Sep 2026 | Secure inbox | Meeting letter | Account holder | Available\nHD-3334 | Oct 2026 | Second class | Interest schedule | Henry Davies | Held at branch\nHD-3335 | Oct 2026 | Registered post | Contract note | Henry Davies | Held at branch\nHD-3336 | Oct 2026 | Secure inbox | Account statement | Account holder | Opened\n\nPart 2. Telephone enquiries\nThe daughter who contacted the office knew the old postcode and the approximate value of the account. She offered to collect the papers. The clerk left them in the locked cabinet and arranged a call with Henry at the number already on file. Henry asked the office to keep using his secure inbox. The family had completed a sale during the summer and he was staying with friends while work on a new flat was finished.\n\nPart 3. Branch visit on 6 November 2026\nHenry brought a telephone contract showing his old house and a council tax notice for his new flat. The officer returned the old contract. The notice names Henry Davies as the resident at Flat 5, 2 Wren Lane, Chester CH1 0ZZ from 1 October. Henry signed the change form in person and collected the held letters. The new postal details now match the council record."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Alexander Wei",
+      "last_name": "Chen",
+      "email": "alexander.chen@example.com"
+    },
+    "title": "International post and custody instructions",
+    "content": "Alexander Wei Chen | Review of cross-border correspondence\nThe London team handles adviser meetings. The Singapore team sends original custody statements to the client's appointed record keeper. A recent delivery query prompted a comparison of the two registers. An entry in the collection column identifies the office at which a signed copy is kept. The bank uses the same reference on the covering letter and the uploaded image.\n\nDate issued | Custody reference | Document | Currency | Collection | Delivery route | Receipt\n12 Dec 2024 | AC-620 | Dividend advice | SGD | Singapore | Custodian courier | Copy requested\n12 Dec 2024 | AC-627 | Settlement record | GBP | London | Personal portal | Confirmed 14 Dec 2024\n12 Jan 2025 | AC-634 | Tax certificate | USD | Singapore | Custodian courier | Confirmed 15 Jan 2025\n12 Jan 2025 | AC-641 | Quarterly valuation | SGD | London | Personal portal | Confirmed 16 Jan 2025\n12 Feb 2025 | AC-648 | Trade confirmation | GBP | Singapore | Custodian courier | Confirmed 17 Feb 2025\n12 Feb 2025 | AC-655 | Interest credit | USD | London | Personal portal | Confirmed 18 Feb 2025\n12 Mar 2025 | AC-662 | Fee breakdown | SGD | Singapore | Custodian courier | Confirmed 13 Mar 2025\n12 Mar 2025 | AC-669 | Dividend advice | GBP | London | Personal portal | Confirmed 14 Mar 2025\n12 Apr 2025 | AC-676 | Settlement record | USD | Singapore | Custodian courier | Confirmed 15 Apr 2025\n12 Apr 2025 | AC-683 | Tax certificate | SGD | London | Personal portal | Copy requested\n12 May 2025 | AC-690 | Quarterly valuation | GBP | Singapore | Custodian courier | Confirmed 17 May 2025\n12 May 2025 | AC-697 | Trade confirmation | USD | London | Personal portal | Confirmed 18 May 2025\n12 Jun 2025 | AC-704 | Interest credit | SGD | Singapore | Custodian courier | Confirmed 13 Jun 2025\n12 Jun 2025 | AC-711 | Fee breakdown | GBP | London | Personal portal | Confirmed 14 Jun 2025\n12 Jul 2025 | AC-718 | Dividend advice | USD | Singapore | Custodian courier | Confirmed 15 Jul 2025\n12 Jul 2025 | AC-725 | Settlement record | SGD | London | Personal portal | Confirmed 16 Jul 2025\n12 Aug 2025 | AC-732 | Tax certificate | GBP | Singapore | Custodian courier | Confirmed 17 Aug 2025\n12 Aug 2025 | AC-739 | Quarterly valuation | USD | London | Personal portal | Confirmed 18 Aug 2025\n12 Sep 2025 | AC-746 | Trade confirmation | SGD | Singapore | Custodian courier | Copy requested\n12 Sep 2025 | AC-753 | Interest credit | GBP | London | Personal portal | Confirmed 14 Sep 2025\n12 Oct 2025 | AC-760 | Fee breakdown | USD | Singapore | Custodian courier | Confirmed 15 Oct 2025\n12 Oct 2025 | AC-767 | Dividend advice | SGD | London | Personal portal | Confirmed 16 Oct 2025\n12 Nov 2025 | AC-774 | Settlement record | GBP | Singapore | Custodian courier | Confirmed 17 Nov 2025\n12 Nov 2025 | AC-781 | Tax certificate | USD | London | Personal portal | Confirmed 18 Nov 2025\n12 Dec 2025 | AC-788 | Quarterly valuation | SGD | Singapore | Custodian courier | Confirmed 13 Dec 2025\n12 Dec 2025 | AC-795 | Trade confirmation | GBP | London | Personal portal | Confirmed 14 Dec 2025\n12 Jan 2026 | AC-802 | Interest credit | USD | Singapore | Custodian courier | Confirmed 15 Jan 2026\n12 Jan 2026 | AC-809 | Fee breakdown | SGD | London | Personal portal | Copy requested\n12 Feb 2026 | AC-816 | Dividend advice | GBP | Singapore | Custodian courier | Confirmed 17 Feb 2026\n12 Feb 2026 | AC-823 | Settlement record | USD | London | Personal portal | Confirmed 18 Feb 2026\n12 Mar 2026 | AC-830 | Tax certificate | SGD | Singapore | Custodian courier | Confirmed 13 Mar 2026\n12 Mar 2026 | AC-837 | Quarterly valuation | GBP | London | Personal portal | Confirmed 14 Mar 2026\n12 Apr 2026 | AC-844 | Trade confirmation | USD | Singapore | Custodian courier | Confirmed 15 Apr 2026\n12 Apr 2026 | AC-851 | Interest credit | SGD | London | Personal portal | Confirmed 16 Apr 2026\n12 May 2026 | AC-858 | Fee breakdown | GBP | Singapore | Custodian courier | Confirmed 17 May 2026\n12 May 2026 | AC-865 | Dividend advice | USD | London | Personal portal | Confirmed 18 May 2026\n12 Jun 2026 | AC-872 | Settlement record | SGD | Singapore | Custodian courier | Copy requested\n12 Jun 2026 | AC-879 | Tax certificate | GBP | London | Personal portal | Confirmed 14 Jun 2026\n12 Jul 2026 | AC-886 | Quarterly valuation | USD | Singapore | Custodian courier | Confirmed 15 Jul 2026\n12 Jul 2026 | AC-893 | Trade confirmation | SGD | London | Personal portal | Confirmed 16 Jul 2026\n12 Aug 2026 | AC-900 | Interest credit | GBP | Singapore | Custodian courier | Confirmed 17 Aug 2026\n12 Aug 2026 | AC-907 | Fee breakdown | USD | London | Personal portal | Confirmed 18 Aug 2026\n\nThe overseas delivery address is a document storage service. Staff sign for sealed envelopes, scan the exterior and enter the custody code in the log. The contract gives the firm permission to retain the originals until the client requests collection. The client has not nominated a member of the storage team to operate either account.\n\nA second copy of the March tax certificate was requested because the first scan omitted the reverse of the page. The replacement carries the same reference. The London team closed the ticket after comparing the images. No changes to the client's residence were requested."
+  },
+  {
+    "domain": "residence_verification",
+    "client": {
+      "first_name": "Emma",
+      "last_name": "Smith",
+      "email": "smith.household@example.com"
+    },
+    "title": "Household billing history",
+    "content": "Brookmere Water | Emma Smith\nPremises supplied: 18 Willow Mews, Leeds LS1 0ZZ\nThe customer requested a statement showing the full period of occupation. The water account opened in her name on 1 January 2024. The service and correspondence locations coincide. This extract shows the monthly readings underlying each bill. Usage figures are in cubic metres. A reading marked estimated was confirmed at the next inspection.\n\nMonth ending | Premises | Opening | Closing | Consumption | Reading source | Household account\nJan 2024 | 18 Willow Mews | 2 | 10 | 8 | Remote read | BW-1826 / E Smith\nFeb 2024 | 18 Willow Mews | 10 | 21 | 11 | Checked by occupier | BW-1826 / E Smith\nMar 2024 | 18 Willow Mews | 21 | 30 | 9 | Meter inspection | BW-1826 / E Smith\nApr 2024 | 18 Willow Mews | 30 | 42 | 12 | Remote read | BW-1826 / E Smith\nMay 2024 | 18 Willow Mews | 42 | 52 | 10 | Estimated | BW-1826 / E Smith\nJun 2024 | 18 Willow Mews | 52 | 60 | 8 | Remote read | BW-1826 / E Smith\nJul 2024 | 18 Willow Mews | 60 | 71 | 11 | Checked by occupier | BW-1826 / E Smith\nAug 2024 | 18 Willow Mews | 71 | 80 | 9 | Meter inspection | BW-1826 / E Smith\nSep 2024 | 18 Willow Mews | 80 | 92 | 12 | Remote read | BW-1826 / E Smith\nOct 2024 | 18 Willow Mews | 92 | 102 | 10 | Estimated | BW-1826 / E Smith\nNov 2024 | 18 Willow Mews | 102 | 110 | 8 | Remote read | BW-1826 / E Smith\nDec 2024 | 18 Willow Mews | 110 | 121 | 11 | Checked by occupier | BW-1826 / E Smith\nJan 2025 | 18 Willow Mews | 121 | 130 | 9 | Meter inspection | BW-1826 / E Smith\nFeb 2025 | 18 Willow Mews | 130 | 142 | 12 | Remote read | BW-1826 / E Smith\nMar 2025 | 18 Willow Mews | 142 | 152 | 10 | Estimated | BW-1826 / E Smith\nApr 2025 | 18 Willow Mews | 152 | 160 | 8 | Remote read | BW-1826 / E Smith\nMay 2025 | 18 Willow Mews | 160 | 171 | 11 | Checked by occupier | BW-1826 / E Smith\nJun 2025 | 18 Willow Mews | 171 | 180 | 9 | Meter inspection | BW-1826 / E Smith\nJul 2025 | 18 Willow Mews | 180 | 192 | 12 | Remote read | BW-1826 / E Smith\nAug 2025 | 18 Willow Mews | 192 | 202 | 10 | Estimated | BW-1826 / E Smith\nSep 2025 | 18 Willow Mews | 202 | 210 | 8 | Remote read | BW-1826 / E Smith\nOct 2025 | 18 Willow Mews | 210 | 221 | 11 | Checked by occupier | BW-1826 / E Smith\nNov 2025 | 18 Willow Mews | 221 | 230 | 9 | Meter inspection | BW-1826 / E Smith\nDec 2025 | 18 Willow Mews | 230 | 242 | 12 | Remote read | BW-1826 / E Smith\nJan 2026 | 18 Willow Mews | 242 | 252 | 10 | Estimated | BW-1826 / E Smith\nFeb 2026 | 18 Willow Mews | 252 | 260 | 8 | Remote read | BW-1826 / E Smith\nMar 2026 | 18 Willow Mews | 260 | 271 | 11 | Checked by occupier | BW-1826 / E Smith\nApr 2026 | 18 Willow Mews | 271 | 280 | 9 | Meter inspection | BW-1826 / E Smith\nMay 2026 | 18 Willow Mews | 280 | 292 | 12 | Remote read | BW-1826 / E Smith\nJun 2026 | 18 Willow Mews | 292 | 302 | 10 | Estimated | BW-1826 / E Smith\nJul 2026 | 18 Willow Mews | 302 | 311 | 9 | Remote read | BW-1826 / E Smith\nAug 2026 | 18 Willow Mews | 311 | 321 | 10 | Checked by occupier | BW-1826 / E Smith\nSep 2026 | 18 Willow Mews | 321 | 331 | 10 | Meter inspection | BW-1826 / E Smith\nOct 2026 | 18 Willow Mews | 331 | 343 | 12 | Remote read | BW-1826 / E Smith\nNov 2026 | 18 Willow Mews | 343 | 353 | 10 | Estimated | BW-1826 / E Smith\nDec 2026 | 18 Willow Mews | 353 | 361 | 8 | Remote read | BW-1826 / E Smith\n\nBilling enquiry recorded on 12 December 2026\nThe summer visit confirmed that the meter serves this dwelling alone. The flat above has a separate stop tap and pays its own charges. In the September quarter the reading rose from 302 to 331. The customer supplied a photograph of the dial and we found no need to adjust the final amount.\n\nCertification\nWe confirm that Emma Smith continues to occupy the home shown on the account. The tenancy is in her name and the direct debit is still active. The customer asked us to send the full statement to her secure inbox so that her lender could compare the period of residence with the application."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "John",
+      "last_name": "Doe",
+      "email": "john.doe@neviswealth.com"
+    },
+    "title": "Completion file and banking trail",
+    "content": "John Doe | Minority interest in software company\nThe reviewer asked for evidence tracing the proceeds from the investor to the personal account. The file includes the schedule of professional costs and the solicitor's account of completion. The fees were billed to the company under a separate engagement. They were paid outside the personal settlement.\n\nWork log submitted with the invoice\nDate | Matter | Work item | Fee earner | Hours | Hourly rate GBP | Net fee GBP\n2026-02-12 | SW-180 | Check articles of association | Paralegal | 0.5 | 120 | 60.00\n2026-02-13 | SW-181 | Confirm beneficial owners | Associate | 1 | 180 | 180.00\n2026-02-15 | SW-182 | Review buyer correspondence | Partner | 1.5 | 240 | 360.00\n2026-02-17 | SW-183 | Prepare list of shareholders | Paralegal | 2 | 120 | 240.00\n2026-02-19 | SW-184 | Obtain board minutes | Associate | 2.5 | 180 | 450.00\n2026-02-21 | SW-185 | Check option agreements | Partner | 3 | 240 | 720.00\n2026-02-22 | SW-186 | Review employee share grants | Paralegal | 0.5 | 120 | 60.00\n2026-02-24 | SW-187 | Reconcile capital table | Associate | 1 | 180 | 180.00\n2026-02-26 | SW-188 | Read subscription terms | Partner | 1.5 | 240 | 360.00\n2026-02-28 | SW-189 | Confirm signature authority | Paralegal | 2 | 120 | 240.00\n2026-03-02 | SW-190 | Compare draft warranties | Associate | 2.5 | 180 | 450.00\n2026-03-03 | SW-191 | Identify excluded assets | Partner | 3 | 240 | 720.00\n2026-03-05 | SW-192 | Request third party consents | Paralegal | 0.5 | 120 | 60.00\n2026-03-07 | SW-193 | Review disclosure bundle | Associate | 1 | 180 | 180.00\n2026-03-09 | SW-194 | Prepare amended schedules | Partner | 1.5 | 240 | 360.00\n2026-03-11 | SW-195 | Draft board resolution | Paralegal | 2 | 120 | 240.00\n2026-03-12 | SW-196 | Check vesting dates | Associate | 2.5 | 180 | 450.00\n2026-03-14 | SW-197 | Review price adjustment | Partner | 3 | 240 | 720.00\n2026-03-16 | SW-198 | Record founder restrictions | Paralegal | 0.5 | 120 | 60.00\n2026-03-18 | SW-199 | Agree lock-up dates | Associate | 1 | 180 | 180.00\n2026-03-20 | SW-200 | Obtain signed agreement | Partner | 1.5 | 240 | 360.00\n2026-03-21 | SW-201 | Verify payment instructions | Paralegal | 2 | 120 | 240.00\n2026-03-23 | SW-202 | Check client account details | Associate | 2.5 | 180 | 450.00\n2026-03-25 | SW-203 | Call receiving bank | Partner | 3 | 240 | 720.00\n2026-03-27 | SW-204 | Review completion checklist | Paralegal | 0.5 | 120 | 60.00\n2026-03-29 | SW-205 | Confirm exchange of contracts | Associate | 1 | 180 | 180.00\n2026-03-30 | SW-206 | Receive investor funds | Partner | 1.5 | 240 | 360.00\n2026-04-03 | SW-207 | Settle consideration | Paralegal | 2 | 120 | 240.00\n2026-04-03 | SW-208 | Release share certificates | Associate | 2.5 | 180 | 450.00\n2026-04-05 | SW-209 | Update company register | Partner | 3 | 240 | 720.00\n2026-04-07 | SW-210 | Prepare final invoice | Paralegal | 0.5 | 120 | 60.00\n2026-04-08 | SW-211 | Archive signed copies | Associate | 1 | 180 | 180.00\n\nSolicitor's letter to the receiving bank\nOn 3 April 2026 we released GBP 350,000 to John Doe under the signed share purchase agreement. Our client account received that sum from the buyer's solicitors. It represents consideration for existing ordinary shares transferred by John. We verified the credit against the client's personal statement and the entry in the register of members.\n\nA separate subscription for new shares increased the company's cash. John had no personal entitlement to that subscription. The retained shares remain subject to the two-year restriction. Please use the signed completion account when recording the origin of the April deposit."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "Isabella",
+      "last_name": "Rossi",
+      "email": "isabella.rossi@example.com"
+    },
+    "title": "Practice receipts journal",
+    "content": "Isabella Rossi | Supporting ledger for the twelve months to 31 March 2026\nThe bookkeeper grouped paid invoices by the date the client settled them. A row can include both fees and a refund of expenses. The studio reconciles the two components separately. The right-hand figure is the amount that actually reached the bank. All figures in pounds.\n\nPaid | Reference | Commission | Milestone | Design fee | Expense recovery | Bank credit\n5 Apr 2025 | IR-170 | Dock gallery | Initial design | 1350.00 | 0.00 | 1350.00\n15 Apr 2025 | IR-171 | Dock gallery | Drawing approval | 2100.00 | 80.00 | 2180.00\n25 Apr 2025 | IR-172 | Dock gallery | Final installation | 2600.00 | 120.00 | 2720.00\n5 May 2025 | IR-173 | City museum | Initial design | 1610.00 | 0.00 | 1610.00\n15 May 2025 | IR-174 | City museum | Drawing approval | 2360.00 | 80.00 | 2440.00\n25 May 2025 | IR-175 | City museum | Final installation | 2860.00 | 120.00 | 2980.00\n5 Jun 2025 | IR-176 | Print room | Initial design | 1090.00 | 0.00 | 1090.00\n15 Jun 2025 | IR-177 | Print room | Drawing approval | 1840.00 | 80.00 | 1920.00\n25 Jun 2025 | IR-178 | Print room | Final installation | 2340.00 | 120.00 | 2460.00\n5 Jul 2025 | IR-179 | Orchard pavilion | Initial design | 1770.00 | 0.00 | 1770.00\n15 Jul 2025 | IR-180 | Orchard pavilion | Drawing approval | 2520.00 | 80.00 | 2600.00\n25 Jul 2025 | IR-181 | Orchard pavilion | Final installation | 3020.00 | 120.00 | 3140.00\n5 Aug 2025 | IR-182 | Studio theatre | Initial design | 930.00 | 0.00 | 930.00\n15 Aug 2025 | IR-183 | Studio theatre | Drawing approval | 1680.00 | 80.00 | 1760.00\n25 Aug 2025 | IR-184 | Studio theatre | Final installation | 2180.00 | 120.00 | 2300.00\n5 Sep 2025 | IR-185 | West archives | Initial design | 1350.00 | 0.00 | 1350.00\n15 Sep 2025 | IR-186 | West archives | Drawing approval | 2100.00 | 80.00 | 2180.00\n25 Sep 2025 | IR-187 | West archives | Final installation | 2600.00 | 120.00 | 2720.00\n5 Oct 2025 | IR-188 | Maritime hall | Initial design | 1350.00 | 0.00 | 1350.00\n15 Oct 2025 | IR-189 | Maritime hall | Drawing approval | 2100.00 | 80.00 | 2180.00\n25 Oct 2025 | IR-190 | Maritime hall | Final installation | 2600.00 | 120.00 | 2720.00\n5 Nov 2025 | IR-191 | Science centre | Initial design | 1610.00 | 0.00 | 1610.00\n15 Nov 2025 | IR-192 | Science centre | Drawing approval | 2360.00 | 80.00 | 2440.00\n25 Nov 2025 | IR-193 | Science centre | Final installation | 2860.00 | 120.00 | 2980.00\n5 Dec 2025 | IR-194 | Railway collection | Initial design | 1090.00 | 0.00 | 1090.00\n15 Dec 2025 | IR-195 | Railway collection | Drawing approval | 1840.00 | 80.00 | 1920.00\n25 Dec 2025 | IR-196 | Railway collection | Final installation | 2340.00 | 120.00 | 2460.00\n5 Jan 2026 | IR-197 | Museum garden | Initial design | 1770.00 | 0.00 | 1770.00\n15 Jan 2026 | IR-198 | Museum garden | Drawing approval | 2520.00 | 80.00 | 2600.00\n25 Jan 2026 | IR-199 | Museum garden | Final installation | 3020.00 | 120.00 | 3140.00\n5 Feb 2026 | IR-200 | Costume gallery | Initial design | 930.00 | 0.00 | 930.00\n15 Feb 2026 | IR-201 | Costume gallery | Drawing approval | 1680.00 | 80.00 | 1760.00\n25 Feb 2026 | IR-202 | Costume gallery | Final installation | 2180.00 | 120.00 | 2300.00\n5 Mar 2026 | IR-203 | Town library | Initial design | 1350.00 | 0.00 | 1350.00\n15 Mar 2026 | IR-204 | Town library | Drawing approval | 2100.00 | 80.00 | 2180.00\n25 Mar 2026 | IR-205 | Town library | Final installation | 2600.00 | 120.00 | 2720.00\n\nControl totals\nDesign fees collected GBP 72,600. Expenses recovered GBP 2,400. Combined receipts GBP 75,000. The invoice issued in March for the next exhibition remained unpaid at the year end. The studio recorded that amount separately. The transfer from personal savings in November has no invoice number and is excluded from this journal.\n\nThe accountant deducted GBP 18,600 of practice costs from the fees to determine taxable trading profit before personal allowances. Isabella has requested that the accountant retain the working papers because a lender previously treated reimbursed rail tickets as part of her earnings."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "Olivia",
+      "last_name": "Bennett",
+      "email": "olivia.bennett@example.com"
+    },
+    "title": "Family account distribution schedule",
+    "content": "Olivia Bennett | Income units and accumulation units\nThe family holds several classes of the same funds. Cash is credited to the settlement account only for distributing classes. The manager retains the corresponding amount inside each accumulation class. The reporting team has separated the columns so that the household can reconcile the value on the annual report to its bank receipts.\n\nPeriod | Security | Class | Units | Pence per unit | Cash GBP | Retained GBP\nQ1 2024 | Low carbon shares | Income | 12000 | 2.50 | 300.00 | 0.00\nQ1 2024 | Low carbon shares | Accumulation | 4500 | 2.50 | 0.00 | 112.50\nQ1 2024 | Community bond fund | Income | 6800 | 1.60 | 108.80 | 0.00\nQ1 2024 | Community bond fund | Accumulation | 7100 | 1.60 | 0.00 | 113.60\nQ2 2024 | Low carbon shares | Income | 12000 | 2.60 | 312.00 | 0.00\nQ2 2024 | Low carbon shares | Accumulation | 4500 | 2.60 | 0.00 | 117.00\nQ2 2024 | Community bond fund | Income | 6800 | 1.70 | 115.60 | 0.00\nQ2 2024 | Community bond fund | Accumulation | 7100 | 1.70 | 0.00 | 120.70\nQ3 2024 | Low carbon shares | Income | 12000 | 2.70 | 324.00 | 0.00\nQ3 2024 | Low carbon shares | Accumulation | 4500 | 2.70 | 0.00 | 121.50\nQ3 2024 | Community bond fund | Income | 6800 | 1.80 | 122.40 | 0.00\nQ3 2024 | Community bond fund | Accumulation | 7100 | 1.80 | 0.00 | 127.80\nQ4 2024 | Low carbon shares | Income | 12000 | 2.80 | 336.00 | 0.00\nQ4 2024 | Low carbon shares | Accumulation | 4500 | 2.80 | 0.00 | 126.00\nQ4 2024 | Community bond fund | Income | 6800 | 1.90 | 129.20 | 0.00\nQ4 2024 | Community bond fund | Accumulation | 7100 | 1.90 | 0.00 | 134.90\nQ1 2025 | Low carbon shares | Income | 12000 | 2.50 | 300.00 | 0.00\nQ1 2025 | Low carbon shares | Accumulation | 4500 | 2.50 | 0.00 | 112.50\nQ1 2025 | Community bond fund | Income | 6800 | 1.60 | 108.80 | 0.00\nQ1 2025 | Community bond fund | Accumulation | 7100 | 1.60 | 0.00 | 113.60\nQ2 2025 | Low carbon shares | Income | 12000 | 2.60 | 312.00 | 0.00\nQ2 2025 | Low carbon shares | Accumulation | 4500 | 2.60 | 0.00 | 117.00\nQ2 2025 | Community bond fund | Income | 6800 | 1.70 | 115.60 | 0.00\nQ2 2025 | Community bond fund | Accumulation | 7100 | 1.70 | 0.00 | 120.70\nQ3 2025 | Low carbon shares | Income | 12000 | 2.70 | 324.00 | 0.00\nQ3 2025 | Low carbon shares | Accumulation | 4500 | 2.70 | 0.00 | 121.50\nQ3 2025 | Community bond fund | Income | 6800 | 1.80 | 122.40 | 0.00\nQ3 2025 | Community bond fund | Accumulation | 7100 | 1.80 | 0.00 | 127.80\nQ4 2025 | Low carbon shares | Income | 12000 | 2.80 | 336.00 | 0.00\nQ4 2025 | Low carbon shares | Accumulation | 4500 | 2.80 | 0.00 | 126.00\nQ4 2025 | Community bond fund | Income | 6800 | 1.90 | 129.20 | 0.00\nQ4 2025 | Community bond fund | Accumulation | 7100 | 1.90 | 0.00 | 134.90\nQ1 2026 | Low carbon shares | Income | 12000 | 2.50 | 300.00 | 0.00\nQ1 2026 | Low carbon shares | Accumulation | 4500 | 2.50 | 0.00 | 112.50\nQ1 2026 | Community bond fund | Income | 6800 | 1.60 | 108.80 | 0.00\nQ1 2026 | Community bond fund | Accumulation | 7100 | 1.60 | 0.00 | 113.60\nQ2 2026 | Low carbon shares | Income | 12000 | 2.60 | 312.00 | 0.00\nQ2 2026 | Low carbon shares | Accumulation | 4500 | 2.60 | 0.00 | 117.00\nQ2 2026 | Community bond fund | Income | 6800 | 1.70 | 115.60 | 0.00\nQ2 2026 | Community bond fund | Accumulation | 7100 | 1.70 | 0.00 | 120.70\n\nThe family queried the second entry for the bond fund in March. The register confirmed that the two classes have different unit counts. Only the income units led to a cash payment. No money is due from the manager for the amount in the retained column.\n\nThe custodian will send the end of year distribution certificates under separate cover. The quarterly figures shown here are before any charge made by the portfolio service. An adviser preparing a household spending plan should use the bank credits when identifying regular cash available to Olivia."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "Charlotte",
+      "last_name": "Williams",
+      "email": "charlotte.williams@example.com"
+    },
+    "title": "Lease collections and arrears review",
+    "content": "Rowan Street properties | Agent's reconciliation for Charlotte Williams\nTwo flats are managed under separate tenancy agreements. The landlord asked for a history of cash rent as evidence of receipts over more than one tax year. The following extract excludes deposits and shows gross rent before maintenance charges. The receipt column is the amount actually paid by the occupant.\n\nPeriod | Unit | Agreement | Rent due GBP | Receipt GBP | Unpaid GBP | Entry\nJan 2025 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Jan 2025\nJan 2025 | Flat 2 | RS-2A | 900.00 | 900.00 | 0.00 | Rent received on 6 Jan 2025\nFeb 2025 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Feb 2025\nFeb 2025 | Flat 2 | RS-2A | 900.00 | 900.00 | 0.00 | Rent received on 6 Feb 2025\nMar 2025 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Mar 2025\nMar 2025 | Flat 2 | RS-2A | 900.00 | 900.00 | 0.00 | Rent received on 6 Mar 2025\nApr 2025 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Apr 2025\nApr 2025 | Flat 2 | RS-2A | 900.00 | 900.00 | 0.00 | Rent received on 6 Apr 2025\nMay 2025 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 May 2025\nMay 2025 | Flat 2 | RS-2A | 900.00 | 900.00 | 0.00 | Rent received on 6 May 2025\nJun 2025 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Jun 2025\nJun 2025 | Flat 2 | RS-2A | 900.00 | 900.00 | 0.00 | Rent received on 6 Jun 2025\nJul 2025 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Jul 2025\nJul 2025 | Flat 2 | RS-2A | 900.00 | 900.00 | 0.00 | Rent received on 6 Jul 2025\nAug 2025 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Aug 2025\nAug 2025 | Flat 2 | RS-2A | 900.00 | 900.00 | 0.00 | Rent received on 6 Aug 2025\nSep 2025 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Sep 2025\nSep 2025 | Flat 2 | RS-2A | 900.00 | 900.00 | 0.00 | Rent received on 6 Sep 2025\nOct 2025 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Oct 2025\nOct 2025 | Flat 2 | RS-2A | 900.00 | 900.00 | 0.00 | Rent received on 6 Oct 2025\nNov 2025 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Nov 2025\nNov 2025 | Flat 2 | RS-2A | 900.00 | 900.00 | 0.00 | Rent received on 6 Nov 2025\nDec 2025 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Dec 2025\nDec 2025 | Flat 2 | RS-2A | 900.00 | 900.00 | 0.00 | Rent received on 6 Dec 2025\nJan 2026 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Jan 2026\nJan 2026 | Flat 2 | RS-2A | 900.00 | 900.00 | 0.00 | Rent received on 6 Jan 2026\nFeb 2026 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Feb 2026\nFeb 2026 | Flat 2 | Vacant | 0.00 | 0.00 | 0.00 | Keys with contractor\nMar 2026 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Mar 2026\nMar 2026 | Flat 2 | RS-2B | 900.00 | 900.00 | 0.00 | Rent received on 6 Mar 2026\nApr 2026 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Apr 2026\nApr 2026 | Flat 2 | RS-2B | 900.00 | 900.00 | 0.00 | Rent received on 6 Apr 2026\nMay 2026 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 May 2026\nMay 2026 | Flat 2 | RS-2B | 900.00 | 900.00 | 0.00 | Rent received on 6 May 2026\nJun 2026 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Jun 2026\nJun 2026 | Flat 2 | RS-2B | 900.00 | 900.00 | 0.00 | Rent received on 6 Jun 2026\nJul 2026 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Jul 2026\nJul 2026 | Flat 2 | RS-2B | 900.00 | 900.00 | 0.00 | Rent received on 6 Jul 2026\nAug 2026 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Aug 2026\nAug 2026 | Flat 2 | RS-2B | 900.00 | 900.00 | 0.00 | Rent received on 6 Aug 2026\nSep 2026 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Sep 2026\nSep 2026 | Flat 2 | RS-2B | 900.00 | 900.00 | 0.00 | Rent received on 6 Sep 2026\nOct 2026 | Flat 1 | RS-1A | 850.00 | 850.00 | 0.00 | Rent received on 2 Oct 2026\nOct 2026 | Flat 2 | RS-2B | 900.00 | 900.00 | 0.00 | Rent received on 6 Oct 2026\n\nThe earlier agreement for Flat 2 ended on 31 January 2026. The contractor had access during February while the floor was replaced. A new household moved into the property in March and began paying rent on the sixth day of each month. No collection was due for February and there is no debt to pursue.\n\nThe agent sends both receipts to the owner in one payment after deducting a management charge and any approved repair costs. The bank statement therefore shows less than the sum of the two rents. Charlotte has asked the bookkeeper to retain this schedule alongside the individual invoices."
+  },
+  {
+    "domain": "income_verification",
+    "client": {
+      "first_name": "William",
+      "last_name": "Thompson",
+      "email": "william.thompson@example.com"
+    },
+    "title": "Drawdown and cash reconciliation",
+    "content": "William Thompson | Retirement account\nThe bank prepared this schedule to explain the difference between investment receipts and the monthly amount William takes for living expenses. The opening balance is the cash reserve at the beginning of each month. Withdrawals are funded from that reserve. Contract notes for sales appear in the trading file. All figures in GBP.\n\nMonth | Opening balance | Bonds sold | Interest credited | Household payment | Closing balance\nJan 2024 | 24650.00 | 0.00 | 150.00 | 1650.00 | 23150.00\nFeb 2024 | 23150.00 | 0.00 | 525.00 | 1650.00 | 22025.00\nMar 2024 | 22025.00 | 0.00 | 800.00 | 1650.00 | 21175.00\nApr 2024 | 21175.00 | 0.00 | 350.00 | 1650.00 | 19875.00\nMay 2024 | 19875.00 | 8000.00 | 300.00 | 1650.00 | 26525.00\nJun 2024 | 26525.00 | 0.00 | 1012.50 | 1650.00 | 25887.50\nJul 2024 | 25887.50 | 0.00 | 150.00 | 1650.00 | 24387.50\nAug 2024 | 24387.50 | 0.00 | 525.00 | 1650.00 | 23262.50\nSep 2024 | 23262.50 | 0.00 | 800.00 | 1650.00 | 22412.50\nOct 2024 | 22412.50 | 0.00 | 350.00 | 1650.00 | 21112.50\nNov 2024 | 21112.50 | 8000.00 | 300.00 | 1650.00 | 27762.50\nDec 2024 | 27762.50 | 0.00 | 1012.50 | 1650.00 | 27125.00\nJan 2025 | 27125.00 | 0.00 | 150.00 | 1800.00 | 25475.00\nFeb 2025 | 25475.00 | 0.00 | 525.00 | 1800.00 | 24200.00\nMar 2025 | 24200.00 | 0.00 | 800.00 | 1800.00 | 23200.00\nApr 2025 | 23200.00 | 0.00 | 350.00 | 1800.00 | 21750.00\nMay 2025 | 21750.00 | 8000.00 | 300.00 | 1800.00 | 28250.00\nJun 2025 | 28250.00 | 0.00 | 1012.50 | 1800.00 | 27462.50\nJul 2025 | 27462.50 | 0.00 | 150.00 | 1800.00 | 25812.50\nAug 2025 | 25812.50 | 0.00 | 525.00 | 1800.00 | 24537.50\nSep 2025 | 24537.50 | 0.00 | 800.00 | 1800.00 | 23537.50\nOct 2025 | 23537.50 | 0.00 | 350.00 | 1800.00 | 22087.50\nNov 2025 | 22087.50 | 8000.00 | 300.00 | 1800.00 | 28587.50\nDec 2025 | 28587.50 | 0.00 | 1012.50 | 1800.00 | 27800.00\nJan 2026 | 27800.00 | 0.00 | 150.00 | 1800.00 | 26150.00\nFeb 2026 | 26150.00 | 0.00 | 525.00 | 1800.00 | 24875.00\nMar 2026 | 24875.00 | 0.00 | 800.00 | 1800.00 | 23875.00\nApr 2026 | 23875.00 | 0.00 | 350.00 | 1800.00 | 22425.00\nMay 2026 | 22425.00 | 8000.00 | 300.00 | 1800.00 | 28925.00\nJun 2026 | 28925.00 | 0.00 | 1012.50 | 1800.00 | 28137.50\nJul 2026 | 28137.50 | 0.00 | 150.00 | 1800.00 | 26487.50\nAug 2026 | 26487.50 | 0.00 | 525.00 | 1800.00 | 25212.50\nSep 2026 | 25212.50 | 0.00 | 800.00 | 1800.00 | 24212.50\nOct 2026 | 24212.50 | 0.00 | 350.00 | 1800.00 | 22762.50\nNov 2026 | 22762.50 | 8000.00 | 300.00 | 1800.00 | 29262.50\nDec 2026 | 29262.50 | 0.00 | 1012.50 | 1800.00 | 28475.00\n\nReview notes\nThe transfer amount rose in January 2025 after William revised the household budget. Interest varies by maturity and coupon date. Six months of fixed withdrawals can exceed the interest collected over the same period. The adviser therefore records the sale proceeds separately when explaining how much of the withdrawal came from capital.\n\nA regular credit to William's personal account may look like a monthly wage on a short statement. He has retired and the custodian is carrying out a standing instruction to release his own funds. The insurance company's annuity is paid into a different account. Its advice letter gives the separate figure for guaranteed lifetime income.\n\nThe adviser reconciled the schedule against the monthly statements and marked the standing instruction for review in March. William confirmed that the January, February and March 2026 household payments were each GBP 1,800."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "John",
+      "last_name": "Doe",
+      "email": "john.doe@neviswealth.com"
+    },
+    "title": "Founder concentration scenarios",
+    "content": "Prepared for John Doe | Private holding sensitivity\nThe family owns an unlisted stake in the software company. The last transaction implied a value of GBP 650,000 for the retained interest. The adviser tested a range of alternative valuations because the business has no quoted share price. The calculations hold the rest of the balance sheet constant at GBP 350,000.\n\nThe second part of the table varies the number of shares John could sell after the lock-up expires in April 2028. Sale proceeds remain within the portfolio. Tax and transaction costs have been excluded. Each row is an independent illustration.\n\nPrivate value GBP | Fraction sold | Cash released GBP | Remaining stake GBP | Family assets GBP | Company weight\n350000.00 | 0% | 0.00 | 350000.00 | 700000.00 | 50.00%\n350000.00 | 10% | 35000.00 | 315000.00 | 700000.00 | 45.00%\n350000.00 | 15% | 52500.00 | 297500.00 | 700000.00 | 42.50%\n350000.00 | 20% | 70000.00 | 280000.00 | 700000.00 | 40.00%\n350000.00 | 25% | 87500.00 | 262500.00 | 700000.00 | 37.50%\n350000.00 | 50% | 175000.00 | 175000.00 | 700000.00 | 25.00%\n450000.00 | 0% | 0.00 | 450000.00 | 800000.00 | 56.25%\n450000.00 | 10% | 45000.00 | 405000.00 | 800000.00 | 50.63%\n450000.00 | 15% | 67500.00 | 382500.00 | 800000.00 | 47.81%\n450000.00 | 20% | 90000.00 | 360000.00 | 800000.00 | 45.00%\n450000.00 | 25% | 112500.00 | 337500.00 | 800000.00 | 42.19%\n450000.00 | 50% | 225000.00 | 225000.00 | 800000.00 | 28.13%\n550000.00 | 0% | 0.00 | 550000.00 | 900000.00 | 61.11%\n550000.00 | 10% | 55000.00 | 495000.00 | 900000.00 | 55.00%\n550000.00 | 15% | 82500.00 | 467500.00 | 900000.00 | 51.94%\n550000.00 | 20% | 110000.00 | 440000.00 | 900000.00 | 48.89%\n550000.00 | 25% | 137500.00 | 412500.00 | 900000.00 | 45.83%\n550000.00 | 50% | 275000.00 | 275000.00 | 900000.00 | 30.56%\n650000.00 | 0% | 0.00 | 650000.00 | 1000000.00 | 65.00%\n650000.00 | 10% | 65000.00 | 585000.00 | 1000000.00 | 58.50%\n650000.00 | 15% | 97500.00 | 552500.00 | 1000000.00 | 55.25%\n650000.00 | 20% | 130000.00 | 520000.00 | 1000000.00 | 52.00%\n650000.00 | 25% | 162500.00 | 487500.00 | 1000000.00 | 48.75%\n650000.00 | 50% | 325000.00 | 325000.00 | 1000000.00 | 32.50%\n750000.00 | 0% | 0.00 | 750000.00 | 1100000.00 | 68.18%\n750000.00 | 10% | 75000.00 | 675000.00 | 1100000.00 | 61.36%\n750000.00 | 15% | 112500.00 | 637500.00 | 1100000.00 | 57.95%\n750000.00 | 20% | 150000.00 | 600000.00 | 1100000.00 | 54.55%\n750000.00 | 25% | 187500.00 | 562500.00 | 1100000.00 | 51.14%\n750000.00 | 50% | 375000.00 | 375000.00 | 1100000.00 | 34.09%\n850000.00 | 0% | 0.00 | 850000.00 | 1200000.00 | 70.83%\n850000.00 | 10% | 85000.00 | 765000.00 | 1200000.00 | 63.75%\n850000.00 | 15% | 127500.00 | 722500.00 | 1200000.00 | 60.21%\n850000.00 | 20% | 170000.00 | 680000.00 | 1200000.00 | 56.67%\n850000.00 | 25% | 212500.00 | 637500.00 | 1200000.00 | 53.13%\n850000.00 | 50% | 425000.00 | 425000.00 | 1200000.00 | 35.42%\n950000.00 | 0% | 0.00 | 950000.00 | 1300000.00 | 73.08%\n950000.00 | 10% | 95000.00 | 855000.00 | 1300000.00 | 65.77%\n950000.00 | 15% | 142500.00 | 807500.00 | 1300000.00 | 62.12%\n950000.00 | 20% | 190000.00 | 760000.00 | 1300000.00 | 58.46%\n950000.00 | 25% | 237500.00 | 712500.00 | 1300000.00 | 54.81%\n950000.00 | 50% | 475000.00 | 475000.00 | 1300000.00 | 36.54%\n\nReview of the reference case\nAt the transaction price, John has 65 percent of financial wealth in one company before any sale. Selling a quarter of the retained shares at that price would reduce the company weight to 48.75 percent. The figures describe concentration risk at the family level. The percentage shown for the global equity fund in the custody account uses a smaller denominator.\n\nJohn asked the committee to compare several potential buyers and to review whether an instalment arrangement would leave him exposed to the credit of a single purchaser. No instruction has been given to sell shares or reinvest proceeds."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "James",
+      "last_name": "Wilson",
+      "email": "james.wilson@example.com"
+    },
+    "title": "Succession working papers",
+    "content": "Wilson Workshop Ltd | Record of the family shareholders' meetings\nJames Wilson asked the adviser to separate responsibility for day-to-day decisions from ownership of the property. The directors intend to pass control of the operating business to the management team in three stages. The family owns the land under a different agreement.\n\nPart A. Operations\nThe senior joiner will have signing authority for small orders. The bookkeeper will continue to authorise the second signature on bank payments. The two apprentices are completing their training this winter. James wants the current supervisors to choose the next intake and has requested a schedule of outstanding obligations before agreeing the first transfer.\n\nPart B. Equipment commitments\nThe fixed asset book lists workshop assets retained by the operating company. Values below are accounting balances. Items on the same production line can have different useful lives. The directors requested this list because they had been using an old insurance schedule in negotiations.\n\nAsset number | Item | Purchase year | Cost GBP | Depreciation to date GBP | Carrying value GBP\nFA-410 | Panel saw | 2017 | 1200.00 | 960.00 | 240.00\nFA-411 | Dust collector | 2018 | 1379.00 | 965.00 | 414.00\nFA-412 | Band saw | 2019 | 1558.00 | 934.00 | 624.00\nFA-413 | Hydraulic press | 2020 | 1737.00 | 868.00 | 869.00\nFA-414 | Edging machine | 2021 | 1916.00 | 766.00 | 1150.00\nFA-415 | Delivery van | 2022 | 2095.00 | 628.00 | 1467.00\nFA-416 | Fork lift | 2023 | 2274.00 | 454.00 | 1820.00\nFA-417 | Paint booth | 2024 | 2453.00 | 245.00 | 2208.00\nFA-418 | Booth extraction unit | 2017 | 2632.00 | 2105.00 | 527.00\nFA-419 | Compressor | 2018 | 2811.00 | 1967.00 | 844.00\nFA-420 | Wood lathe | 2019 | 2990.00 | 1794.00 | 1196.00\nFA-421 | Bench drill | 2020 | 3169.00 | 1584.00 | 1585.00\nFA-422 | Mortiser | 2021 | 3348.00 | 1339.00 | 2009.00\nFA-423 | Planer | 2022 | 3527.00 | 1058.00 | 2469.00\nFA-424 | Thicknesser | 2023 | 3706.00 | 741.00 | 2965.00\nFA-425 | Cutter set | 2024 | 3885.00 | 388.00 | 3497.00\nFA-426 | Spindle moulder | 2017 | 4064.00 | 3251.00 | 813.00\nFA-427 | Packaging line | 2018 | 4243.00 | 2970.00 | 1273.00\nFA-428 | Sanding station | 2019 | 4422.00 | 2653.00 | 1769.00\nFA-429 | Hand tools | 2020 | 4601.00 | 2300.00 | 2301.00\nFA-430 | Work bench | 2021 | 4780.00 | 1912.00 | 2868.00\nFA-431 | Board trolley | 2022 | 4959.00 | 1487.00 | 3472.00\nFA-432 | Measuring station | 2023 | 5138.00 | 1027.00 | 4111.00\nFA-433 | Design terminal | 2024 | 5317.00 | 531.00 | 4786.00\nFA-434 | Router | 2017 | 5496.00 | 4396.00 | 1100.00\nFA-435 | Laser guide | 2018 | 5675.00 | 3972.00 | 1703.00\nFA-436 | Storage racks | 2019 | 5854.00 | 3512.00 | 2342.00\nFA-437 | Loading ramp | 2020 | 6033.00 | 3016.00 | 3017.00\nFA-438 | Staff lockers | 2021 | 6212.00 | 2484.00 | 3728.00\nFA-439 | Security system | 2022 | 6391.00 | 1917.00 | 4474.00\nFA-440 | Fire panel | 2023 | 6570.00 | 1314.00 | 5256.00\nFA-441 | Assembly tables | 2024 | 6749.00 | 674.00 | 6075.00\n\nPart C. Decision of the directors\nAt the first anniversary James will transfer ten percentage points of voting rights. A further fifteen points pass in year two and another thirty points in year three. The management team will then hold a combined majority of 55 percent. The family will retain the other 45 percent. The schedule concerns voting power only. The premises remain outside the agreement.\n\nThe solicitor will circulate drafts to all parties before the first anniversary. James plans to keep his remaining ownership interest until the workshop has appointed a second supervisor. The board has asked for a separate discussion of dividend policy."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Jane",
+      "last_name": "Doe",
+      "email": "jane.doe@example.com"
+    },
+    "title": "Retirement cash flow workbook",
+    "content": "Jane Doe | Bridge to retirement\nThe adviser modelled leaving employment two years before the workplace pension starts at age 67. Jane would meet the intervening expenses from cash savings. The initial reserve for this exercise is GBP 50,000. The forecast assumes no investment growth. There is no allowance for a state pension, tax, inflation or unforeseen spending.\n\nThe first twenty-four lines show the period without a salary. Later lines include the illustrated occupational benefit of GBP 18,600 a year. Annual home insurance is paid in the fourth month of each year of the projection. Jane asked the planner to show a separate amount for occasional travel. The figures are planning assumptions rather than a record of transactions.\n\nMonth from retirement | Age | Pension GBP | Core expenses GBP | Other costs GBP | Change GBP | Reserve GBP\n1 | 65 | 0.00 | 1280.00 | 350.00 | -1630.00 | 48370.00\n2 | 65 | 0.00 | 1280.00 | 0.00 | -1280.00 | 47090.00\n3 | 65 | 0.00 | 1280.00 | 0.00 | -1280.00 | 45810.00\n4 | 65 | 0.00 | 1280.00 | 510.00 | -1790.00 | 44020.00\n5 | 65 | 0.00 | 1280.00 | 0.00 | -1280.00 | 42740.00\n6 | 65 | 0.00 | 1280.00 | 0.00 | -1280.00 | 41460.00\n7 | 65 | 0.00 | 1280.00 | 350.00 | -1630.00 | 39830.00\n8 | 65 | 0.00 | 1280.00 | 0.00 | -1280.00 | 38550.00\n9 | 65 | 0.00 | 1280.00 | 0.00 | -1280.00 | 37270.00\n10 | 65 | 0.00 | 1280.00 | 0.00 | -1280.00 | 35990.00\n11 | 65 | 0.00 | 1280.00 | 0.00 | -1280.00 | 34710.00\n12 | 65 | 0.00 | 1280.00 | 0.00 | -1280.00 | 33430.00\n13 | 66 | 0.00 | 1280.00 | 350.00 | -1630.00 | 31800.00\n14 | 66 | 0.00 | 1280.00 | 0.00 | -1280.00 | 30520.00\n15 | 66 | 0.00 | 1280.00 | 0.00 | -1280.00 | 29240.00\n16 | 66 | 0.00 | 1280.00 | 510.00 | -1790.00 | 27450.00\n17 | 66 | 0.00 | 1280.00 | 0.00 | -1280.00 | 26170.00\n18 | 66 | 0.00 | 1280.00 | 0.00 | -1280.00 | 24890.00\n19 | 66 | 0.00 | 1280.00 | 350.00 | -1630.00 | 23260.00\n20 | 66 | 0.00 | 1280.00 | 0.00 | -1280.00 | 21980.00\n21 | 66 | 0.00 | 1280.00 | 0.00 | -1280.00 | 20700.00\n22 | 66 | 0.00 | 1280.00 | 0.00 | -1280.00 | 19420.00\n23 | 66 | 0.00 | 1280.00 | 0.00 | -1280.00 | 18140.00\n24 | 66 | 0.00 | 1280.00 | 0.00 | -1280.00 | 16860.00\n25 | 67 | 1550.00 | 1280.00 | 350.00 | -80.00 | 16780.00\n26 | 67 | 1550.00 | 1280.00 | 0.00 | 270.00 | 17050.00\n27 | 67 | 1550.00 | 1280.00 | 0.00 | 270.00 | 17320.00\n28 | 67 | 1550.00 | 1280.00 | 510.00 | -240.00 | 17080.00\n29 | 67 | 1550.00 | 1280.00 | 0.00 | 270.00 | 17350.00\n30 | 67 | 1550.00 | 1280.00 | 0.00 | 270.00 | 17620.00\n31 | 67 | 1550.00 | 1280.00 | 350.00 | -80.00 | 17540.00\n32 | 67 | 1550.00 | 1280.00 | 0.00 | 270.00 | 17810.00\n33 | 67 | 1550.00 | 1280.00 | 0.00 | 270.00 | 18080.00\n34 | 67 | 1550.00 | 1280.00 | 0.00 | 270.00 | 18350.00\n35 | 67 | 1550.00 | 1280.00 | 0.00 | 270.00 | 18620.00\n36 | 67 | 1550.00 | 1280.00 | 0.00 | 270.00 | 18890.00\n37 | 68 | 1550.00 | 1280.00 | 350.00 | -80.00 | 18810.00\n38 | 68 | 1550.00 | 1280.00 | 0.00 | 270.00 | 19080.00\n39 | 68 | 1550.00 | 1280.00 | 0.00 | 270.00 | 19350.00\n40 | 68 | 1550.00 | 1280.00 | 510.00 | -240.00 | 19110.00\n41 | 68 | 1550.00 | 1280.00 | 0.00 | 270.00 | 19380.00\n42 | 68 | 1550.00 | 1280.00 | 0.00 | 270.00 | 19650.00\n\nPlanner's comments\nThe largest reduction occurs during the two years before payments begin. The monthly benefit exceeds core expenses in later years. Larger annual costs still produce occasional deficits. Jane asked for an alternative calculation in which she works part time until age 66 and draws a smaller amount from savings in the first year.\n\nThe administrator has not received a retirement election. The administrator's original illustration accompanies the figures. Jane will check her expected spending before the adviser prepares a revised version."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Alexander Wei",
+      "last_name": "Chen",
+      "email": "alexander.chen@example.com"
+    },
+    "title": "Currency stress report",
+    "content": "Private client risk team | Alexander Wei Chen\nThe adviser used the sterling value of two overseas positions to estimate the effect of exchange rate movements. The US holdings were worth GBP 80,000 and the Singapore holdings GBP 50,000 on the reference date. The table isolates currency movements by holding the local prices of the investments constant.\n\nA forward sale of USD 40,000 covers GBP 32,000 of the dollar position at the reference exchange rate. The Singapore position remains open. The hedged calculation assumes the contract offsets the exchange movement on the covered part and excludes costs. Neither column includes the rest of the family portfolio.\n\nUSD move | SGD move | USD effect GBP | SGD effect GBP | Unhedged total GBP | Hedged total GBP\n-15% | -12% | -12000.00 | -6000.00 | -18000.00 | -13200.00\n-15% | -8% | -12000.00 | -4000.00 | -16000.00 | -11200.00\n-15% | -4% | -12000.00 | -2000.00 | -14000.00 | -9200.00\n-15% | 0% | -12000.00 | 0.00 | -12000.00 | -7200.00\n-15% | 4% | -12000.00 | 2000.00 | -10000.00 | -5200.00\n-15% | 8% | -12000.00 | 4000.00 | -8000.00 | -3200.00\n-15% | 12% | -12000.00 | 6000.00 | -6000.00 | -1200.00\n-10% | -12% | -8000.00 | -6000.00 | -14000.00 | -10800.00\n-10% | -8% | -8000.00 | -4000.00 | -12000.00 | -8800.00\n-10% | -4% | -8000.00 | -2000.00 | -10000.00 | -6800.00\n-10% | 0% | -8000.00 | 0.00 | -8000.00 | -4800.00\n-10% | 4% | -8000.00 | 2000.00 | -6000.00 | -2800.00\n-10% | 8% | -8000.00 | 4000.00 | -4000.00 | -800.00\n-10% | 12% | -8000.00 | 6000.00 | -2000.00 | 1200.00\n-5% | -12% | -4000.00 | -6000.00 | -10000.00 | -8400.00\n-5% | -8% | -4000.00 | -4000.00 | -8000.00 | -6400.00\n-5% | -4% | -4000.00 | -2000.00 | -6000.00 | -4400.00\n-5% | 0% | -4000.00 | 0.00 | -4000.00 | -2400.00\n-5% | 4% | -4000.00 | 2000.00 | -2000.00 | -400.00\n-5% | 8% | -4000.00 | 4000.00 | 0.00 | 1600.00\n-5% | 12% | -4000.00 | 6000.00 | 2000.00 | 3600.00\n0% | -12% | 0.00 | -6000.00 | -6000.00 | -6000.00\n0% | -8% | 0.00 | -4000.00 | -4000.00 | -4000.00\n0% | -4% | 0.00 | -2000.00 | -2000.00 | -2000.00\n0% | 0% | 0.00 | 0.00 | 0.00 | 0.00\n0% | 4% | 0.00 | 2000.00 | 2000.00 | 2000.00\n0% | 8% | 0.00 | 4000.00 | 4000.00 | 4000.00\n0% | 12% | 0.00 | 6000.00 | 6000.00 | 6000.00\n5% | -12% | 4000.00 | -6000.00 | -2000.00 | -3600.00\n5% | -8% | 4000.00 | -4000.00 | 0.00 | -1600.00\n5% | -4% | 4000.00 | -2000.00 | 2000.00 | 400.00\n5% | 0% | 4000.00 | 0.00 | 4000.00 | 2400.00\n5% | 4% | 4000.00 | 2000.00 | 6000.00 | 4400.00\n5% | 8% | 4000.00 | 4000.00 | 8000.00 | 6400.00\n5% | 12% | 4000.00 | 6000.00 | 10000.00 | 8400.00\n10% | -12% | 8000.00 | -6000.00 | 2000.00 | -1200.00\n10% | -8% | 8000.00 | -4000.00 | 4000.00 | 800.00\n10% | -4% | 8000.00 | -2000.00 | 6000.00 | 2800.00\n10% | 0% | 8000.00 | 0.00 | 8000.00 | 4800.00\n10% | 4% | 8000.00 | 2000.00 | 10000.00 | 6800.00\n10% | 8% | 8000.00 | 4000.00 | 12000.00 | 8800.00\n10% | 12% | 8000.00 | 6000.00 | 14000.00 | 10800.00\n15% | -12% | 12000.00 | -6000.00 | 6000.00 | 1200.00\n15% | -8% | 12000.00 | -4000.00 | 8000.00 | 3200.00\n15% | -4% | 12000.00 | -2000.00 | 10000.00 | 5200.00\n15% | 0% | 12000.00 | 0.00 | 12000.00 | 7200.00\n15% | 4% | 12000.00 | 2000.00 | 14000.00 | 9200.00\n15% | 8% | 12000.00 | 4000.00 | 16000.00 | 11200.00\n15% | 12% | 12000.00 | 6000.00 | 18000.00 | 13200.00\n\nThe central row assumes both rates remain unchanged. Opposite moves can partly offset each other, even with no contract in place. Alexander requested the table because the custody report groups assets by the country where they are held. The market exposure report uses the currencies in which the assets trade.\n\nThe desk will prepare another comparison before the December maturity. The team needs fresh instructions before rolling the forward into the next quarter. The client has not requested a sale of the underlying shares."
+  },
+  {
+    "domain": "portfolio_management",
+    "client": {
+      "first_name": "Daniel",
+      "last_name": "Smith",
+      "email": "smith.household@example.com"
+    },
+    "title": "Deferred benefits case log",
+    "content": "Daniel Smith | Review of two former workplace plans\nDaniel changed employer during the summer. The new scheme offers a single online account and he asked whether he could bring both older arrangements together. The administrator requested a transfer value from each former employer. This file records the information supplied and the calculations considered before Daniel made his decision.\n\nThe smaller account is invested in funds whose values are quoted daily. The larger arrangement quotes an annual payment from retirement. An early email from the first administrator used the phrase protected rights when describing an old section of the member record. The adviser asked the provider to specify which benefits would actually cease on transfer.\n\nWorked example supplied by the smaller plan\nThe figures below compare balances if the smaller pot remains where it is or transfers immediately. Both columns start with GBP 32,000 and assume zero investment return and no new contributions. The existing annual fee is 0.65 percent of the opening balance. The alternative charges 0.30 percent plus GBP 60. Fees are rounded to the nearest penny each year. Both calculations ignore any cost of selling units.\n\nYear | Existing fee GBP | Closing value GBP | Alternative fee GBP | Closing value GBP | Difference GBP\n1 | 208.00 | 31792.00 | 156.00 | 31844.00 | 52.00\n2 | 206.65 | 31585.35 | 155.53 | 31688.47 | 103.12\n3 | 205.30 | 31380.05 | 155.07 | 31533.40 | 153.35\n4 | 203.97 | 31176.08 | 154.60 | 31378.80 | 202.72\n5 | 202.64 | 30973.44 | 154.14 | 31224.66 | 251.22\n6 | 201.33 | 30772.11 | 153.67 | 31070.99 | 298.88\n7 | 200.02 | 30572.09 | 153.21 | 30917.78 | 345.69\n8 | 198.72 | 30373.37 | 152.75 | 30765.03 | 391.66\n9 | 197.43 | 30175.94 | 152.30 | 30612.73 | 436.79\n10 | 196.14 | 29979.80 | 151.84 | 30460.89 | 481.09\n11 | 194.87 | 29784.93 | 151.38 | 30309.51 | 524.58\n12 | 193.60 | 29591.33 | 150.93 | 30158.58 | 567.25\n13 | 192.34 | 29398.99 | 150.48 | 30008.10 | 609.11\n14 | 191.09 | 29207.90 | 150.02 | 29858.08 | 650.18\n15 | 189.85 | 29018.05 | 149.57 | 29708.51 | 690.46\n16 | 188.62 | 28829.43 | 149.13 | 29559.38 | 729.95\n17 | 187.39 | 28642.04 | 148.68 | 29410.70 | 768.66\n18 | 186.17 | 28455.87 | 148.23 | 29262.47 | 806.60\n19 | 184.96 | 28270.91 | 147.79 | 29114.68 | 843.77\n20 | 183.76 | 28087.15 | 147.34 | 28967.34 | 880.19\n21 | 182.57 | 27904.58 | 146.90 | 28820.44 | 915.86\n22 | 181.38 | 27723.20 | 146.46 | 28673.98 | 950.78\n23 | 180.20 | 27543.00 | 146.02 | 28527.96 | 984.96\n24 | 179.03 | 27363.97 | 145.58 | 28382.38 | 1018.41\n25 | 177.87 | 27186.10 | 145.15 | 28237.23 | 1051.13\n26 | 176.71 | 27009.39 | 144.71 | 28092.52 | 1083.13\n27 | 175.56 | 26833.83 | 144.28 | 27948.24 | 1114.41\n28 | 174.42 | 26659.41 | 143.84 | 27804.40 | 1144.99\n\nProvider reply on the larger scheme\nThe trustees confirmed in writing that the spouse of a member who dies after retirement receives half of the pension in payment. That entitlement is guaranteed under the old scheme rules. Once the member exchanges the pension for a cash transfer value, the surviving spouse has no claim on that guarantee. The receiving plan offers a named beneficiary the account balance remaining at death.\n\nDecision recorded at the November call\nDaniel asked the administrator to cancel the transfer of the larger arrangement. He signed a discharge form covering only the smaller defined contribution pot. The adviser returned the earlier combined form marked superseded. The service team will contact the new provider once the transfer clears and ask for written confirmation of the number of units bought."
+  }
+]

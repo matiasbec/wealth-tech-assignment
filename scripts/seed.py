@@ -2,6 +2,7 @@
 
 import argparse
 from pathlib import Path
+from typing import Literal
 
 from pydantic import TypeAdapter
 from sqlalchemy import func, select
@@ -29,10 +30,37 @@ class DemoClient(ClientCreate):
     documents: list[DocumentCreate]
 
 
-def seed(
-    sessions: sessionmaker[Session], *, clients_only: bool = False
-) -> tuple[int, int]:
+class EvaluationDocument(DocumentCreate):
+    domain: Literal[
+        "residence_verification", "income_verification", "portfolio_management"
+    ]
+    client: ClientCreate
+
+
+def load_profiles(*, baseline: bool = False) -> list[DemoClient]:
     profiles = TypeAdapter(list[DemoClient]).validate_json(DATA.read_bytes())
+    if baseline:
+        return profiles
+
+    # The Smiths share an email, so match the complete identity in the fixtures.
+    owners = {(p.first_name, p.last_name, p.email): p for p in profiles}
+    extra = DATA.with_name("evaluation_documents.json")
+    for doc in TypeAdapter(list[EvaluationDocument]).validate_json(extra.read_bytes()):
+        client = doc.client
+        owner = owners.get((client.first_name, client.last_name, client.email))
+        if owner is None:
+            raise ValueError(f"Unknown demo client for {doc.title}")
+        owner.documents.append(DocumentCreate(title=doc.title, content=doc.content))
+    return profiles
+
+
+def seed(
+    sessions: sessionmaker[Session],
+    *,
+    clients_only: bool = False,
+    baseline: bool = False,
+) -> tuple[int, int]:
+    profiles = load_profiles(baseline=baseline or clients_only)
     clients = SQLAlchemyClientRepository(sessions)
     documents = SQLAlchemyDocumentRepository(sessions)
     encoder = None
@@ -103,11 +131,15 @@ def seed(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument(
+        "--baseline", action="store_true", help="Seed only the original 24 documents."
+    )
+    scope.add_argument(
         "--clients-only", action="store_true", help="Skip document indexing."
     )
     args = parser.parse_args()
     added_clients, added_documents = seed(
-        session_factory(), clients_only=args.clients_only
+        session_factory(), clients_only=args.clients_only, baseline=args.baseline
     )
     print(f"Created {added_clients} clients and {added_documents} documents.")

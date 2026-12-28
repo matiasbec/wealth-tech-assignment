@@ -20,20 +20,33 @@ Run `docker compose down` to stop the services and keep the database volume.
 
 ## Optional demo data
 
-After the first build, run either command from a second terminal. Normal
+After the first build, run the seed from a second terminal. Normal
 startup leaves the database unchanged apart from schema migrations.
 
 ```sh
 # Add 12 fictional clients with email addresses and profile descriptions.
 docker compose run --rm seed --clients-only
 
-# Add any missing demo clients and their 24 documents, including embeddings.
+# Add the 12 clients and the original 24 documents for a small comparison.
+docker compose run --rm seed --baseline
+
+# Add any missing demo clients and documents up to the full set of 90.
 docker compose run --rm seed
 ```
 
-The [demo dataset](scripts/data/clients.json) groups each client's documents
-with their profile. The loader uses the same validation and creation logic as
-the API. It matches clients by first name, last name and email, ignoring case
+The default seed combines the [original 24 documents](scripts/data/clients.json)
+with [66 evaluation documents](scripts/data/evaluation_documents.json).
+The additional set contains 22 documents each for residence verification,
+income verification and portfolio management. Domain labels are only for
+evaluation. The search engine indexes the document content.
+
+With the bundled tokenizer, 45 documents span one passage, 30 span two to four
+and 15 span five to seven (197 passages in total). Use an empty database for
+reproducible comparisons. All seed modes preserve existing data, so running
+`--baseline` after the full seed will not shrink the corpus.
+
+The loader uses the same validation and creation logic as the API.
+It matches clients by first name, last name and email, ignoring case
 and surrounding spaces. For matching demo profiles, the loader fills empty
 social links with fictional URLs. It skips profiles with a different description
 or conflicting non-empty links. Search returns social links but does not match
@@ -54,11 +67,74 @@ After the full seed, try these document searches.
 
 | Query | Expected demo results |
 | --- | --- |
-| [utility bill](http://localhost:8001/search?q=utility%20bill&type=document) | June utility statement ranks first |
-| [address proof](http://localhost:8001/search?q=address%20proof&type=document) | Includes June utility statement through semantic similarity |
-| [income verification](http://localhost:8001/search?q=income%20verification&type=document) | Includes May payroll statement |
+| [utility bill](http://localhost:8001/search?q=utility%20bill&type=document) | Includes September water statement and June utility statement |
+| [address proof](http://localhost:8001/search?q=address%20proof&type=document) | Includes Domestic meter history, but misses the utility bills in the top 10 |
+| [income verification](http://localhost:8001/search?q=income%20verification&type=document) | Includes Employer payment register |
 | [asset allocation](http://localhost:8001/search?q=asset%20allocation&type=document) | Portfolio review minutes ranks first |
 | [chocolate cake](http://localhost:8001/search?q=chocolate%20cake&type=document) | Empty array |
+
+### Relevance judgments
+
+[relevance.json](scripts/data/relevance.json) records 30 English document
+queries and the adviser intent used to judge them. Match by title, which is
+unique in this fixed 90-document corpus. Grade the content alone. Client
+profile matches and domain labels do not count.
+
+- **2** gives direct evidence for the intent.
+- **1** gives useful but incomplete or indirect evidence.
+- **0** is irrelevant. Unlisted titles also score zero. Explicit zeros call
+  out plausible false positives.
+
+For example, a closing electricity bill for a landlord's vacant flat is
+relevant to `utility bill` but does not establish the landlord's home address
+for `address proof`. These are manual judgments for the demo, not formal
+rules for accepting financial documents.
+
+Use only the 20 calibration queries for tuning. Reserve the other 10 for
+validation after choosing the settings. Both sets use the same documents.
+The four calibration and two validation cases marked `expect_empty` measure
+false positives separately. Exclude these cases from ranking metrics.
+
+For the assignment's `address proof` example, also check whether any of
+the residential bills listed in `expected_any` appears in the API's top 10.
+Five other direct matches could otherwise give a perfect nDCG@5 while
+missing every bill. The top 10 reflects the current API limit.
+
+### Evaluate document search
+
+Run the [evaluator](scripts/evaluate.py) independently of the API and demo seed.
+It loads all 90 documents into a temporary schema in `test-db`, then rolls
+back each split. The command leaves the API settings and development data
+unchanged. See the [results and limitations](docs/search-evaluation.md).
+
+```sh
+docker compose run --rm --build evaluate
+docker compose --profile test stop test-db
+```
+
+On Linux with native bind mount permissions, create `evaluation/` first
+and run `docker compose run --rm --build --user "$(id -u):$(id -g)" evaluate`
+so the container can write reports as your user.
+
+Each run replaces three local files in the ignored `evaluation/` directory.
+
+- `summary.json` compares the original hybrid baseline and the selected configuration.
+- `results.csv` gives aggregate metrics by configuration and split.
+- `query_results.csv` includes per-query metrics and the ranked titles.
+
+The sweep compares lexical search, 75 semantic configurations and 525 hybrid
+configurations. It varies the query prefix (none, `A document for `, or the
+BGE retrieval instruction), pooling (weights proportional to similarity raised
+to 0, 1, 2 or 4, or the maximum similarity), cosine cutoff (0.45 to 0.65 in
+steps of 0.05) and RRF constant (0, 1, 2, 3, 5, 10, 60). Each path keeps up to
+30 distinct documents before fusion. Stable fixture IDs break ties.
+
+Select the hybrid configuration with the highest mean nDCG@5 on calibration
+queries, using gain `2^grade - 1`. Break ties by lower false positive rate,
+then higher recall@5 and higher MRR@10. On a complete tie, retain the current
+RRF constant (1) when possible, then use grid order. Grades 1 and 2 both
+count for recall and reciprocal rank. Only the original baseline and the
+selected configuration run on validation queries.
 
 ## Create a client
 
@@ -151,24 +227,29 @@ Two independent searches each return up to 30 distinct documents.
 - **Keywords.** PostgreSQL matches all non-stop words within a passage using
   English `plainto_tsquery` and `@@`. The best `ts_rank_cd` score per document
   determines its rank. The excerpt comes from that passage.
-- **Meaning.** The local encoder embeds the query as written. pgvector compares
-  it with every passage. For cosine similarity `s` clamped at zero, the document
-  score is `sum(s^3) / sum(s^2)`. Squared weights favor strong passages while
-  allowing other passages to influence the score. Only documents scoring at
-  least 0.50 qualify. The highest-scoring passage supplies the excerpt.
+- **Meaning.** BGE prepends `Represent this sentence for searching relevant passages:`
+  to the query before embedding it. The instruction is outside the user's
+  256-token budget. Stored passages and keyword searches stay unchanged.
+  pgvector compares the query with every passage. A document qualifies if
+  its best passage has cosine similarity of at least 0.55. That passage
+  determines the semantic rank and supplies the excerpt.
 
 Reciprocal rank fusion adds `1 / (1 + rank)` for each list containing the
 document, starting at rank 1. Ties use the document UUID. A document found
 by both paths appears once with its keyword excerpt. Search runs locally
 without a generative model.
 
-The cutoff is provisional. On the demo data, an email address change outranks
-the utility bill for `address proof`. Short acronyms such as `ESG` can also
-produce unrelated matches. Evaluate these cases on more queries before
-tuning the threshold. Exact vector search scans every passage. An optional
-internal chunk limit can shortlist parent documents, then score all their
-passages. This preserves each candidate's score but can miss relevant
-documents. The limit is disabled by default. No HNSW index is required.
+The [evaluation](docs/search-evaluation.md) explains the trade-off between
+ranking and recall. With 90 documents, `address proof` ranks delivery
+instructions ahead of residential evidence and misses the three target
+bills in the top 10. On the original 24 documents, the new cutoff also
+excludes the June bill for `address proof` and `proof of residence`. Two
+strict expected failures track these cases in the integration suite.
+
+Exact vector search scans every passage. An optional
+internal chunk limit can shortlist parent documents before scoring. This
+can miss relevant documents, so the limit stays disabled. No HNSW index
+is required.
 
 ## Create and retrieve a document
 

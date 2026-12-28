@@ -2,7 +2,7 @@ from pgvector.sqlalchemy import VECTOR
 from sqlalchemy import bindparam, text
 from sqlalchemy.orm import Session, sessionmaker
 
-from wealth_api.application.ports import DocumentMatch
+from wealth_api.application.ports import DocumentMatch, Pooling
 
 LEXICAL = text("""
     WITH best AS (
@@ -34,22 +34,24 @@ CANDIDATES = """
     )
 """
 
+# Weighted pooling remains available for comparison in the evaluation sweep.
+WEIGHTED_SCORE = """
+    sum(s.similarity * power(s.similarity, :exponent)) OVER doc
+    / nullif(sum(power(s.similarity, :exponent)) OVER doc, 0)
+"""
+
 SEMANTIC = """
     WITH similarities AS MATERIALIZED (
         SELECT c.id, c.document_id, c.position,
                greatest(0, 1 - (c.embedding <=> :embedding)) AS similarity
         FROM document_chunks AS c
         {candidates}
-    ), weighted AS (
-        SELECT s.*, power(s.similarity, :exponent) AS weight
-        FROM similarities AS s
     ), best AS (
-        SELECT DISTINCT ON (w.document_id)
-            w.document_id, w.id,
-            sum(w.similarity * w.weight) OVER doc / nullif(sum(w.weight) OVER doc, 0) AS score
-        FROM weighted AS w
-        WINDOW doc AS (PARTITION BY w.document_id)
-        ORDER BY w.document_id, w.similarity DESC, w.position
+        SELECT DISTINCT ON (s.document_id)
+            s.document_id, s.id, {score} AS score
+        FROM similarities AS s
+        WINDOW doc AS (PARTITION BY s.document_id)
+        ORDER BY s.document_id, s.similarity DESC, s.position
     )
     SELECT d.id, d.client_id, d.title, left(c.content, 300)
     FROM best AS b
@@ -75,12 +77,13 @@ class PostgresDocumentSearchEngine:
         embedding: list[float],
         *,
         candidate_chunks: int | None,
-        exponent: int,
+        pooling: Pooling,
         threshold: float,
         limit: int,
     ) -> list[DocumentMatch]:
         sql = SEMANTIC.format(
-            candidates=CANDIDATES if candidate_chunks is not None else ""
+            candidates=CANDIDATES if candidate_chunks is not None else "",
+            score="s.similarity" if pooling == "max" else WEIGHTED_SCORE,
         )
         statement = text(sql).bindparams(bindparam("embedding", type_=VECTOR(384)))
         with self.sessions() as session:
@@ -89,7 +92,7 @@ class PostgresDocumentSearchEngine:
                 {
                     "embedding": embedding,
                     "candidate_chunks": candidate_chunks,
-                    "exponent": exponent,
+                    "exponent": pooling,
                     "threshold": threshold,
                     "limit": limit,
                 },

@@ -52,7 +52,8 @@ class SearchQuery(BaseModel):
             "Match client names, full name, email or description, ignoring case. "
             "Exact matches rank above prefixes, then other substrings. "
             "Document search (up to 256 tokens) combines English full-text "
-            "and semantic rankings of document content using reciprocal rank fusion."
+            "and semantic rankings using reciprocal rank fusion. Semantic search "
+            "scores each document by its best passage (minimum cosine similarity 0.55)."
         )
     )
     type: Literal["all", "client", "document"] = Field(

@@ -1,0 +1,414 @@
+{
+  "calibration": [
+    {
+      "query": "address proof",
+      "expected_any": [
+        "June utility statement",
+        "September water statement",
+        "Winter heating account"
+      ],
+      "intent": "Verify where a client lives. Prefer named household bills, tenancy records and statements showing the home address. Case notes describing checks are secondary. Exclude delivery locations, business premises and rental properties owned by a landlord.",
+      "relevance": {
+        "June utility statement": 2,
+        "September water statement": 2,
+        "Winter heating account": 2,
+        "Notice from the letting office": 2,
+        "Domestic meter history": 2,
+        "Direct debit instalment notice": 2,
+        "Building society statement": 2,
+        "Annual tenancy ledger": 2,
+        "Household billing history": 2,
+        "Account opening file review": 1,
+        "Landlord service account archive": 1,
+        "Redirection case history": 1,
+        "Contact preferences": 0,
+        "Mortgage statement": 0,
+        "Final account for Flat 2": 0,
+        "Notice of change of address": 0,
+        "Courier instructions": 0,
+        "Returned envelope": 0,
+        "Inspection and handover record": 0,
+        "Business premises renewal": 0,
+        "Mailing list correction": 0,
+        "Moving cost comparison": 0,
+        "Workshop dispatch archive": 0,
+        "International post and custody instructions": 0
+      }
+    },
+    {
+      "query": "utility bill",
+      "intent": "Locate an actual electricity, water or gas bill, including a landlord's closing bill. A meter history or note documenting a particular bill is useful context. A budget or tenancy clause alone is insufficient.",
+      "relevance": {
+        "June utility statement": 2,
+        "September water statement": 2,
+        "Final account for Flat 2": 2,
+        "Winter heating account": 2,
+        "Domestic meter history": 1,
+        "Inspection and handover record": 1,
+        "Household billing history": 1,
+        "Notice from the letting office": 0,
+        "Direct debit instalment notice": 0,
+        "Annual tenancy ledger": 0,
+        "Spending priorities after work": 0
+      }
+    },
+    {
+      "query": "email address change",
+      "intent": "Find a request or correction changing where electronic notices go. Confirmation of the household mailbox is secondary. Exclude physical delivery instructions.",
+      "relevance": {
+        "Contact preferences": 2,
+        "Mailing list correction": 2,
+        "Secure inbox receipt": 1,
+        "Notice of change of address": 0,
+        "Courier instructions": 0,
+        "Returned envelope": 0,
+        "Redirection case history": 0
+      }
+    },
+    {
+      "query": "passport",
+      "intent": "Find an actual passport inspection, either on its own or within a larger identity review.",
+      "relevance": {
+        "Passport verification": 2,
+        "Account opening file review": 2,
+        "Building society statement": 0,
+        "Redirection case history": 0
+      }
+    },
+    {
+      "query": "income verification",
+      "intent": "Verify earned income from employment or self-employment. Prefer quantified pay records, employer confirmations and reconciled trading results. Receipts and tax filings that give only part of the picture are secondary. Exclude projected earnings, capital transfers and passive income.",
+      "relevance": {
+        "May payroll statement": 2,
+        "Letter from personnel": 2,
+        "Leaving statement": 2,
+        "Year-end reconciliation": 2,
+        "Employer payment register": 2,
+        "Quarterly drawings and salary": 2,
+        "Practice receipts journal": 2,
+        "Personal tax return": 1,
+        "Consulting invoices": 1,
+        "Business account statement": 1,
+        "Founder share sale": 0,
+        "Annual pension forecast": 0,
+        "Executor's letter": 0,
+        "Illustration for the next review": 0,
+        "Receipt for deferred consideration": 0,
+        "April fee note": 0,
+        "Annuity advice": 0,
+        "Rowan Street rent roll": 0,
+        "Currency conversion confirmations": 0,
+        "Offer for the new post": 0,
+        "Hours and pension estimates": 0,
+        "Studio orders awaiting settlement": 0,
+        "Retirement cash flow workbook": 0
+      }
+    },
+    {
+      "query": "payslip",
+      "intent": "Locate an individual pay statement with gross or basic pay, deductions and net pay. An employer register covering several periods is a substitute. An offer or salary confirmation alone is insufficient.",
+      "relevance": {
+        "May payroll statement": 2,
+        "Leaving statement": 2,
+        "Employer payment register": 1,
+        "Letter from personnel": 0,
+        "Quarterly drawings and salary": 0,
+        "Offer for the new post": 0
+      }
+    },
+    {
+      "query": "rent collected from tenants",
+      "intent": "Verify actual rent on the flats. A ledger with amounts received is strongest. A narrative of collection or an individual tenant payment record offers partial evidence. Exclude mortgage repayments and proposed rents.",
+      "relevance": {
+        "Rowan Street rent roll": 2,
+        "Lease collections and arrears review": 2,
+        "Property manager ledger": 1,
+        "Annual tenancy ledger": 1,
+        "Mortgage statement": 0,
+        "Final account for Flat 2": 0,
+        "Business premises renewal": 0,
+        "Moving cost comparison": 0
+      }
+    },
+    {
+      "query": "source of inherited funds",
+      "intent": "Trace the inheritance to the estate and the distribution to the beneficiary. A later mention of the money without the payment trail is secondary.",
+      "relevance": {
+        "Executor's letter": 2,
+        "Distribution account": 2,
+        "Family meeting illustration": 1,
+        "University payment calendar": 1,
+        "Founder share sale": 0,
+        "Distribution voucher": 0,
+        "Family account distribution schedule": 0
+      }
+    },
+    {
+      "query": "proceeds of the founder share sale",
+      "intent": "Trace payments to the founder from an actual disposal, including a later adjustment. Exclude projected sales, voting rights and subscriptions paid to the business.",
+      "relevance": {
+        "Founder share sale": 2,
+        "Review following completion": 2,
+        "Receipt for deferred consideration": 2,
+        "Completion file and banking trail": 2,
+        "Board resolution": 0,
+        "Founder concentration scenarios": 0,
+        "Succession working papers": 0
+      }
+    },
+    {
+      "query": "asset allocation",
+      "intent": "Find the actual mix of holdings by asset class. Complete weights or valuations are direct. A partial breakdown or an explicitly illustrative mix is secondary. A restriction that omits the mix is insufficient.",
+      "relevance": {
+        "Portfolio review minutes": 2,
+        "June custody report": 2,
+        "Review following completion": 2,
+        "Custodian weighting history": 2,
+        "Location and currency schedule": 2,
+        "Family meeting illustration": 1,
+        "Founder concentration scenarios": 1,
+        "Currency stress report": 1,
+        "Investor questionnaire": 0,
+        "Signed mandate amendment": 0,
+        "Screening exception": 0,
+        "Regular purchase confirmations": 0
+      }
+    },
+    {
+      "query": "ESG",
+      "intent": "Identify environmental, social or governance investment criteria, screening decisions and stewardship activity. Include both mandates and actual manager actions.",
+      "relevance": {
+        "Investment preferences": 2,
+        "Fund manager report": 2,
+        "Signed mandate amendment": 2,
+        "Screening exception": 2,
+        "Manager voting register": 2,
+        "Board resolution": 0,
+        "Business premises renewal": 0,
+        "Succession working papers": 0
+      }
+    },
+    {
+      "query": "spouse benefit",
+      "intent": "Find the pension entitlement of a surviving spouse and how a transfer affects it. A fee comparison that only flags the protected benefit is supporting evidence.",
+      "relevance": {
+        "Benefits schedule": 2,
+        "Transfer on hold": 2,
+        "Deferred benefits case log": 2,
+        "Charges comparison": 1,
+        "Transfer request": 0,
+        "Executor's letter": 0,
+        "Annuity advice": 0,
+        "Distribution account": 0
+      }
+    },
+    {
+      "query": "currency stress",
+      "intent": "Assess how exchange rate shocks change portfolio value. A position schedule or a booked hedge informs the calculation. Historical currency conversions alone do not measure sensitivity.",
+      "relevance": {
+        "Currency stress report": 2,
+        "Hedge confirmation": 1,
+        "Location and currency schedule": 1,
+        "Foreign currency statement": 0,
+        "Currency conversion confirmations": 0,
+        "International post and custody instructions": 0
+      }
+    },
+    {
+      "query": "transfer of voting rights",
+      "intent": "Find the agreed handover of company control to management. Exclude shareholders voting on resolutions and share sales without a voting arrangement.",
+      "relevance": {
+        "Board resolution": 2,
+        "Succession working papers": 2,
+        "Founder share sale": 0,
+        "Fund manager report": 0,
+        "Manager voting register": 0,
+        "Completion file and banking trail": 0
+      }
+    },
+    {
+      "query": "willingness to accept investment losses",
+      "intent": "Find stated attitudes to investment losses or large price swings. A client decision motivated by loss avoidance is supporting evidence. Financial exposure alone does not establish risk tolerance.",
+      "relevance": {
+        "Investor questionnaire": 2,
+        "Review following completion": 2,
+        "Deposit deadline": 1,
+        "June custody report": 0,
+        "Access terms on savings accounts": 0,
+        "Founder concentration scenarios": 0,
+        "Currency stress report": 0
+      }
+    },
+    {
+      "query": "pension forecast",
+      "intent": "Find estimated occupational pension payments at retirement. A cash flow model that uses a forecast as an input is secondary. Exclude benefits already in payment and transfer fees.",
+      "relevance": {
+        "Annual pension forecast": 2,
+        "Illustration for the next review": 2,
+        "Hours and pension estimates": 2,
+        "Retirement cash flow workbook": 1,
+        "Transfer request": 0,
+        "Annuity advice": 0,
+        "Charges comparison": 0,
+        "Spending priorities after work": 0,
+        "Deferred benefits case log": 0
+      }
+    },
+    {
+      "query": "chocolate cake",
+      "intent": "No recipes or food preparation instructions are present.",
+      "expect_empty": true,
+      "relevance": {}
+    },
+    {
+      "query": "NevisWealth",
+      "intent": "Document content only. A match on a client's email domain does not qualify any of their documents.",
+      "expect_empty": true,
+      "relevance": {
+        "June utility statement": 0,
+        "Founder share sale": 0,
+        "Review following completion": 0,
+        "Completion file and banking trail": 0
+      }
+    },
+    {
+      "query": "flood insurance claim for a rental flat",
+      "intent": "A claim for flood damage is required. Routine repairs, a water bill and insurance spending do not establish a claim.",
+      "expect_empty": true,
+      "relevance": {
+        "September water statement": 0,
+        "Inspection and handover record": 0,
+        "Spending priorities after work": 0,
+        "Landlord service account archive": 0
+      }
+    },
+    {
+      "query": "bitcoin wallet balance",
+      "intent": "No record quantifies cryptocurrency holdings. Foreign currency balances do not qualify.",
+      "expect_empty": true,
+      "relevance": {
+        "Foreign currency statement": 0,
+        "Currency conversion confirmations": 0,
+        "Location and currency schedule": 0,
+        "Currency stress report": 0
+      }
+    }
+  ],
+  "validation": [
+    {
+      "query": "post returned after a house move",
+      "intent": "Identify undelivered household correspondence caused by a move. Include the returned envelope and the subsequent resolution. Exclude misdirected email and custody copies.",
+      "relevance": {
+        "Returned envelope": 2,
+        "Redirection case history": 2,
+        "Courier instructions": 0,
+        "Mailing list correction": 0,
+        "International post and custody instructions": 0
+      }
+    },
+    {
+      "query": "does the tenant pay separately for heating?",
+      "intent": "Find explicit tenancy terms explaining who pays for heat. A bill or work order for a property does not establish rent inclusions.",
+      "relevance": {
+        "Notice from the letting office": 2,
+        "Annual tenancy ledger": 2,
+        "Final account for Flat 2": 0,
+        "Winter heating account": 0,
+        "Inspection and handover record": 0,
+        "Rowan Street rent roll": 0
+      }
+    },
+    {
+      "query": "design fees still owed by customers",
+      "intent": "Identify unpaid design work. Prefer an open invoice or debtor list. A reconciliation that only flags an unpaid item is supporting evidence. Exclude late invoices already settled.",
+      "relevance": {
+        "April fee note": 2,
+        "Studio orders awaiting settlement": 2,
+        "Year-end reconciliation": 1,
+        "Practice receipts journal": 1,
+        "Consulting invoices": 0,
+        "Business account statement": 0,
+        "Reserve adequacy exercise": 0
+      }
+    },
+    {
+      "query": "cash payouts versus retained distributions",
+      "intent": "Find a breakdown of fund distributions retained in the fund versus amounts paid out in cash. A standing reinvestment instruction alone gives partial evidence.",
+      "relevance": {
+        "Family account distribution schedule": 2,
+        "Regular purchase confirmations": 1,
+        "Distribution voucher": 0,
+        "Distribution account": 0,
+        "Coupon credit advices": 0
+      }
+    },
+    {
+      "query": "bond sales to pay living costs",
+      "intent": "Trace household withdrawals to sales of bonds. Records linking withdrawals and cash reserves to bond interest provide context but do not prove a sale.",
+      "relevance": {
+        "Drawdown and cash reconciliation": 2,
+        "Quarterly withdrawal record": 1,
+        "Coupon credit advices": 1,
+        "June custody report": 0,
+        "Annuity advice": 0,
+        "Building society statement": 0
+      }
+    },
+    {
+      "query": "cash cushion for delayed customer payments",
+      "intent": "Find how long the business can cover costs while waiting for clients to pay. A past transfer from savings to cover rent is supporting evidence.",
+      "relevance": {
+        "Reserve adequacy exercise": 2,
+        "Year-end reconciliation": 1,
+        "Business account statement": 0,
+        "April fee note": 0,
+        "Studio orders awaiting settlement": 0,
+        "Drawdown and cash reconciliation": 0
+      }
+    },
+    {
+      "query": "when will the grandchildren need money for university?",
+      "intent": "Find the expected timing of family education gifts. Prefer a payment calendar over planning notes or an illustration with no dates.",
+      "relevance": {
+        "University payment calendar": 2,
+        "Education planning notes": 1,
+        "Family meeting illustration": 1,
+        "Executor's letter": 0,
+        "Distribution account": 0
+      }
+    },
+    {
+      "query": "recurring purchases of fund units",
+      "intent": "Find a regular investment plan with purchases of units. An instruction funding the investment account is supporting evidence. Periodic distributions are a separate activity.",
+      "relevance": {
+        "Regular purchase confirmations": 2,
+        "Savings instruction": 1,
+        "June custody report": 0,
+        "Deposit deadline": 0,
+        "Family account distribution schedule": 0
+      }
+    },
+    {
+      "query": "early repayment charge waiver",
+      "intent": "A lender must have waived a mortgage penalty. A fee that applies or has expired on a different product does not qualify.",
+      "expect_empty": true,
+      "relevance": {
+        "Mortgage statement": 0,
+        "Access terms on savings accounts": 0,
+        "Charges comparison": 0
+      }
+    },
+    {
+      "query": "beneficiary named on a life insurance policy",
+      "intent": "No life insurance beneficiary designation is recorded. Survivor pensions and estate distributions are different arrangements.",
+      "expect_empty": true,
+      "relevance": {
+        "Benefits schedule": 0,
+        "Executor's letter": 0,
+        "Transfer on hold": 0,
+        "Distribution account": 0,
+        "Deferred benefits case log": 0
+      }
+    }
+  ]
+}

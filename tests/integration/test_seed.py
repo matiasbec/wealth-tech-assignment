@@ -1,3 +1,4 @@
+from collections import Counter
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
@@ -28,7 +29,8 @@ def test_seed_in_stages_and_repeat_without_inference(
     ).json()
     assert [hit["first_name"] for hit in household] == ["Daniel", "Emma"]
 
-    assert seed(sessions) == (0, 24)
+    assert seed(sessions, baseline=True) == (0, 24)
+    assert seed(sessions) == (0, 66)
     with sessions() as session:
         docs = {
             doc_id: owner
@@ -36,11 +38,27 @@ def test_seed_in_stages_and_repeat_without_inference(
                 select(DocumentRow.id, DocumentRow.client_id)
             )
         }
-        assert len(docs) == 24
+        assert len(docs) == 90
+        assert len(set(session.scalars(select(DocumentRow.title)))) == 90
         assert set(docs.values()) == client_ids
         chunks = set(session.scalars(select(DocumentChunkRow.id)))
-        assert len(chunks) > len(docs)
-        assert set(session.scalars(select(DocumentChunkRow.document_id))) == set(docs)
+        sizes = Counter(session.scalars(select(DocumentChunkRow.document_id)))
+        assert set(sizes) == set(docs)
+        assert sum(n == 1 for n in sizes.values()) == 45
+        assert sum(2 <= n <= 4 for n in sizes.values()) == 30
+        assert sum(5 <= n <= 10 for n in sizes.values()) == 15
+        for name, title in [
+            ("Emma", "September water statement"),
+            ("Daniel", "Leaving statement"),
+        ]:
+            assert (
+                session.scalar(
+                    select(ClientRow.first_name)
+                    .join(DocumentRow, DocumentRow.client_id == ClientRow.id)
+                    .where(DocumentRow.title == title)
+                )
+                == name
+            )
 
     with patch("scripts.seed.BgeEncoder") as encoder:
         assert seed(sessions) == (0, 0)
@@ -69,7 +87,8 @@ def test_seed_respects_existing_profiles(
         },
     )
     assert personal.status_code == 201
-    assert seed(sessions) == (11, 22)
+    # All seven documents for the conflicting profile must be skipped.
+    assert seed(sessions) == (11, 83)
     with sessions() as session:
         original = session.scalars(
             select(ClientRow).where(ClientRow.first_name == "JOHN")

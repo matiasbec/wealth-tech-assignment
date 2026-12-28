@@ -9,6 +9,7 @@ from wealth_api.application.exceptions import InvalidSearchQuery
 from wealth_api.application.ports import IndexedChunk
 
 BATCH_SIZE = 16
+BGE_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
 
 class BgeEncoder:
@@ -20,14 +21,23 @@ class BgeEncoder:
         if length > 512 or not 0 <= overlap < chunk_tokens:
             raise ValueError("Invalid BGE chunk size or overlap")
         self.tokenizer.enable_truncation(length, stride=overlap)
+        # Reserve room for the instruction without changing the user's token budget.
+        self.query_tokenizer = Tokenizer.from_file(str(directory / "tokenizer.json"))
+        self.query_tokenizer.enable_truncation(512)
         self.session = ort.InferenceSession(
             str(directory / "model.onnx"), providers=["CPUExecutionProvider"]
         )
 
-    def encode_query(self, query: str) -> list[float]:
+    def encode_query(
+        self, query: str, *, prefix: str = BGE_QUERY_PREFIX
+    ) -> list[float]:
         window = self.tokenizer.encode(query)
         if window.overflowing or len(window.ids) <= 2:
             raise InvalidSearchQuery
+        if prefix:
+            window = self.query_tokenizer.encode(prefix + query)
+            if window.overflowing:
+                raise InvalidSearchQuery
         return self._embed((window,))[0]
 
     def encode(self, content: str) -> list[IndexedChunk]:

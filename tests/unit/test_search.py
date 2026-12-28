@@ -13,6 +13,12 @@ def test_rrf_rewards_agreement_and_prefers_the_lexical_snippet() -> None:
     lexical = [match(2), match(3, "keyword")]
     semantic = [match(1), match(3, "paraphrase")]
     assert fuse_rankings(lexical, semantic) == [match(3, "keyword"), match(1), match(2)]
+    # With k=0 all three tie, so document IDs decide.
+    assert fuse_rankings(lexical, semantic, k=0) == [
+        match(1),
+        match(2),
+        match(3, "keyword"),
+    ]
 
 
 def test_rrf_uses_one_based_ranks_and_limits_after_fusion() -> None:

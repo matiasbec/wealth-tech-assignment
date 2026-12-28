@@ -20,3 +20,6 @@ htmlcov/
 
 # Local embedding weights and tokenizer
 /model/
+
+# Reproducible evaluation reports
+/evaluation/

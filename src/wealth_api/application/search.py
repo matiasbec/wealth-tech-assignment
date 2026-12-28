@@ -8,11 +8,12 @@ from wealth_api.application.ports import (
     DocumentEncoder,
     DocumentMatch,
     DocumentSearchEngine,
+    Pooling,
 )
 
 VECTOR_CANDIDATE_CHUNKS: int | None = None
-SEMANTIC_WEIGHT_EXPONENT = 2
-SEMANTIC_THRESHOLD = 0.50
+SEMANTIC_POOLING: Pooling = "max"
+SEMANTIC_THRESHOLD = 0.55
 RRF_K = 1
 RANKING_CANDIDATES = 30
 RESULT_LIMIT = 10
@@ -26,13 +27,13 @@ class DocumentSearchResult:
 
 
 def fuse_rankings(
-    lexical: list[DocumentMatch], semantic: list[DocumentMatch]
+    lexical: list[DocumentMatch], semantic: list[DocumentMatch], *, k: int = RRF_K
 ) -> list[DocumentMatch]:
     scores: dict[UUID, float] = defaultdict(float)
     matches: dict[UUID, DocumentMatch] = {}
     for ranking in (lexical, semantic):
         for rank, match in enumerate(ranking, start=1):
-            scores[match.id] += 1 / (RRF_K + rank)
+            scores[match.id] += 1 / (k + rank)
             # Prefer the excerpt containing the search terms when both paths hit.
             matches.setdefault(match.id, match)
 
@@ -59,7 +60,7 @@ def search_documents(
     semantic = engine.search_semantic(
         embedding,
         candidate_chunks=VECTOR_CANDIDATE_CHUNKS,
-        exponent=SEMANTIC_WEIGHT_EXPONENT,
+        pooling=SEMANTIC_POOLING,
         threshold=SEMANTIC_THRESHOLD,
         limit=RANKING_CANDIDATES,
     )
