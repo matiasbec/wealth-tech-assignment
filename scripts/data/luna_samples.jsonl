@@ -1,0 +1,300 @@
+{"run":1,"query":"ESG","phrases":["environmental, social and governance","sustainable investing","responsible investment"],"input_tokens":258,"cached_tokens":0,"output_tokens":33,"latency_ms":2114}
+{"run":1,"query":"NevisWealth","phrases":[],"input_tokens":260,"cached_tokens":0,"output_tokens":18,"latency_ms":843}
+{"run":1,"query":"address proof","phrases":["utility bill","bank statement","rental agreement"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":949}
+{"run":1,"query":"asset allocation","phrases":["portfolio allocation","investment allocation","asset mix"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":808}
+{"run":1,"query":"beneficiary named on a life insurance policy","phrases":["beneficiary designation","policy beneficiary","insurance beneficiary form"],"input_tokens":264,"cached_tokens":0,"output_tokens":29,"latency_ms":941}
+{"run":1,"query":"bitcoin wallet balance","phrases":["BTC wallet holdings","Bitcoin account balance","Cryptocurrency wallet balance"],"input_tokens":259,"cached_tokens":0,"output_tokens":31,"latency_ms":859}
+{"run":1,"query":"bond sales to pay living costs","phrases":["bond liquidation","bond sale proceeds","living expense withdrawals"],"input_tokens":262,"cached_tokens":0,"output_tokens":29,"latency_ms":870}
+{"run":1,"query":"cash cushion for delayed customer payments","phrases":["cash reserve","working capital reserve","liquidity buffer"],"input_tokens":262,"cached_tokens":0,"output_tokens":30,"latency_ms":854}
+{"run":1,"query":"cash payouts versus retained distributions","phrases":["cash distributions","retained distributions","distribution reinvestment"],"input_tokens":261,"cached_tokens":0,"output_tokens":30,"latency_ms":918}
+{"run":1,"query":"chocolate cake","phrases":[],"input_tokens":259,"cached_tokens":0,"output_tokens":18,"latency_ms":918}
+{"run":1,"query":"currency stress","phrases":["foreign exchange volatility","currency risk","exchange rate volatility"],"input_tokens":258,"cached_tokens":0,"output_tokens":29,"latency_ms":829}
+{"run":1,"query":"design fees still owed by customers","phrases":["unpaid design fees","design fee receivable","outstanding design invoices"],"input_tokens":262,"cached_tokens":0,"output_tokens":33,"latency_ms":2681}
+{"run":1,"query":"does the tenant pay separately for heating?","phrases":["heating charges","heating included in rent","tenant utilities"],"input_tokens":264,"cached_tokens":0,"output_tokens":31,"latency_ms":1896}
+{"run":1,"query":"early repayment charge waiver","phrases":["early repayment fee exemption","early repayment charge waived","ERC waiver"],"input_tokens":260,"cached_tokens":0,"output_tokens":31,"latency_ms":856}
+{"run":1,"query":"email address change","phrases":["updated email address","new email address","email address update"],"input_tokens":259,"cached_tokens":0,"output_tokens":30,"latency_ms":942}
+{"run":1,"query":"flood insurance claim for a rental flat","phrases":["flood damage claim","property insurance claim","rental property claim"],"input_tokens":264,"cached_tokens":0,"output_tokens":32,"latency_ms":1898}
+{"run":1,"query":"income verification","phrases":["Proof of income","Income statements","Pay stubs"],"input_tokens":258,"cached_tokens":0,"output_tokens":29,"latency_ms":900}
+{"run":1,"query":"passport","phrases":["travel document","passport booklet","passport card"],"input_tokens":257,"cached_tokens":0,"output_tokens":27,"latency_ms":1078}
+{"run":1,"query":"payslip","phrases":["salary slip","pay statement","wage statement"],"input_tokens":259,"cached_tokens":0,"output_tokens":28,"latency_ms":876}
+{"run":1,"query":"pension forecast","phrases":["pension projection","retirement benefit estimate","pension benefit illustration"],"input_tokens":259,"cached_tokens":0,"output_tokens":32,"latency_ms":1043}
+{"run":1,"query":"post returned after a house move","phrases":["returned mail","undeliverable mail","mail forwarding"],"input_tokens":262,"cached_tokens":0,"output_tokens":30,"latency_ms":964}
+{"run":1,"query":"proceeds of the founder share sale","phrases":["sale proceeds","share sale proceeds","founder share sale proceeds"],"input_tokens":263,"cached_tokens":0,"output_tokens":31,"latency_ms":1000}
+{"run":1,"query":"recurring purchases of fund units","phrases":["systematic investment plan","regular fund investment","recurring fund investment"],"input_tokens":262,"cached_tokens":0,"output_tokens":32,"latency_ms":963}
+{"run":1,"query":"rent collected from tenants","phrases":["rental income","rent receipts","tenant payments"],"input_tokens":260,"cached_tokens":0,"output_tokens":28,"latency_ms":903}
+{"run":1,"query":"source of inherited funds","phrases":["inheritance","estate distribution","inheritance proceeds"],"input_tokens":260,"cached_tokens":0,"output_tokens":28,"latency_ms":881}
+{"run":1,"query":"spouse benefit","phrases":["spousal benefits","survivor benefits","beneficiary benefits"],"input_tokens":259,"cached_tokens":0,"output_tokens":31,"latency_ms":896}
+{"run":1,"query":"transfer of voting rights","phrases":["assignment of voting rights","proxy rights","voting rights agreement"],"input_tokens":260,"cached_tokens":0,"output_tokens":31,"latency_ms":787}
+{"run":1,"query":"utility bill","phrases":["electricity bill","water bill","gas bill"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":2190}
+{"run":1,"query":"when will the grandchildren need money for university?","phrases":["university tuition timing","university start date","education funding timeline"],"input_tokens":265,"cached_tokens":0,"output_tokens":32,"latency_ms":1002}
+{"run":1,"query":"willingness to accept investment losses","phrases":["risk tolerance","loss tolerance","risk capacity"],"input_tokens":263,"cached_tokens":0,"output_tokens":27,"latency_ms":2088}
+{"run":2,"query":"ESG","phrases":["environmental, social and governance","sustainable investing","responsible investing"],"input_tokens":258,"cached_tokens":0,"output_tokens":33,"latency_ms":951}
+{"run":2,"query":"NevisWealth","phrases":[],"input_tokens":260,"cached_tokens":0,"output_tokens":18,"latency_ms":758}
+{"run":2,"query":"address proof","phrases":["utility bill","bank statement","lease agreement"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":918}
+{"run":2,"query":"asset allocation","phrases":["asset mix","portfolio allocation","investment allocation"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":845}
+{"run":2,"query":"beneficiary named on a life insurance policy","phrases":["beneficiary designation","policy beneficiary","beneficiary form"],"input_tokens":264,"cached_tokens":0,"output_tokens":29,"latency_ms":791}
+{"run":2,"query":"bitcoin wallet balance","phrases":["BTC wallet holdings","Bitcoin account balance","Digital asset balance"],"input_tokens":259,"cached_tokens":0,"output_tokens":30,"latency_ms":2696}
+{"run":2,"query":"bond sales to pay living costs","phrases":["bond liquidation","bond redemption","living expenses"],"input_tokens":262,"cached_tokens":0,"output_tokens":27,"latency_ms":806}
+{"run":2,"query":"cash cushion for delayed customer payments","phrases":["working capital reserve","cash flow buffer","liquidity reserve"],"input_tokens":262,"cached_tokens":0,"output_tokens":31,"latency_ms":748}
+{"run":2,"query":"cash payouts versus retained distributions","phrases":["cash distributions","retained distributions","distribution reinvestment"],"input_tokens":261,"cached_tokens":0,"output_tokens":30,"latency_ms":827}
+{"run":2,"query":"chocolate cake","phrases":[],"input_tokens":259,"cached_tokens":0,"output_tokens":18,"latency_ms":755}
+{"run":2,"query":"currency stress","phrases":["foreign exchange exposure","currency volatility","FX risk"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":814}
+{"run":2,"query":"design fees still owed by customers","phrases":["unpaid design fees","design fee receivable","outstanding design invoices"],"input_tokens":262,"cached_tokens":0,"output_tokens":33,"latency_ms":944}
+{"run":2,"query":"does the tenant pay separately for heating?","phrases":["heating charges","heating included in rent","utility charges"],"input_tokens":264,"cached_tokens":0,"output_tokens":31,"latency_ms":870}
+{"run":2,"query":"early repayment charge waiver","phrases":["early repayment penalty waiver","prepayment charge waiver","redemption fee waiver"],"input_tokens":260,"cached_tokens":0,"output_tokens":33,"latency_ms":760}
+{"run":2,"query":"email address change","phrases":["updated email address","new email address","change of email address"],"input_tokens":259,"cached_tokens":0,"output_tokens":31,"latency_ms":865}
+{"run":2,"query":"flood insurance claim for a rental flat","phrases":["flood damage claim","flood insurance claim","rental property claim"],"input_tokens":264,"cached_tokens":0,"output_tokens":33,"latency_ms":859}
+{"run":2,"query":"income verification","phrases":["income statement","pay stubs","tax returns"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":1005}
+{"run":2,"query":"passport","phrases":["travel document","passport book","passport card"],"input_tokens":257,"cached_tokens":0,"output_tokens":27,"latency_ms":1041}
+{"run":2,"query":"payslip","phrases":["pay stub","salary statement","wage slip"],"input_tokens":259,"cached_tokens":0,"output_tokens":28,"latency_ms":787}
+{"run":2,"query":"pension forecast","phrases":["projected pension","pension illustration","retirement income projection"],"input_tokens":259,"cached_tokens":0,"output_tokens":31,"latency_ms":1095}
+{"run":2,"query":"post returned after a house move","phrases":["returned mail","undeliverable mail","mail forwarding"],"input_tokens":262,"cached_tokens":0,"output_tokens":30,"latency_ms":700}
+{"run":2,"query":"proceeds of the founder share sale","phrases":["share sale proceeds","sale consideration","net proceeds"],"input_tokens":263,"cached_tokens":0,"output_tokens":28,"latency_ms":942}
+{"run":2,"query":"recurring purchases of fund units","phrases":["systematic investment plan","regular investment","recurring investment"],"input_tokens":262,"cached_tokens":0,"output_tokens":30,"latency_ms":880}
+{"run":2,"query":"rent collected from tenants","phrases":["rental income","rent received","tenant rent payments"],"input_tokens":260,"cached_tokens":0,"output_tokens":29,"latency_ms":679}
+{"run":2,"query":"source of inherited funds","phrases":["inheritance distribution","estate distribution","inheritance proceeds"],"input_tokens":260,"cached_tokens":0,"output_tokens":29,"latency_ms":830}
+{"run":2,"query":"spouse benefit","phrases":["spousal benefits","survivor benefits","spousal benefit election"],"input_tokens":259,"cached_tokens":0,"output_tokens":32,"latency_ms":885}
+{"run":2,"query":"transfer of voting rights","phrases":["assignment of voting rights","proxy rights","voting agreement"],"input_tokens":260,"cached_tokens":0,"output_tokens":30,"latency_ms":870}
+{"run":2,"query":"utility bill","phrases":["electricity bill","gas bill","water bill"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":768}
+{"run":2,"query":"when will the grandchildren need money for university?","phrases":["university tuition timing","education funding schedule","expected college enrollment"],"input_tokens":265,"cached_tokens":0,"output_tokens":31,"latency_ms":2863}
+{"run":2,"query":"willingness to accept investment losses","phrases":["risk tolerance","capacity for loss","risk appetite"],"input_tokens":263,"cached_tokens":0,"output_tokens":28,"latency_ms":734}
+{"run":3,"query":"ESG","phrases":["Environmental, social and governance","ESG investing","Sustainable investing"],"input_tokens":258,"cached_tokens":0,"output_tokens":32,"latency_ms":828}
+{"run":3,"query":"NevisWealth","phrases":[],"input_tokens":260,"cached_tokens":0,"output_tokens":18,"latency_ms":828}
+{"run":3,"query":"address proof","phrases":["utility bill","bank statement","lease agreement"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":691}
+{"run":3,"query":"asset allocation","phrases":["investment allocation","portfolio allocation","asset mix"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":734}
+{"run":3,"query":"beneficiary named on a life insurance policy","phrases":["beneficiary designation","life insurance beneficiary","beneficiary form"],"input_tokens":264,"cached_tokens":0,"output_tokens":30,"latency_ms":867}
+{"run":3,"query":"bitcoin wallet balance","phrases":["Bitcoin holdings","Cryptocurrency balance","Digital asset balance"],"input_tokens":259,"cached_tokens":0,"output_tokens":29,"latency_ms":2754}
+{"run":3,"query":"bond sales to pay living costs","phrases":["bond liquidation","bond sale proceeds","living expense withdrawals"],"input_tokens":262,"cached_tokens":0,"output_tokens":29,"latency_ms":997}
+{"run":3,"query":"cash cushion for delayed customer payments","phrases":["cash reserves","working capital","liquidity reserve"],"input_tokens":262,"cached_tokens":0,"output_tokens":29,"latency_ms":789}
+{"run":3,"query":"cash payouts versus retained distributions","phrases":["cash distributions","retained distributions","distribution reinvestment"],"input_tokens":261,"cached_tokens":0,"output_tokens":30,"latency_ms":718}
+{"run":3,"query":"chocolate cake","phrases":[],"input_tokens":259,"cached_tokens":0,"output_tokens":18,"latency_ms":805}
+{"run":3,"query":"currency stress","phrases":["foreign exchange risk","currency volatility","FX exposure"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":2771}
+{"run":3,"query":"design fees still owed by customers","phrases":["outstanding design fees","unpaid design fees","accounts receivable"],"input_tokens":262,"cached_tokens":0,"output_tokens":32,"latency_ms":956}
+{"run":3,"query":"does the tenant pay separately for heating?","phrases":["heating charges","heating included","utility charges"],"input_tokens":264,"cached_tokens":0,"output_tokens":29,"latency_ms":1230}
+{"run":3,"query":"early repayment charge waiver","phrases":["early repayment fee exemption","prepayment penalty waiver","early redemption charge waived"],"input_tokens":260,"cached_tokens":0,"output_tokens":33,"latency_ms":946}
+{"run":3,"query":"email address change","phrases":["updated email address","new email address","email address update"],"input_tokens":259,"cached_tokens":0,"output_tokens":30,"latency_ms":847}
+{"run":3,"query":"flood insurance claim for a rental flat","phrases":["flood damage claim","property insurance claim","rental property claim"],"input_tokens":264,"cached_tokens":0,"output_tokens":32,"latency_ms":800}
+{"run":3,"query":"income verification","phrases":["income statement","pay stubs","tax returns"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":981}
+{"run":3,"query":"passport","phrases":["travel document","identity document","passport number"],"input_tokens":257,"cached_tokens":0,"output_tokens":27,"latency_ms":824}
+{"run":3,"query":"payslip","phrases":["pay statement","salary slip","wage statement"],"input_tokens":259,"cached_tokens":0,"output_tokens":28,"latency_ms":1010}
+{"run":3,"query":"pension forecast","phrases":["pension projection","retirement income forecast","benefit illustration"],"input_tokens":259,"cached_tokens":0,"output_tokens":31,"latency_ms":891}
+{"run":3,"query":"post returned after a house move","phrases":["returned post","mail forwarding","undeliverable mail"],"input_tokens":262,"cached_tokens":0,"output_tokens":30,"latency_ms":738}
+{"run":3,"query":"proceeds of the founder share sale","phrases":["sale proceeds","share sale proceeds","founder share sale proceeds"],"input_tokens":263,"cached_tokens":0,"output_tokens":31,"latency_ms":750}
+{"run":3,"query":"recurring purchases of fund units","phrases":["automatic investment plan","regular investment","systematic investment plan"],"input_tokens":262,"cached_tokens":0,"output_tokens":30,"latency_ms":959}
+{"run":3,"query":"rent collected from tenants","phrases":["rental income","rent received","tenant rent payments"],"input_tokens":260,"cached_tokens":0,"output_tokens":29,"latency_ms":2213}
+{"run":3,"query":"source of inherited funds","phrases":["estate distribution","inheritance proceeds","probate distribution"],"input_tokens":260,"cached_tokens":0,"output_tokens":29,"latency_ms":810}
+{"run":3,"query":"spouse benefit","phrases":["spousal benefits","survivor benefits","spousal allowance"],"input_tokens":259,"cached_tokens":0,"output_tokens":31,"latency_ms":899}
+{"run":3,"query":"transfer of voting rights","phrases":["assignment of voting rights","proxy rights transfer","voting rights assignment"],"input_tokens":260,"cached_tokens":0,"output_tokens":32,"latency_ms":915}
+{"run":3,"query":"utility bill","phrases":["electric bill","water bill","gas bill"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":1155}
+{"run":3,"query":"when will the grandchildren need money for university?","phrases":["university tuition timing","university enrollment dates","education funding schedule"],"input_tokens":265,"cached_tokens":0,"output_tokens":32,"latency_ms":1009}
+{"run":3,"query":"willingness to accept investment losses","phrases":["risk tolerance","capacity for loss","risk appetite"],"input_tokens":263,"cached_tokens":0,"output_tokens":28,"latency_ms":1069}
+{"run":4,"query":"ESG","phrases":["environmental, social and governance","sustainable investing","socially responsible investing"],"input_tokens":258,"cached_tokens":0,"output_tokens":34,"latency_ms":890}
+{"run":4,"query":"NevisWealth","phrases":[],"input_tokens":260,"cached_tokens":0,"output_tokens":18,"latency_ms":821}
+{"run":4,"query":"address proof","phrases":["Utility bill","Bank statement","Lease agreement"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":783}
+{"run":4,"query":"asset allocation","phrases":["portfolio allocation","investment allocation","target allocation"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":967}
+{"run":4,"query":"beneficiary named on a life insurance policy","phrases":["beneficiary designation","policy beneficiary","beneficiary form"],"input_tokens":264,"cached_tokens":0,"output_tokens":29,"latency_ms":739}
+{"run":4,"query":"bitcoin wallet balance","phrases":["Bitcoin holdings","Wallet balance","Cryptocurrency balance"],"input_tokens":259,"cached_tokens":0,"output_tokens":28,"latency_ms":706}
+{"run":4,"query":"bond sales to pay living costs","phrases":["bond liquidation","sale proceeds","living expenses"],"input_tokens":262,"cached_tokens":0,"output_tokens":27,"latency_ms":828}
+{"run":4,"query":"cash cushion for delayed customer payments","phrases":["cash reserve","working capital reserve","liquidity buffer"],"input_tokens":262,"cached_tokens":0,"output_tokens":30,"latency_ms":1831}
+{"run":4,"query":"cash payouts versus retained distributions","phrases":["cash distributions","retained distributions","distribution reinvestment"],"input_tokens":261,"cached_tokens":0,"output_tokens":30,"latency_ms":932}
+{"run":4,"query":"chocolate cake","phrases":[],"input_tokens":259,"cached_tokens":0,"output_tokens":18,"latency_ms":730}
+{"run":4,"query":"currency stress","phrases":["currency volatility","foreign exchange risk","exchange rate fluctuations"],"input_tokens":258,"cached_tokens":0,"output_tokens":29,"latency_ms":810}
+{"run":4,"query":"design fees still owed by customers","phrases":["unpaid design fees","outstanding design fees","design fee receivable"],"input_tokens":262,"cached_tokens":0,"output_tokens":33,"latency_ms":1135}
+{"run":4,"query":"does the tenant pay separately for heating?","phrases":["heating charges","heating included in rent","utility charges"],"input_tokens":264,"cached_tokens":0,"output_tokens":31,"latency_ms":1074}
+{"run":4,"query":"early repayment charge waiver","phrases":["early repayment fee waiver","prepayment charge waiver","early redemption fee waiver"],"input_tokens":260,"cached_tokens":0,"output_tokens":33,"latency_ms":878}
+{"run":4,"query":"email address change","phrases":["updated email address","email address update","change of email address"],"input_tokens":259,"cached_tokens":0,"output_tokens":31,"latency_ms":915}
+{"run":4,"query":"flood insurance claim for a rental flat","phrases":["flood damage claim","insurance claim","rental property claim"],"input_tokens":264,"cached_tokens":0,"output_tokens":31,"latency_ms":2683}
+{"run":4,"query":"income verification","phrases":["proof of income","income statement","pay stubs"],"input_tokens":258,"cached_tokens":0,"output_tokens":29,"latency_ms":843}
+{"run":4,"query":"passport","phrases":["travel document","identity document","nationality document"],"input_tokens":257,"cached_tokens":0,"output_tokens":28,"latency_ms":981}
+{"run":4,"query":"payslip","phrases":["pay stub","wage statement","salary slip"],"input_tokens":259,"cached_tokens":0,"output_tokens":28,"latency_ms":891}
+{"run":4,"query":"pension forecast","phrases":["retirement projection","pension estimate","benefit projection"],"input_tokens":259,"cached_tokens":0,"output_tokens":30,"latency_ms":911}
+{"run":4,"query":"post returned after a house move","phrases":["returned mail","mail forwarding","address correction"],"input_tokens":262,"cached_tokens":0,"output_tokens":27,"latency_ms":1016}
+{"run":4,"query":"proceeds of the founder share sale","phrases":["sale proceeds","share sale proceeds","founder share sale proceeds"],"input_tokens":263,"cached_tokens":0,"output_tokens":31,"latency_ms":1156}
+{"run":4,"query":"recurring purchases of fund units","phrases":["systematic investment plan","recurring investment","regular fund purchases"],"input_tokens":262,"cached_tokens":0,"output_tokens":31,"latency_ms":907}
+{"run":4,"query":"rent collected from tenants","phrases":["rental income","rent receipts","tenant payments"],"input_tokens":260,"cached_tokens":0,"output_tokens":28,"latency_ms":909}
+{"run":4,"query":"source of inherited funds","phrases":["inheritance distribution","estate distribution","probate distribution"],"input_tokens":260,"cached_tokens":0,"output_tokens":29,"latency_ms":818}
+{"run":4,"query":"spouse benefit","phrases":["spousal benefit","survivor benefit","spouse's benefit"],"input_tokens":259,"cached_tokens":0,"output_tokens":32,"latency_ms":1193}
+{"run":4,"query":"transfer of voting rights","phrases":["voting rights assignment","proxy agreement","voting rights transfer"],"input_tokens":260,"cached_tokens":0,"output_tokens":31,"latency_ms":878}
+{"run":4,"query":"utility bill","phrases":["electric bill","gas bill","water bill"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":1238}
+{"run":4,"query":"when will the grandchildren need money for university?","phrases":["university funding timeline","education expenses timing","tuition payment schedule"],"input_tokens":265,"cached_tokens":0,"output_tokens":32,"latency_ms":1066}
+{"run":4,"query":"willingness to accept investment losses","phrases":["risk tolerance","risk appetite","loss tolerance"],"input_tokens":263,"cached_tokens":0,"output_tokens":27,"latency_ms":821}
+{"run":5,"query":"ESG","phrases":["environmental social governance","sustainable investing","responsible investing"],"input_tokens":258,"cached_tokens":0,"output_tokens":31,"latency_ms":967}
+{"run":5,"query":"NevisWealth","phrases":[],"input_tokens":260,"cached_tokens":0,"output_tokens":18,"latency_ms":908}
+{"run":5,"query":"address proof","phrases":["Proof of address","Utility bill","Bank statement"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":1086}
+{"run":5,"query":"asset allocation","phrases":["portfolio allocation","investment allocation","asset mix"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":971}
+{"run":5,"query":"beneficiary named on a life insurance policy","phrases":["policy beneficiary","beneficiary designation","insurance beneficiary form"],"input_tokens":264,"cached_tokens":0,"output_tokens":29,"latency_ms":796}
+{"run":5,"query":"bitcoin wallet balance","phrases":["BTC balance","cryptocurrency holdings","digital asset balance"],"input_tokens":259,"cached_tokens":0,"output_tokens":29,"latency_ms":832}
+{"run":5,"query":"bond sales to pay living costs","phrases":["bond liquidation","bond proceeds","living expenses"],"input_tokens":262,"cached_tokens":0,"output_tokens":27,"latency_ms":957}
+{"run":5,"query":"cash cushion for delayed customer payments","phrases":["working capital reserve","cash reserve","liquidity buffer"],"input_tokens":262,"cached_tokens":0,"output_tokens":30,"latency_ms":760}
+{"run":5,"query":"cash payouts versus retained distributions","phrases":["cash distributions","retained distributions","distribution reinvestment"],"input_tokens":261,"cached_tokens":0,"output_tokens":30,"latency_ms":2198}
+{"run":5,"query":"chocolate cake","phrases":[],"input_tokens":259,"cached_tokens":0,"output_tokens":18,"latency_ms":776}
+{"run":5,"query":"currency stress","phrases":["foreign exchange stress","currency volatility","FX risk exposure"],"input_tokens":258,"cached_tokens":0,"output_tokens":29,"latency_ms":883}
+{"run":5,"query":"design fees still owed by customers","phrases":["unpaid design fees","design fee balance","outstanding design invoices"],"input_tokens":262,"cached_tokens":0,"output_tokens":32,"latency_ms":887}
+{"run":5,"query":"does the tenant pay separately for heating?","phrases":["heating costs","heating included","utility charges"],"input_tokens":264,"cached_tokens":0,"output_tokens":29,"latency_ms":1253}
+{"run":5,"query":"early repayment charge waiver","phrases":["early repayment fee waiver","early repayment charge exemption","prepayment penalty waiver"],"input_tokens":260,"cached_tokens":0,"output_tokens":33,"latency_ms":971}
+{"run":5,"query":"email address change","phrases":["new email address","updated email address","email address update"],"input_tokens":259,"cached_tokens":0,"output_tokens":30,"latency_ms":874}
+{"run":5,"query":"flood insurance claim for a rental flat","phrases":["flood damage claim","flood insurance claim form","property loss claim"],"input_tokens":264,"cached_tokens":0,"output_tokens":33,"latency_ms":963}
+{"run":5,"query":"income verification","phrases":["proof of income","pay stubs","tax returns"],"input_tokens":258,"cached_tokens":0,"output_tokens":29,"latency_ms":812}
+{"run":5,"query":"passport","phrases":["travel document","passport booklet","passport card"],"input_tokens":257,"cached_tokens":0,"output_tokens":27,"latency_ms":807}
+{"run":5,"query":"payslip","phrases":["salary statement","pay statement","wage statement"],"input_tokens":259,"cached_tokens":0,"output_tokens":28,"latency_ms":927}
+{"run":5,"query":"pension forecast","phrases":["pension projection","retirement benefit estimate","projected pension income"],"input_tokens":259,"cached_tokens":0,"output_tokens":32,"latency_ms":983}
+{"run":5,"query":"post returned after a house move","phrases":["mail forwarding","returned mail","change of address"],"input_tokens":262,"cached_tokens":0,"output_tokens":28,"latency_ms":743}
+{"run":5,"query":"proceeds of the founder share sale","phrases":["sale proceeds","share sale proceeds","founder share sale proceeds"],"input_tokens":263,"cached_tokens":0,"output_tokens":31,"latency_ms":847}
+{"run":5,"query":"recurring purchases of fund units","phrases":["regular fund investments","recurring fund contributions","systematic investment plan"],"input_tokens":262,"cached_tokens":0,"output_tokens":32,"latency_ms":1002}
+{"run":5,"query":"rent collected from tenants","phrases":["rental income","rent receipts","tenant rent payments"],"input_tokens":260,"cached_tokens":0,"output_tokens":29,"latency_ms":1068}
+{"run":5,"query":"source of inherited funds","phrases":["inheritance records","estate distribution","probate records"],"input_tokens":260,"cached_tokens":0,"output_tokens":29,"latency_ms":967}
+{"run":5,"query":"spouse benefit","phrases":["spousal benefit","survivor benefit","spousal allowance"],"input_tokens":259,"cached_tokens":0,"output_tokens":31,"latency_ms":1784}
+{"run":5,"query":"transfer of voting rights","phrases":["assignment of voting rights","proxy rights","voting rights agreement"],"input_tokens":260,"cached_tokens":0,"output_tokens":31,"latency_ms":844}
+{"run":5,"query":"utility bill","phrases":["electricity bill","gas bill","water bill"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":817}
+{"run":5,"query":"when will the grandchildren need money for university?","phrases":["university start date","university tuition schedule","education funding timeline"],"input_tokens":265,"cached_tokens":0,"output_tokens":32,"latency_ms":843}
+{"run":5,"query":"willingness to accept investment losses","phrases":["risk tolerance","capacity for loss","risk appetite"],"input_tokens":263,"cached_tokens":0,"output_tokens":28,"latency_ms":778}
+{"run":6,"query":"ESG","phrases":["environmental, social and governance","responsible investing","sustainable investing"],"input_tokens":258,"cached_tokens":0,"output_tokens":33,"latency_ms":935}
+{"run":6,"query":"NevisWealth","phrases":[],"input_tokens":260,"cached_tokens":0,"output_tokens":18,"latency_ms":813}
+{"run":6,"query":"address proof","phrases":["Utility bill","Bank statement","Lease agreement"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":848}
+{"run":6,"query":"asset allocation","phrases":["investment allocation","portfolio allocation","asset mix"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":910}
+{"run":6,"query":"beneficiary named on a life insurance policy","phrases":["beneficiary designation","policy beneficiary","designation of beneficiary"],"input_tokens":264,"cached_tokens":0,"output_tokens":29,"latency_ms":831}
+{"run":6,"query":"bitcoin wallet balance","phrases":["Bitcoin holdings","Bitcoin account balance","Digital asset balance"],"input_tokens":259,"cached_tokens":0,"output_tokens":29,"latency_ms":983}
+{"run":6,"query":"bond sales to pay living costs","phrases":["bond liquidation","bond proceeds","living expenses"],"input_tokens":262,"cached_tokens":0,"output_tokens":27,"latency_ms":1167}
+{"run":6,"query":"cash cushion for delayed customer payments","phrases":["cash reserve","working capital","liquidity reserve"],"input_tokens":262,"cached_tokens":0,"output_tokens":29,"latency_ms":809}
+{"run":6,"query":"cash payouts versus retained distributions","phrases":["cash distributions","retained distributions","distribution reinvestment"],"input_tokens":261,"cached_tokens":0,"output_tokens":30,"latency_ms":936}
+{"run":6,"query":"chocolate cake","phrases":[],"input_tokens":259,"cached_tokens":0,"output_tokens":18,"latency_ms":702}
+{"run":6,"query":"currency stress","phrases":["foreign exchange stress","currency volatility","FX risk"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":837}
+{"run":6,"query":"design fees still owed by customers","phrases":["unpaid design fees","outstanding design fees","design fee receivable"],"input_tokens":262,"cached_tokens":0,"output_tokens":33,"latency_ms":895}
+{"run":6,"query":"does the tenant pay separately for heating?","phrases":["heating charges","heating included in rent","utilities responsibility"],"input_tokens":264,"cached_tokens":0,"output_tokens":31,"latency_ms":1186}
+{"run":6,"query":"early repayment charge waiver","phrases":["early repayment charge exemption","early repayment charge refund","early repayment charge waiver request"],"input_tokens":260,"cached_tokens":0,"output_tokens":34,"latency_ms":875}
+{"run":6,"query":"email address change","phrases":["email update","change of email address","updated email address"],"input_tokens":259,"cached_tokens":0,"output_tokens":30,"latency_ms":825}
+{"run":6,"query":"flood insurance claim for a rental flat","phrases":["flood damage claim","property insurance claim","rental property claim"],"input_tokens":264,"cached_tokens":0,"output_tokens":32,"latency_ms":800}
+{"run":6,"query":"income verification","phrases":["proof of income","income documentation","income statement"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":1786}
+{"run":6,"query":"passport","phrases":["travel document","identity document","passport booklet"],"input_tokens":257,"cached_tokens":0,"output_tokens":27,"latency_ms":847}
+{"run":6,"query":"payslip","phrases":["pay stub","salary statement","wage slip"],"input_tokens":259,"cached_tokens":0,"output_tokens":28,"latency_ms":785}
+{"run":6,"query":"pension forecast","phrases":["pension projection","retirement income estimate","benefit illustration"],"input_tokens":259,"cached_tokens":0,"output_tokens":31,"latency_ms":1105}
+{"run":6,"query":"post returned after a house move","phrases":["returned mail","undeliverable mail","forwarding address"],"input_tokens":262,"cached_tokens":0,"output_tokens":31,"latency_ms":769}
+{"run":6,"query":"proceeds of the founder share sale","phrases":["share sale proceeds","sale consideration","net sale proceeds"],"input_tokens":263,"cached_tokens":0,"output_tokens":29,"latency_ms":797}
+{"run":6,"query":"recurring purchases of fund units","phrases":["regular fund purchases","unit purchase plan","recurring investment"],"input_tokens":262,"cached_tokens":0,"output_tokens":30,"latency_ms":1099}
+{"run":6,"query":"rent collected from tenants","phrases":["rental income","rent receipts","tenant payments"],"input_tokens":260,"cached_tokens":0,"output_tokens":28,"latency_ms":886}
+{"run":6,"query":"source of inherited funds","phrases":["estate distribution","inheritance proceeds","beneficiary distribution"],"input_tokens":260,"cached_tokens":0,"output_tokens":29,"latency_ms":904}
+{"run":6,"query":"spouse benefit","phrases":["spousal benefits","survivor benefits","spousal benefit election"],"input_tokens":259,"cached_tokens":0,"output_tokens":32,"latency_ms":853}
+{"run":6,"query":"transfer of voting rights","phrases":["assignment of voting rights","proxy rights transfer","voting rights assignment"],"input_tokens":260,"cached_tokens":0,"output_tokens":32,"latency_ms":877}
+{"run":6,"query":"utility bill","phrases":["electric bill","water bill","gas bill"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":898}
+{"run":6,"query":"when will the grandchildren need money for university?","phrases":["university tuition timing","education funding timeline","university start date"],"input_tokens":265,"cached_tokens":0,"output_tokens":32,"latency_ms":1216}
+{"run":6,"query":"willingness to accept investment losses","phrases":["risk tolerance","capacity for loss","risk appetite"],"input_tokens":263,"cached_tokens":0,"output_tokens":28,"latency_ms":934}
+{"run":7,"query":"ESG","phrases":["Environmental, social and governance","Sustainable investing","Responsible investment"],"input_tokens":258,"cached_tokens":0,"output_tokens":31,"latency_ms":891}
+{"run":7,"query":"NevisWealth","phrases":[],"input_tokens":260,"cached_tokens":0,"output_tokens":18,"latency_ms":787}
+{"run":7,"query":"address proof","phrases":["Proof of address","Utility bill","Bank statement"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":1026}
+{"run":7,"query":"asset allocation","phrases":["portfolio allocation","investment allocation","strategic allocation"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":839}
+{"run":7,"query":"beneficiary named on a life insurance policy","phrases":["beneficiary designation","policy beneficiary","life insurance beneficiary"],"input_tokens":264,"cached_tokens":0,"output_tokens":29,"latency_ms":839}
+{"run":7,"query":"bitcoin wallet balance","phrases":["BTC wallet holdings","Bitcoin holdings","cryptocurrency wallet balance"],"input_tokens":259,"cached_tokens":0,"output_tokens":30,"latency_ms":713}
+{"run":7,"query":"bond sales to pay living costs","phrases":["bond liquidation","bond redemption","living expenses withdrawals"],"input_tokens":262,"cached_tokens":0,"output_tokens":28,"latency_ms":783}
+{"run":7,"query":"cash cushion for delayed customer payments","phrases":["cash reserve","working capital","liquidity reserve"],"input_tokens":262,"cached_tokens":0,"output_tokens":29,"latency_ms":854}
+{"run":7,"query":"cash payouts versus retained distributions","phrases":["cash distributions","retained distributions","distribution reinvestment"],"input_tokens":261,"cached_tokens":0,"output_tokens":30,"latency_ms":923}
+{"run":7,"query":"chocolate cake","phrases":[],"input_tokens":259,"cached_tokens":0,"output_tokens":18,"latency_ms":997}
+{"run":7,"query":"currency stress","phrases":["foreign exchange risk","currency exposure","exchange rate volatility"],"input_tokens":258,"cached_tokens":0,"output_tokens":29,"latency_ms":739}
+{"run":7,"query":"design fees still owed by customers","phrases":["unpaid design fees","outstanding design fees","design fee receivable"],"input_tokens":262,"cached_tokens":0,"output_tokens":33,"latency_ms":918}
+{"run":7,"query":"does the tenant pay separately for heating?","phrases":["heating charges","heating included in rent","utility charges"],"input_tokens":264,"cached_tokens":0,"output_tokens":31,"latency_ms":972}
+{"run":7,"query":"early repayment charge waiver","phrases":["early repayment charge exemption","early repayment charge refund","prepayment penalty waiver"],"input_tokens":260,"cached_tokens":0,"output_tokens":33,"latency_ms":745}
+{"run":7,"query":"email address change","phrases":["updated email address","new email address","email address update"],"input_tokens":259,"cached_tokens":0,"output_tokens":30,"latency_ms":855}
+{"run":7,"query":"flood insurance claim for a rental flat","phrases":["flood damage claim","property insurance claim","rental property claim"],"input_tokens":264,"cached_tokens":0,"output_tokens":32,"latency_ms":829}
+{"run":7,"query":"income verification","phrases":["proof of income","income statement","pay stubs"],"input_tokens":258,"cached_tokens":0,"output_tokens":29,"latency_ms":866}
+{"run":7,"query":"passport","phrases":["travel document","identity document","passport number"],"input_tokens":257,"cached_tokens":0,"output_tokens":27,"latency_ms":767}
+{"run":7,"query":"payslip","phrases":["salary slip","pay statement","wage statement"],"input_tokens":259,"cached_tokens":0,"output_tokens":28,"latency_ms":849}
+{"run":7,"query":"pension forecast","phrases":["pension projection","retirement benefit estimate","pension illustration"],"input_tokens":259,"cached_tokens":0,"output_tokens":31,"latency_ms":1257}
+{"run":7,"query":"post returned after a house move","phrases":["returned mail","forwarding address","mail redirection"],"input_tokens":262,"cached_tokens":0,"output_tokens":29,"latency_ms":1006}
+{"run":7,"query":"proceeds of the founder share sale","phrases":["sale proceeds","share sale proceeds","founder share sale proceeds"],"input_tokens":263,"cached_tokens":0,"output_tokens":31,"latency_ms":1196}
+{"run":7,"query":"recurring purchases of fund units","phrases":["regular fund investments","systematic investment plan","periodic unit purchases"],"input_tokens":262,"cached_tokens":0,"output_tokens":32,"latency_ms":1048}
+{"run":7,"query":"rent collected from tenants","phrases":["rental income","rent receipts","tenant payments"],"input_tokens":260,"cached_tokens":0,"output_tokens":28,"latency_ms":808}
+{"run":7,"query":"source of inherited funds","phrases":["Inheritance distribution","Estate distribution","Probate distribution"],"input_tokens":260,"cached_tokens":0,"output_tokens":28,"latency_ms":933}
+{"run":7,"query":"spouse benefit","phrases":["spousal benefit","survivor benefit","dependent spouse benefit"],"input_tokens":259,"cached_tokens":0,"output_tokens":31,"latency_ms":930}
+{"run":7,"query":"transfer of voting rights","phrases":["assignment of voting rights","proxy rights","voting rights delegation"],"input_tokens":260,"cached_tokens":0,"output_tokens":31,"latency_ms":2820}
+{"run":7,"query":"utility bill","phrases":["electricity bill","gas bill","water bill"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":703}
+{"run":7,"query":"when will the grandchildren need money for university?","phrases":["university start date","tuition payment schedule","education funding timeline"],"input_tokens":265,"cached_tokens":0,"output_tokens":32,"latency_ms":852}
+{"run":7,"query":"willingness to accept investment losses","phrases":["risk tolerance","capacity for loss","investment risk appetite"],"input_tokens":263,"cached_tokens":0,"output_tokens":29,"latency_ms":1005}
+{"run":8,"query":"ESG","phrases":["Environmental, social and governance","Sustainable investing","Responsible investing"],"input_tokens":258,"cached_tokens":0,"output_tokens":31,"latency_ms":826}
+{"run":8,"query":"NevisWealth","phrases":[],"input_tokens":260,"cached_tokens":0,"output_tokens":18,"latency_ms":841}
+{"run":8,"query":"address proof","phrases":["utility bill","bank statement","lease agreement"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":768}
+{"run":8,"query":"asset allocation","phrases":["portfolio allocation","investment allocation","target allocation"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":837}
+{"run":8,"query":"beneficiary named on a life insurance policy","phrases":["beneficiary designation","policy beneficiary","life insurance application"],"input_tokens":264,"cached_tokens":0,"output_tokens":29,"latency_ms":1147}
+{"run":8,"query":"bitcoin wallet balance","phrases":["Bitcoin holdings","Cryptocurrency balance","Digital asset balance"],"input_tokens":259,"cached_tokens":0,"output_tokens":29,"latency_ms":985}
+{"run":8,"query":"bond sales to pay living costs","phrases":["bond liquidation","sale proceeds","living expenses"],"input_tokens":262,"cached_tokens":0,"output_tokens":27,"latency_ms":866}
+{"run":8,"query":"cash cushion for delayed customer payments","phrases":["cash reserve","working capital reserve","liquidity reserve"],"input_tokens":262,"cached_tokens":0,"output_tokens":30,"latency_ms":769}
+{"run":8,"query":"cash payouts versus retained distributions","phrases":["cash distributions","distribution reinvestment","retained earnings"],"input_tokens":261,"cached_tokens":0,"output_tokens":30,"latency_ms":787}
+{"run":8,"query":"chocolate cake","phrases":[],"input_tokens":259,"cached_tokens":0,"output_tokens":18,"latency_ms":800}
+{"run":8,"query":"currency stress","phrases":["foreign exchange risk","currency exposure","exchange rate volatility"],"input_tokens":258,"cached_tokens":0,"output_tokens":29,"latency_ms":761}
+{"run":8,"query":"design fees still owed by customers","phrases":["unpaid design fees","outstanding design fees","accounts receivable"],"input_tokens":262,"cached_tokens":0,"output_tokens":32,"latency_ms":660}
+{"run":8,"query":"does the tenant pay separately for heating?","phrases":["separate heating charge","heating included in rent","tenant utility responsibility"],"input_tokens":264,"cached_tokens":0,"output_tokens":33,"latency_ms":757}
+{"run":8,"query":"early repayment charge waiver","phrases":["early repayment fee exemption","early repayment charge refund","prepayment penalty waiver"],"input_tokens":260,"cached_tokens":0,"output_tokens":33,"latency_ms":1035}
+{"run":8,"query":"email address change","phrases":["updated email address","new email address","email address update"],"input_tokens":259,"cached_tokens":0,"output_tokens":30,"latency_ms":794}
+{"run":8,"query":"flood insurance claim for a rental flat","phrases":["flood damage claim","flood insurance claim","rental property flood claim"],"input_tokens":264,"cached_tokens":0,"output_tokens":34,"latency_ms":766}
+{"run":8,"query":"income verification","phrases":["income documentation","proof of income","pay stubs"],"input_tokens":258,"cached_tokens":0,"output_tokens":29,"latency_ms":809}
+{"run":8,"query":"passport","phrases":["travel document","passport number","passport details"],"input_tokens":257,"cached_tokens":0,"output_tokens":27,"latency_ms":795}
+{"run":8,"query":"payslip","phrases":["salary slip","pay statement","wage statement"],"input_tokens":259,"cached_tokens":0,"output_tokens":28,"latency_ms":967}
+{"run":8,"query":"pension forecast","phrases":["pension projection","retirement income projection","pension illustration"],"input_tokens":259,"cached_tokens":0,"output_tokens":31,"latency_ms":894}
+{"run":8,"query":"post returned after a house move","phrases":["returned mail","mail forwarding","undeliverable post"],"input_tokens":262,"cached_tokens":0,"output_tokens":30,"latency_ms":1114}
+{"run":8,"query":"proceeds of the founder share sale","phrases":["founder share sale proceeds","share sale proceeds","sale consideration"],"input_tokens":263,"cached_tokens":0,"output_tokens":31,"latency_ms":783}
+{"run":8,"query":"recurring purchases of fund units","phrases":["regular fund purchases","recurring fund investments","systematic investment plan"],"input_tokens":262,"cached_tokens":0,"output_tokens":32,"latency_ms":1000}
+{"run":8,"query":"rent collected from tenants","phrases":["rental income","rent receipts","tenant payments"],"input_tokens":260,"cached_tokens":0,"output_tokens":28,"latency_ms":859}
+{"run":8,"query":"source of inherited funds","phrases":["inheritance distribution","estate distribution","probate distribution"],"input_tokens":260,"cached_tokens":0,"output_tokens":29,"latency_ms":864}
+{"run":8,"query":"spouse benefit","phrases":["spousal benefit","survivor benefit","dependent spouse benefit"],"input_tokens":259,"cached_tokens":0,"output_tokens":31,"latency_ms":765}
+{"run":8,"query":"transfer of voting rights","phrases":["assignment of voting rights","proxy rights","voting rights assignment"],"input_tokens":260,"cached_tokens":0,"output_tokens":31,"latency_ms":967}
+{"run":8,"query":"utility bill","phrases":["electric bill","water bill","gas bill"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":916}
+{"run":8,"query":"when will the grandchildren need money for university?","phrases":["university tuition timing","education funding schedule","university start date"],"input_tokens":265,"cached_tokens":0,"output_tokens":32,"latency_ms":829}
+{"run":8,"query":"willingness to accept investment losses","phrases":["risk tolerance","risk appetite","loss tolerance"],"input_tokens":263,"cached_tokens":0,"output_tokens":27,"latency_ms":970}
+{"run":9,"query":"ESG","phrases":["Environmental, social and governance","ESG criteria","ESG investing"],"input_tokens":258,"cached_tokens":0,"output_tokens":32,"latency_ms":1173}
+{"run":9,"query":"NevisWealth","phrases":[],"input_tokens":260,"cached_tokens":0,"output_tokens":18,"latency_ms":743}
+{"run":9,"query":"address proof","phrases":["Utility bill","Bank statement","Lease agreement"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":811}
+{"run":9,"query":"asset allocation","phrases":["portfolio allocation","investment allocation","asset mix"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":871}
+{"run":9,"query":"beneficiary named on a life insurance policy","phrases":["beneficiary designation","insurance beneficiary","beneficiary form"],"input_tokens":264,"cached_tokens":0,"output_tokens":29,"latency_ms":717}
+{"run":9,"query":"bitcoin wallet balance","phrases":["Bitcoin holdings","Cryptocurrency balance","Digital asset balance"],"input_tokens":259,"cached_tokens":0,"output_tokens":29,"latency_ms":897}
+{"run":9,"query":"bond sales to pay living costs","phrases":["bond liquidation","fixed income sale","living expense withdrawals"],"input_tokens":262,"cached_tokens":0,"output_tokens":29,"latency_ms":919}
+{"run":9,"query":"cash cushion for delayed customer payments","phrases":["cash reserve","working capital reserve","liquidity buffer"],"input_tokens":262,"cached_tokens":0,"output_tokens":30,"latency_ms":887}
+{"run":9,"query":"cash payouts versus retained distributions","phrases":["cash distributions","retained distributions","distribution reinvestment"],"input_tokens":261,"cached_tokens":0,"output_tokens":30,"latency_ms":694}
+{"run":9,"query":"chocolate cake","phrases":[],"input_tokens":259,"cached_tokens":0,"output_tokens":18,"latency_ms":2782}
+{"run":9,"query":"currency stress","phrases":["foreign exchange volatility","currency fluctuations","exchange rate risk"],"input_tokens":258,"cached_tokens":0,"output_tokens":29,"latency_ms":877}
+{"run":9,"query":"design fees still owed by customers","phrases":["unpaid design fees","outstanding design fees","design fee receivables"],"input_tokens":262,"cached_tokens":0,"output_tokens":34,"latency_ms":1013}
+{"run":9,"query":"does the tenant pay separately for heating?","phrases":["separate heating charge","heating included in rent","heating utility responsibility"],"input_tokens":264,"cached_tokens":0,"output_tokens":34,"latency_ms":809}
+{"run":9,"query":"early repayment charge waiver","phrases":["early repayment fee waiver","prepayment charge waiver","early repayment charge exemption"],"input_tokens":260,"cached_tokens":0,"output_tokens":33,"latency_ms":825}
+{"run":9,"query":"email address change","phrases":["email update","change of email address","updated email address"],"input_tokens":259,"cached_tokens":0,"output_tokens":30,"latency_ms":857}
+{"run":9,"query":"flood insurance claim for a rental flat","phrases":["flood damage claim","flood insurance claim","rental property claim"],"input_tokens":264,"cached_tokens":0,"output_tokens":33,"latency_ms":739}
+{"run":9,"query":"income verification","phrases":["proof of income","income documentation","earnings statement"],"input_tokens":258,"cached_tokens":0,"output_tokens":29,"latency_ms":1020}
+{"run":9,"query":"passport","phrases":["travel document","passport number","passport copy"],"input_tokens":257,"cached_tokens":0,"output_tokens":27,"latency_ms":745}
+{"run":9,"query":"payslip","phrases":["pay stub","salary statement","wage slip"],"input_tokens":259,"cached_tokens":0,"output_tokens":28,"latency_ms":748}
+{"run":9,"query":"pension forecast","phrases":["pension projection","retirement income projection","pension illustration"],"input_tokens":259,"cached_tokens":0,"output_tokens":31,"latency_ms":1039}
+{"run":9,"query":"post returned after a house move","phrases":["returned mail","forwarding address","undeliverable mail"],"input_tokens":262,"cached_tokens":0,"output_tokens":31,"latency_ms":742}
+{"run":9,"query":"proceeds of the founder share sale","phrases":["sale proceeds","share sale proceeds","founder share sale proceeds"],"input_tokens":263,"cached_tokens":0,"output_tokens":31,"latency_ms":898}
+{"run":9,"query":"recurring purchases of fund units","phrases":["regular fund purchases","recurring investments","systematic investment plan"],"input_tokens":262,"cached_tokens":0,"output_tokens":31,"latency_ms":881}
+{"run":9,"query":"rent collected from tenants","phrases":["rental income","rent receipts","tenant rent payments"],"input_tokens":260,"cached_tokens":0,"output_tokens":29,"latency_ms":780}
+{"run":9,"query":"source of inherited funds","phrases":["inheritance","estate distribution","probate records"],"input_tokens":260,"cached_tokens":0,"output_tokens":28,"latency_ms":808}
+{"run":9,"query":"spouse benefit","phrases":["spousal benefit","survivor benefit","dependent spouse benefit"],"input_tokens":259,"cached_tokens":0,"output_tokens":31,"latency_ms":1008}
+{"run":9,"query":"transfer of voting rights","phrases":["assignment of voting rights","voting rights proxy","transfer of voting power"],"input_tokens":260,"cached_tokens":0,"output_tokens":33,"latency_ms":817}
+{"run":9,"query":"utility bill","phrases":["electricity bill","gas bill","water bill"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":725}
+{"run":9,"query":"when will the grandchildren need money for university?","phrases":["university tuition timing","education funding timeline","college enrollment dates"],"input_tokens":265,"cached_tokens":0,"output_tokens":31,"latency_ms":1130}
+{"run":9,"query":"willingness to accept investment losses","phrases":["risk tolerance","risk appetite","loss tolerance"],"input_tokens":263,"cached_tokens":0,"output_tokens":27,"latency_ms":829}
+{"run":10,"query":"ESG","phrases":["Environmental, social and governance","ESG investing","Sustainable investing"],"input_tokens":258,"cached_tokens":0,"output_tokens":32,"latency_ms":1008}
+{"run":10,"query":"NevisWealth","phrases":[],"input_tokens":260,"cached_tokens":0,"output_tokens":18,"latency_ms":818}
+{"run":10,"query":"address proof","phrases":["utility bill","bank statement","rental agreement"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":728}
+{"run":10,"query":"asset allocation","phrases":["investment allocation","portfolio allocation","asset mix"],"input_tokens":258,"cached_tokens":0,"output_tokens":27,"latency_ms":864}
+{"run":10,"query":"beneficiary named on a life insurance policy","phrases":["beneficiary designation","policy beneficiary","beneficiary form"],"input_tokens":264,"cached_tokens":0,"output_tokens":29,"latency_ms":859}
+{"run":10,"query":"bitcoin wallet balance","phrases":["BTC wallet holdings","Bitcoin account balance","Digital asset balance"],"input_tokens":259,"cached_tokens":0,"output_tokens":30,"latency_ms":930}
+{"run":10,"query":"bond sales to pay living costs","phrases":["bond liquidation","bond proceeds","living expenses"],"input_tokens":262,"cached_tokens":0,"output_tokens":27,"latency_ms":793}
+{"run":10,"query":"cash cushion for delayed customer payments","phrases":["cash reserve","working capital","liquidity reserve"],"input_tokens":262,"cached_tokens":0,"output_tokens":29,"latency_ms":1146}
+{"run":10,"query":"cash payouts versus retained distributions","phrases":["cash distributions","retained earnings distributions","distribution reinvestment"],"input_tokens":261,"cached_tokens":0,"output_tokens":31,"latency_ms":853}
+{"run":10,"query":"chocolate cake","phrases":[],"input_tokens":259,"cached_tokens":0,"output_tokens":18,"latency_ms":963}
+{"run":10,"query":"currency stress","phrases":["foreign exchange risk","currency volatility","exchange rate risk"],"input_tokens":258,"cached_tokens":0,"output_tokens":29,"latency_ms":781}
+{"run":10,"query":"design fees still owed by customers","phrases":["unpaid design fees","outstanding design fees","accounts receivable"],"input_tokens":262,"cached_tokens":0,"output_tokens":32,"latency_ms":761}
+{"run":10,"query":"does the tenant pay separately for heating?","phrases":["heating charges","heating included in rent","utility charges"],"input_tokens":264,"cached_tokens":0,"output_tokens":31,"latency_ms":3407}
+{"run":10,"query":"early repayment charge waiver","phrases":["early repayment charge exemption","early repayment charge refund","repayment charge waiver"],"input_tokens":260,"cached_tokens":0,"output_tokens":33,"latency_ms":867}
+{"run":10,"query":"email address change","phrases":["email update","new email address","change of email address"],"input_tokens":259,"cached_tokens":0,"output_tokens":30,"latency_ms":908}
+{"run":10,"query":"flood insurance claim for a rental flat","phrases":["flood damage claim","property insurance claim","rental property claim"],"input_tokens":264,"cached_tokens":0,"output_tokens":32,"latency_ms":811}
+{"run":10,"query":"income verification","phrases":["proof of income","income documentation","income statement"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":1018}
+{"run":10,"query":"passport","phrases":["travel document","identity document","passport details"],"input_tokens":257,"cached_tokens":0,"output_tokens":27,"latency_ms":934}
+{"run":10,"query":"payslip","phrases":["pay stub","salary statement","wage slip"],"input_tokens":259,"cached_tokens":0,"output_tokens":28,"latency_ms":915}
+{"run":10,"query":"pension forecast","phrases":["pension projection","retirement income projection","benefit estimate"],"input_tokens":259,"cached_tokens":0,"output_tokens":31,"latency_ms":2723}
+{"run":10,"query":"post returned after a house move","phrases":["returned post","redirected mail","mail forwarding"],"input_tokens":262,"cached_tokens":0,"output_tokens":28,"latency_ms":855}
+{"run":10,"query":"proceeds of the founder share sale","phrases":["sale proceeds","share sale proceeds","founder share sale proceeds"],"input_tokens":263,"cached_tokens":0,"output_tokens":31,"latency_ms":875}
+{"run":10,"query":"recurring purchases of fund units","phrases":["scheduled fund purchases","automatic investment plan","regular investment contributions"],"input_tokens":262,"cached_tokens":0,"output_tokens":30,"latency_ms":1134}
+{"run":10,"query":"rent collected from tenants","phrases":["rental income","rent receipts","tenant payments"],"input_tokens":260,"cached_tokens":0,"output_tokens":28,"latency_ms":946}
+{"run":10,"query":"source of inherited funds","phrases":["inheritance distribution","estate distribution","probate distribution"],"input_tokens":260,"cached_tokens":0,"output_tokens":29,"latency_ms":812}
+{"run":10,"query":"spouse benefit","phrases":["spousal benefit","survivor benefit","spouse's benefit"],"input_tokens":259,"cached_tokens":0,"output_tokens":32,"latency_ms":1292}
+{"run":10,"query":"transfer of voting rights","phrases":["voting rights assignment","proxy agreement","voting rights transfer"],"input_tokens":260,"cached_tokens":0,"output_tokens":31,"latency_ms":975}
+{"run":10,"query":"utility bill","phrases":["electricity bill","gas bill","water bill"],"input_tokens":258,"cached_tokens":0,"output_tokens":28,"latency_ms":858}
+{"run":10,"query":"when will the grandchildren need money for university?","phrases":["university tuition timing","university enrollment date","education funding timeline"],"input_tokens":265,"cached_tokens":0,"output_tokens":32,"latency_ms":912}
+{"run":10,"query":"willingness to accept investment losses","phrases":["risk tolerance","capacity for loss","risk appetite"],"input_tokens":263,"cached_tokens":0,"output_tokens":28,"latency_ms":840}

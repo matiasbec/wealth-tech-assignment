@@ -39,6 +39,17 @@ def test_expansions_share_weight_and_preserve_original_snippet() -> None:
     ) == [match(1), match(2)]
 
 
+def test_semantic_weight_applies_to_original_and_expanded_rankings() -> None:
+    original = ([match(1)], [match(2)])
+    expanded = [([match(3)], [match(4)])]
+    assert fuse_rankings(*original, expansions=expanded, semantic_weight=2) == [
+        match(2),
+        match(4),
+        match(1),
+        match(3),
+    ]
+
+
 def test_rrf_uses_one_based_ranks_and_limits_after_fusion() -> None:
     lexical = [match(i) for i in range(1, 13)]
     # Rank 1 + rank 12 wins. Rank 2 + rank 4 beats rank 1 with k=1.

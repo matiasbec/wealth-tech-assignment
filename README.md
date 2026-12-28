@@ -136,6 +136,51 @@ RRF constant (1) when possible, then use grid order. Grades 1 and 2 both
 count for recall and reciprocal rank. Only the original baseline and the
 selected configuration run on validation queries.
 
+### Replay query expansion offline
+
+Run the [RRF experiment](docs/search-evaluation.md#tuning-reciprocal-rank-fusion-for-expanded-queries)
+with the recorded Luna phrases. It uses the isolated test database and
+requires no provider key. It makes no model API requests.
+
+```sh
+docker compose run --rm --build --entrypoint python evaluate -m scripts.evaluate_expansion
+docker compose --profile test stop test-db
+```
+
+The command prints the local control, expanded baseline, selected candidate
+and validation decision. It writes aggregate scores to
+`evaluation/expansion_results.csv` and per-query rankings to
+`evaluation/expansion_queries.csv`. These reports are separate from the
+local retrieval sweep. The experiment leaves API settings unchanged.
+
+### Replay ten Luna rounds
+
+Use the [recorded sample](scripts/data/luna_samples.jsonl) to reproduce
+the [robustness results](docs/search-evaluation.md#robustness-across-ten-luna-runs)
+without an API key or new provider calls.
+
+```sh
+docker compose run --rm --build --entrypoint python evaluate -m scripts.evaluate_expansion --samples scripts/data/luna_samples.jsonl
+docker compose --profile test stop test-db
+```
+
+The evaluator writes `robustness_results.csv` (means and sample standard
+deviations), `robustness_rounds.csv`, `robustness_queries.csv` and
+`robustness_usage.json` under `evaluation/`.
+
+**Optional paid capture.** Only run the next command to collect a new
+sample. With the API image built and the default Luna model and key
+configured, it sends each of the 30 synthetic queries ten times. It refuses
+to overwrite an existing `evaluation/luna_samples.jsonl`. Keep previous
+captures under distinct names.
+
+```sh
+docker compose run --rm --no-deps -v ./scripts:/app/scripts:ro -v ./evaluation:/app/evaluation api python -m scripts.sample_luna --live
+```
+
+To evaluate a fresh capture, replace the replay command's sample path
+with `evaluation/luna_samples.jsonl`. Each replay replaces the four reports.
+
 ## Create a client
 
 Send a JSON body to [POST /clients](http://localhost:8001/docs) using Swagger UI.
@@ -269,7 +314,7 @@ documents, inspect the `Search-Expansion` response header.
 
 The test suite uses simulated provider responses. See the
 [prompt comparison and validation results](docs/search-evaluation.md#optional-query-expansion-with-gpt-6-luna).
-The evaluation command measures local retrieval only.
+The [offline replay](#replay-query-expansion-offline) uses fixed model outputs.
 
 ### When semantic search is unavailable
 

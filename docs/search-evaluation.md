@@ -93,3 +93,113 @@ small drop in reciprocal rank. The sample contains only eight positive
 validation queries. Model outputs can vary, and the small differences between
 prompts may change on another run. Expansion remains opt-in. The standard
 evaluation command reproduces the local baseline only.
+
+## Tuning reciprocal rank fusion for expanded queries
+
+**Decision.** Keep the existing weights. The best calibration settings
+moved the first residential bill for `address proof` from fifth to third,
+but reduced validation nDCG@5 and recall@5. On the eight positive validation
+queries, nDCG@5 improved for one, tied for two and fell for five.
+
+| Split | Expanded search | nDCG@5 | Recall@5 | MRR@10 | False positives |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Calibration | Current API | 0.684 | 0.631 | 0.888 | 2/4 |
+| Calibration | Candidate | 0.763 | 0.712 | 0.927 | 2/4 |
+| Validation | Current API | 0.784 | 0.771 | 0.900 | 2/2 |
+| Validation | Candidate | 0.668 | 0.635 | 0.833 | 2/2 |
+
+For `recurring purchases of fund units`, *Regular purchase confirmations*
+fell from first to second and *Family account distribution schedule* took its
+place. For `cash cushion for delayed customer payments`, the candidate
+lost every relevant result in the top five. Giving more weight to generated
+phrases can suppress the specific intent in the original query.
+
+### Method
+
+The [offline evaluator](../scripts/evaluate_expansion.py) replays one
+[recorded Luna response](../scripts/data/luna_expansions.json) per query
+from the selected prompt above. It preserves phrase order, including empty
+responses. It retrieves the keyword and semantic rankings once per phrase
+using the same code as the API. The 90 documents, judgments, BGE settings,
+candidate limits and tie-breaking IDs stay fixed. This isolates fusion
+from model variability. The replay cannot measure that variability.
+
+Each ranked list contributes `query_weight * path_weight / (k + rank)`.
+The original query and keyword path each have weight 1. The first N distinct
+alternatives share the expansion weight equally. For an empty response,
+the evaluator uses the original local search settings.
+
+| Parameter | Values tested | Current API | Candidate |
+| --- | --- | ---: | ---: |
+| RRF k | 0, 1, 2, 3, 5, 10, 60 | 1 | 3 |
+| Total expansion weight | 0.25, 0.5, 1, 2, 4 | 1 | 4 |
+| Semantic path weight | 0.25, 0.5, 1, 2, 4 | 1 | 1 |
+| Maximum alternatives | 1, 2, 3 | 3 | 3 |
+
+Of the 525 expanded configurations, 362 retrieved at least one target
+bill in the top ten. All returned hits for the same two negative calibration
+queries. With positive weights, reordering a nonempty candidate set cannot
+make it empty. Addressing false positives would require changing which
+documents qualify or when the search returns no results.
+
+Selection required a target bill and no increase in calibration false
+positives relative to the expanded baseline. We maximized nDCG@5, breaking
+ties by recall@5, MRR@10, preference for the baseline, fewer alternatives
+and finally grid order. Only the local control, expanded baseline and
+selected candidate ran on validation. Adoption required higher validation
+nDCG@5 without lower recall@5 or more false positives.
+
+The small synthetic validation set was also used in earlier evaluations.
+A fresh set of adviser queries would give a stronger estimate of performance
+before changing the ranking policy.
+
+## Robustness across ten Luna runs
+
+**Keep the current RRF weights and leave expansion opt-in.** With expansion,
+validation recall@5 rose from 0.667 to 0.750. Local search had higher
+nDCG@5 in eight of ten rounds. The single capture above slightly overstated
+the quality of the first five expanded results.
+
+Each round used the same 30 synthetic queries in shuffled order. We replayed
+the [300 recorded responses](../scripts/data/luna_samples.jsonl) offline
+against the same 90 documents. All 525 configurations saw the same ten
+samples per calibration query. We applied the previous selection rule to
+the round means, requiring a target bill in every round. We then compared
+the winner with the local control, the current API and the earlier candidate
+on validation. No other weights were tested on validation.
+
+The table shows mean ± sample standard deviation across ten rounds. All
+expanded policies give equal weight to the keyword and semantic paths.
+
+| Validation policy | k | Expansion weight | Max phrases | nDCG@5 | Recall@5 | MRR@10 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Local | 1 | 0 | 0 | 0.771 ± 0.000 | 0.667 ± 0.000 | 0.917 ± 0.000 |
+| Current API with Luna | 1 | 1 | 3 | 0.756 ± 0.013 | 0.750 ± 0.025 | 0.875 ± 0.032 |
+| Single-run candidate | 3 | 4 | 3 | 0.640 ± 0.028 | 0.627 ± 0.018 | 0.795 ± 0.053 |
+| Ten-run candidate | 2 | 2 | 2 | 0.652 ± 0.030 | 0.679 ± 0.025 | 0.771 ± 0.056 |
+
+The ten-run candidate increased calibration nDCG@5 from 0.720 to 0.741,
+but the current API beat both candidates on validation nDCG@5 in every
+round. Both negative validation queries still returned results under all
+four policies. The eight positive and two negative validation queries were
+reused. These deviations measure sensitivity to Luna's wording on fixed
+queries and cannot establish how well the policy generalizes to new clients.
+
+For the calibration query `address proof`, Luna suggested `utility bill`
+in all ten rounds. With the current weights, *September water statement*
+ranked fourth four times and fifth six times. Postal instructions still
+ranked first. Local search missed all target bills in the top ten.
+
+### Live capture
+
+We used the API's GPT-6 Luna agent with three concurrent requests, no
+retries and a six-second request timeout. Median latency was 878 ms and
+p95 was 1,898 ms (nearest rank). Timings cover the agent call, excluding
+queue time, local embeddings and database work. The provider reported
+78,130 input tokens, zero cached tokens and 8,693 output tokens.
+
+All 300 calls succeeded. The 20 empty lists came from `chocolate cake`
+and `NevisWealth` in every round. The evaluator keeps these cases in the
+denominator and uses the local ranking for empty responses and errors.
+
+[Reproduce the ten-round evaluation](../README.md#replay-ten-luna-rounds)

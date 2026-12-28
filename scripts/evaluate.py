@@ -13,7 +13,7 @@ from statistics import fmean
 from uuid import NAMESPACE_URL, UUID, uuid5
 
 from pydantic import BaseModel, TypeAdapter
-from sqlalchemy import Connection, create_engine, make_url
+from sqlalchemy import URL, Connection, create_engine, make_url
 from sqlalchemy.orm import sessionmaker
 
 from scripts.seed import DATA, load_profiles
@@ -232,7 +232,7 @@ def write_csv(filename: str, rows: list[Row]) -> None:
         writer.writerows(rows)
 
 
-def main() -> None:
+def prepare_evaluation() -> tuple[URL, dict[str, list[Case]], BgeEncoder, Corpus]:
     url = make_url(os.environ["TEST_DATABASE_URL"])
     if url.host != "test-db" or url.database != "wealth_test":
         raise ValueError("Evaluation requires the isolated Compose test database")
@@ -251,6 +251,11 @@ def main() -> None:
     ):
         raise ValueError("Document titles must be unique and cover every label")
 
+    return url, cases, encoder, corpus
+
+
+def main() -> None:
+    url, cases, encoder, corpus = prepare_evaluation()
     details: list[Row] = []
     with create_engine(url).connect() as db:
         calibration = run_split(

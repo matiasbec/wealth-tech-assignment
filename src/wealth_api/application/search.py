@@ -39,25 +39,57 @@ def fuse_rankings(
     *,
     k: int = RRF_K,
     expansions: list[RankingPair] | None = None,
+    expansion_weight: float = 1.0,
+    semantic_weight: float = 1.0,
 ) -> list[DocumentMatch]:
     scores: dict[UUID, float] = defaultdict(float)
     matches: dict[UUID, DocumentMatch] = {}
 
     def add(pair: RankingPair, weight: float) -> None:
-        for ranking in pair:
+        for ranking, path_weight in zip(pair, (1.0, semantic_weight), strict=True):
             for rank, match in enumerate(ranking, start=1):
-                scores[match.id] += weight / (k + rank)
+                scores[match.id] += weight * path_weight / (k + rank)
                 # Keep the original excerpt, preferring keyword hits within each pair.
                 matches.setdefault(match.id, match)
 
     add((lexical, semantic), 1.0)
-    # All alternatives share the same total weight as the original query.
+    # Adding a phrase redistributes the expansion weight across all alternatives.
     if expansions:
         for pair in expansions:
-            add(pair, 1 / len(expansions))
+            add(pair, expansion_weight / len(expansions))
 
     ordered = sorted(matches, key=lambda uid: (-scores[uid], uid))
     return [matches[uid] for uid in ordered[:RESULT_LIMIT]]
+
+
+def retrieve(
+    engine: DocumentSearchEngine,
+    text: str,
+    vector: list[float],
+    *,
+    client_id: UUID | None = None,
+) -> RankingPair:
+    lexical = engine.search_lexical(text, limit=RANKING_CANDIDATES, client_id=client_id)
+    semantic = engine.search_semantic(
+        vector,
+        client_id=client_id,
+        candidate_chunks=VECTOR_CANDIDATE_CHUNKS,
+        pooling=SEMANTIC_POOLING,
+        threshold=SEMANTIC_THRESHOLD,
+        limit=RANKING_CANDIDATES,
+    )
+    return lexical, semantic
+
+
+def distinct_phrases(query: str, phrases: list[str]) -> list[str]:
+    seen = {" ".join(query.split()).casefold()}
+    result = []
+    for phrase in phrases:
+        phrase = " ".join(phrase.split())
+        if phrase and phrase.casefold() not in seen:
+            seen.add(phrase.casefold())
+            result.append(phrase)
+    return result
 
 
 def search_documents(
@@ -87,12 +119,8 @@ def search_documents(
     status: ExpansionStatus | None = "unavailable" if expand else None
     if expand and expander is not None:
         try:
-            seen = {" ".join(query.split()).casefold()}
-            for phrase in expander.expand(query):
-                phrase = " ".join(phrase.split())
-                if phrase and phrase.casefold() not in seen:
-                    seen.add(phrase.casefold())
-                    alternatives.append((phrase, encoder.encode_query(phrase)))
+            for phrase in distinct_phrases(query, expander.expand(query)):
+                alternatives.append((phrase, encoder.encode_query(phrase)))
             status = "applied" if alternatives else "unchanged"
         except Exception as exc:
             logger.warning(
@@ -101,22 +129,11 @@ def search_documents(
             )
             alternatives.clear()
 
-    def retrieve(text: str, vector: list[float]) -> RankingPair:
-        lexical = engine.search_lexical(
-            text, limit=RANKING_CANDIDATES, client_id=client_id
-        )
-        semantic = engine.search_semantic(
-            vector,
-            client_id=client_id,
-            candidate_chunks=VECTOR_CANDIDATE_CHUNKS,
-            pooling=SEMANTIC_POOLING,
-            threshold=SEMANTIC_THRESHOLD,
-            limit=RANKING_CANDIDATES,
-        )
-        return lexical, semantic
-
-    original = retrieve(query, embedding)
-    expanded = [retrieve(text, vector) for text, vector in alternatives]
+    original = retrieve(engine, query, embedding, client_id=client_id)
+    expanded = [
+        retrieve(engine, text, vector, client_id=client_id)
+        for text, vector in alternatives
+    ]
     return DocumentSearchResult(
         fuse_rankings(*original, expansions=expanded), expansion=status
     )
