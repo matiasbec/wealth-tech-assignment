@@ -155,6 +155,7 @@ async def summarize_document(
 ) -> AsyncIterator[ServerSentEvent]:
     """Send the full document text to the configured LLM and stream a new summary.
 
+    Both modes ask for stated facts only, without calculations or inferences.
     Append the JSON text field of each delta event. Only a done event confirms
     completion. Discard partial output on error or disconnect. Summaries are not stored.
     """

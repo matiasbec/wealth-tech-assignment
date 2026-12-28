@@ -424,9 +424,10 @@ Each request can incur a charge. It sends the full stored text of **one**
 document to the provider with the [summary instructions](src/wealth_api/infrastructure/summary.md).
 The API adds no title, client profile, IDs or other documents. The text itself
 may contain personal information. Use synthetic data for the demo. Summaries
-are neither stored nor indexed. Both modes ask the model to label derived
-figures with "Calculated from" and identify the inputs. The API does not
-verify the arithmetic. Check important details against the original.
+are neither stored nor indexed. Both modes ask for facts stated in the
+document. A reported total may appear in the summary, but the model should
+never compute a new one or infer missing details. This is a prompt instruction.
+The API streams the text without verifying each claim against the source.
 
 ```sh
 curl -N -X POST -H 'Accept: text/event-stream' 'http://localhost:8001/documents/<document-uuid>/summary'
@@ -469,11 +470,11 @@ truncation and reports provider failures through the stream.
 
 ### Evaluate document summaries
 
-Replay [16 synthetic Luna responses](docs/summary-evaluation.md) locally
-with `uv run --locked python -m scripts.evaluate_summaries`. No API key
-or database is needed. The report compares fact coverage, compression,
-stream latency and token usage. It also documents an unlabelled calculation
-and an ambiguous funding claim. Live capture is a separate paid opt-in.
+Run `uv run --locked python -m scripts.evaluate_summaries` to replay the
+original 16 responses and 20 responses from the current prompt without an
+API key or database. The [evaluation](docs/summary-evaluation.md) compares
+fact coverage, unsupported claims, compression, stream latency and token
+usage. Live capture is a separate paid opt-in.
 
 ## Local indexing
 

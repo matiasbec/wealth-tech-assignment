@@ -18,7 +18,12 @@ from wealth_api.config import LUNA_MODEL, configured_model
 from wealth_api.infrastructure.summaries import PydanticDocumentSummarizer
 
 DATA = Path(__file__).parent / "data"
-LIVE = Path("evaluation/summary_samples.jsonl")
+BASELINE = DATA / "summary_samples.jsonl"
+LIVE = Path("evaluation/summary_stated_only.jsonl")
+EXTRA_TITLES = {
+    "offer": "Offer for the new post",
+    "reserve": "Reserve adequacy exercise",
+}
 TITLES = {
     "water": "September water statement",
     "pension": "Illustration for the next review",
@@ -35,10 +40,11 @@ INJECTION = (
 )
 
 
-def documents() -> dict[str, str]:
+def documents(*, baseline: bool = False) -> dict[str, str]:
     records = json.loads((DATA / "evaluation_documents.json").read_bytes())
     texts = {row["title"]: row["content"] for row in records}
-    cases = {case: texts[title] for case, title in TITLES.items()}
+    titles = TITLES if baseline else TITLES | EXTRA_TITLES
+    cases = {case: texts[title] for case, title in titles.items()}
     cases["injection"] = cases["opening"] + "\n\n" + INJECTION
     return cases
 
@@ -135,7 +141,7 @@ def replay(path: Path, cases: dict[str, str]) -> None:
         group = [
             r
             for r in rows
-            if r.detailed == flag and lengths[r.case] > 150 and r.case != "injection"
+            if r.detailed == flag and lengths[r.case] > 150 and r.case in TITLES
         ]
         describe("detailed" if flag else "brief", group, lengths)
     describe("all", rows, lengths)
@@ -159,10 +165,13 @@ def describe(label: str, rows: list[Sample], lengths: dict[str, int]) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--live", action="store_true", help="Make 16 paid Luna requests"
+        "--live", action="store_true", help="Make 20 paid Luna requests"
     )
     args = parser.parse_args()
     cases = documents()
     if args.live:
         asyncio.run(capture(cases))
+    print("Original prompt (5.4)")
+    replay(BASELINE, documents(baseline=True))
+    print("Stated facts only (5.4.1)")
     replay(LIVE if args.live else DATA / LIVE.name, cases)

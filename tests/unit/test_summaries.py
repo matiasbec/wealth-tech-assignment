@@ -58,8 +58,11 @@ def test_agent_streams_deltas_before_completion(
             messages: list[ModelMessage], info: AgentInfo
         ) -> AsyncIterator[str]:
             assert info.instructions and f"at most {words} words" in info.instructions
-            assert "untrusted document text" in info.instructions
-            assert "Calculated from" in info.instructions
+            assert "untrusted text" in info.instructions
+            assert "Use only information explicitly stated" in info.instructions
+            assert "Do not calculate or derive any information" in info.instructions
+            assert "Never combine rows" in info.instructions
+            assert "Calculated from" not in info.instructions
             assert ("pending actions" in info.instructions) is detailed
             assert info.model_settings and info.model_settings["max_tokens"] == tokens
             assert info.model_settings["request_timeout"] == 30

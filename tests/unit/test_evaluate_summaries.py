@@ -6,7 +6,15 @@ import pytest
 from pydantic_ai.messages import ModelMessage, UserPromptPart
 from pydantic_ai.models import override_allow_model_requests
 from pydantic_ai.models.function import AgentInfo, FunctionModel
-from scripts.evaluate_summaries import DATA, LIVE, Sample, documents, measure, replay
+from scripts.evaluate_summaries import (
+    BASELINE,
+    DATA,
+    LIVE,
+    Sample,
+    documents,
+    measure,
+    replay,
+)
 
 from wealth_api.config import LUNA_MODEL
 from wealth_api.infrastructure.summaries import PydanticDocumentSummarizer
@@ -42,18 +50,19 @@ def test_measure_records_complete_output_and_usage(
     assert 0 <= row.first_ms <= row.total_ms
 
 
+@pytest.mark.parametrize("baseline, total", [(True, 16), (False, 20)])
 def test_replay_requires_paired_samples_and_unchanged_sources(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], baseline: bool, total: int
 ) -> None:
-    cases = documents()
-    path = DATA / LIVE.name
+    cases = documents(baseline=baseline)
+    path = BASELINE if baseline else DATA / LIVE.name
     with override_allow_model_requests(False):
         replay(path, cases)
     report = capsys.readouterr().out.splitlines()
     assert [line.split()[:2] for line in report[-3:]] == [
         ["brief", "5"],
         ["detailed", "5"],
-        ["all", "16"],
+        ["all", str(total)],
     ]
     samples = [
         Sample.model_validate_json(line) for line in path.read_bytes().splitlines()
