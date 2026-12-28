@@ -6,7 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
 from wealth_api.application.exceptions import ClientAlreadyExists, ClientNotFound
-from wealth_api.application.ports import IndexedChunk
+from wealth_api.application.ports import DocumentTitle, IndexedChunk
 from wealth_api.domain.models import Client, Document
 from wealth_api.infrastructure.db.tables import (
     CLIENT_IDENTITY_INDEX,
@@ -97,6 +97,18 @@ class SQLAlchemyDocumentRepository:
             ):
                 raise ClientNotFound from exc
             raise
+
+    def titles(self, *, offset: int, limit: int) -> list[DocumentTitle]:
+        statement = (
+            select(DocumentRow.id, DocumentRow.title)
+            .order_by(func.lower(DocumentRow.title), DocumentRow.id)
+            .offset(offset)
+            .limit(limit)
+        )
+        with self.sessions() as session:
+            return [
+                DocumentTitle(id, title) for id, title in session.execute(statement)
+            ]
 
     def get(self, document_id: UUID) -> Document | None:
         with self.sessions() as session:

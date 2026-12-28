@@ -43,6 +43,7 @@ from wealth_api.application.ports import (
     DocumentRepository,
     DocumentSearchEngine,
     DocumentSummarizer,
+    DocumentTitle,
     QueryExpander,
 )
 from wealth_api.application.search import RESULT_LIMIT, search_documents
@@ -118,6 +119,16 @@ def register_document(
         raise HTTPException(500, detail="The document could not be indexed.") from exc
 
 
+@router.get("/documents")
+def list_documents(
+    repository: Annotated[DocumentRepository, Depends(document_repository)],
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 100,
+) -> list[DocumentTitle]:
+    """List document IDs and titles alphabetically, breaking ties by ID."""
+    return repository.titles(offset=offset, limit=limit)
+
+
 @router.get(
     "/documents/{document_id}",
     response_model=DocumentResponse,
@@ -154,6 +165,8 @@ async def summarize_document(
     ] = False,
 ) -> AsyncIterator[ServerSentEvent]:
     """Send the full document text to the configured LLM and stream a new summary.
+
+    [Open the summary viewer](/demo) to read the text as it arrives.
 
     Both modes ask for stated facts only, without calculations or inferences.
     Append the JSON text field of each delta event. Only a done event confirms

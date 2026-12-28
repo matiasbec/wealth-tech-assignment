@@ -12,6 +12,7 @@ Compose starts PostgreSQL 18, runs Alembic to enable pgvector, then starts FastA
 The migration container should exit with code 0. No API key or environment file is required.
 
 - [Swagger UI](http://localhost:8001/docs)
+- [Document summary viewer](http://localhost:8001/demo) shows the source and the streamed response together.
 - [GET /health](http://localhost:8001/health) returns `{"status":"ok"}`. This is a process liveness check.
 - PostgreSQL is accessible only on the Compose network. Its credentials are for local development.
 
@@ -395,6 +396,25 @@ and JSON syntax. Larger documents return **413** before inference. Blank fields
 return **422**. An inference failure returns **500** with
 `{"detail":"The document could not be indexed."}` and leaves no partial document.
 
+## Try the summary viewer
+
+Open [the viewer](http://localhost:8001/demo) from Swagger or directly.
+With the [full demo data](#optional-demo-data), choose **Account opening
+file review**, then select **Generate summary**. Try **Detailed summary**
+to compare coverage. The switch is disabled for documents up to 150 words.
+
+The viewer fills its selector from `GET /documents?offset=0&limit=100`.
+The endpoint returns only IDs and titles, ordered by case-insensitive title
+then ID. Offset starts at zero and limit accepts 1–100 (default 100).
+Selecting a document loads its original text via `GET /documents/{id}`.
+Browsing needs no model key. Only generating a summary sends the selected
+text to the configured provider and can incur a charge.
+
+The browser shows time from request to first non-blank text and to the
+final `done` event, including network time. Only a completed summary can
+be copied. Stopping or losing a stream discards the partial text. Stopping
+cannot undo provider usage already incurred.
+
 ## Stream a document summary
 
 `POST /documents/{document_id}/summary` generates a short English summary on
@@ -509,6 +529,10 @@ uv run ruff check .
 uv run mypy
 uv run pytest tests/unit
 ```
+
+To test the viewer's event parser separately, run
+`node --test tests/demo/stream.test.mjs` with Node.js 24.
+Serving the viewer requires no Node.js installation or frontend build.
 
 Run the full suite, including migrations and HTTP tests against an isolated
 PostgreSQL database, with Docker Compose:
