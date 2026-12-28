@@ -1,4 +1,4 @@
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from uuid import UUID
 
 import pytest
@@ -128,6 +128,66 @@ def test_client_filter_precedes_candidate_limits_and_survives_fallback(
     assert [hit["id"] for hit in degraded.json()] == [lexical]
 
 
+def test_expansion_is_opt_in_and_keeps_the_client_filter(
+    api: TestClient, owner: str
+) -> None:
+    expander = Mock()
+    expander.expand.return_value = ["utility bill", "Utility   bill", "ADDRESS PROOF"]
+    with patch.object(app.state, "expander", expander):
+        other = api.post(
+            "/clients",
+            json={
+                "first_name": "Sam",
+                "last_name": "Smith",
+                "email": "sam@example.com",
+            },
+        ).json()["id"]
+        bill = upload(api, owner, "Utility bill for the home")
+        upload(api, other, "Utility bill for another client")
+        params = {"q": "address proof", "type": "document", "client_id": owner}
+        local = api.get("/search", params=params)
+        assert "Search-Expansion" not in local.headers
+        api.get("/search", params={"q": "Jane", "type": "client", "expand": True})
+        invalid = api.get("/search", params={"q": "fund " * 257, "expand": True})
+        assert invalid.status_code == 422
+        expander.expand.assert_not_called()
+        # Force keyword-only matches so the generated phrase must retrieve the bill.
+        with patch.object(
+            app.state.encoder, "encode_query", return_value=[1.0] + [0.0] * 383
+        ) as encode:
+            response = api.get("/search", params={**params, "expand": True})
+        assert [c.args[0] for c in encode.call_args_list] == [
+            "address proof",
+            "utility bill",
+        ]
+        expander.expand.assert_called_once_with("address proof")
+        assert response.headers["Search-Expansion"] == "applied"
+        assert [hit["id"] for hit in response.json()] == [bill]
+
+
+def test_expansion_falls_back_to_original_search(
+    api: TestClient, owner: str, caplog: pytest.LogCaptureFixture
+) -> None:
+    upload(api, owner, "Pension statement.")
+    local = api.get("/search", params={"q": "pension"}).json()
+    assert len(local) == 2
+    empty = Mock()
+    empty.expand.return_value = []
+    failing = Mock()
+    failing.expand.side_effect = TimeoutError("private details")
+    for expander, status in [
+        (None, "unavailable"),
+        (empty, "unchanged"),
+        (failing, "unavailable"),
+    ]:
+        with patch.object(app.state, "expander", expander):
+            response = api.get("/search", params={"q": "pension", "expand": True})
+        assert response.status_code == 200
+        assert response.headers["Search-Expansion"] == status
+        assert response.json() == local
+    assert "private details" not in caplog.text
+
+
 def test_semantic_search_with_real_model_and_baseline_seed(
     api: TestClient, sessions: sessionmaker[Session]
 ) -> None:
@@ -178,6 +238,23 @@ def test_search_with_full_seed(
         assert expected <= {hit["title"] for hit in hits}
         assert len(hits) == len({hit["id"] for hit in hits}) <= 10
     assert api.get("/search", params={"q": "chocolate cake"}).json() == []
+
+    # Replay a real expansion offline. This tests retrieval, not LLM consistency.
+    expander = Mock()
+    expander.expand.return_value = [
+        "utility bill",
+        "bank statement address",
+        "tenancy agreement",
+    ]
+    with patch.object(app.state, "expander", expander):
+        expanded = api.get(
+            "/search",
+            params={"q": "address proof", "type": "document", "expand": True},
+        )
+    assert expanded.headers["Search-Expansion"] == "applied"
+    assert {"June utility statement", "September water statement"} <= {
+        hit["title"] for hit in expanded.json()
+    }
 
 
 def test_lexical_hit_near_end_survives_semantic_cutoff(

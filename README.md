@@ -222,6 +222,55 @@ A valid UUID with no matching documents (including an unknown client) returns
 `type=document` returns **422**. This filter scopes search results only.
 The API does not enforce access permissions.
 
+### LLM-based Query Expansion with Reciprocal Rank Fusion
+
+Document search runs locally by default, even with a configured API key.
+To enable expansion for a request, set `expand=true` with `type=document`
+or `type=all`. The service sends the text of `q` and the
+[query expansion instructions](src/wealth_api/infrastructure/query_expansion.md) to
+the provider. It never adds client IDs, search results or document bodies
+to the prompt. The query itself may contain personal data. Use synthetic
+queries for the demo. Client-only requests always stay local.
+
+Set one provider key in the project root's ignored `.env` file. For OpenAI
+the key alone selects the tested default. To change providers, set
+`LLM_MODEL` as well. Choose a model that supports structured output.
+
+| Provider | LLM_MODEL | Key variable | Verification |
+| --- | --- | --- | --- |
+| OpenAI Responses | `openai:gpt-6-luna` (default) | `OPENAI_API_KEY` | Live request and offline tests |
+| Anthropic | `anthropic:<model-id>` | `ANTHROPIC_API_KEY` | Offline adapter tests |
+| Google | `google:<model-id>` | `GOOGLE_API_KEY` | Offline adapter tests |
+
+For GPT-6 Luna, expansion uses `reasoning_effort=none`. The prompt contains
+no example queries or document names. After changing `.env`, run
+`docker compose up -d --build`. Compare these requests after seeding.
+The second can incur a provider charge.
+
+```sh
+curl -i 'http://localhost:8001/search?q=address%20proof&type=document'
+curl -i 'http://localhost:8001/search?q=address%20proof&type=document&expand=true'
+```
+
+PydanticAI makes at most one model request with a six-second request timeout,
+no retries and a 256-token output cap. The model can propose up to three
+short phrases. Each distinct phrase goes through the same keyword and
+semantic paths with the same optional `client_id`. The original query
+keeps its RRF weight of 1. The alternatives split a second weight of 1
+equally. All rankings merge by document ID before the final top 10.
+
+The response body stays the same. For an explicit expansion request on
+documents, inspect the `Search-Expansion` response header.
+
+- `applied` means at least one alternative was searched. Results may vary.
+- `unchanged` means the model proposed no distinct alternatives.
+- `unavailable` means the original search ran alone, for example after a
+  timeout, invalid model output or missing credentials.
+
+The test suite uses simulated provider responses. See the
+[prompt comparison and validation results](docs/search-evaluation.md#optional-query-expansion-with-gpt-6-luna).
+The evaluation command measures local retrieval only.
+
 ### When semantic search is unavailable
 
 If the query encoder fails during a request, `type=document` and `type=all`
@@ -256,7 +305,7 @@ Two independent searches each return up to 30 distinct documents.
 
 Reciprocal rank fusion adds `1 / (1 + rank)` for each list containing the
 document, starting at rank 1. Ties use the document UUID. A document found
-by both paths appears once with its keyword excerpt. Search runs locally
+by both paths appears once with its keyword excerpt. The default search runs locally
 without a generative model.
 
 The [evaluation](docs/search-evaluation.md) explains the trade-off between

@@ -56,3 +56,40 @@ more adviser queries that distinguish evidence of residence from mailing
 instructions and include more cases where the correct response is empty.
 
 [Reproduce the evaluation](../README.md#evaluate-document-search)
+
+## Optional query expansion with GPT-6 Luna
+
+We compared four prompts without examples on the 20 calibration queries.
+Each run sent only the prompt and the synthetic query to `gpt-6-luna` with
+reasoning effort set to `none`. We replayed the returned phrases through
+`search_documents` on the same 90 documents with stable IDs. Each query
+contributes once to the metrics. We repeated `address proof` three more
+times per prompt to check how often a target bill appeared in the top ten.
+
+| Calibration prompt | nDCG@5 | Recall@5 | MRR@10 | Bill in top 10 |
+| --- | ---: | ---: | ---: | ---: |
+| Local search | 0.644 | 0.596 | 0.810 | Miss |
+| Infer the facts and suggest supporting records | 0.677 | 0.633 | 0.865 | 4/4 |
+| Explain keyword and semantic matching | 0.710 | 0.638 | 0.865 | 1/4 |
+| Prefer short record names | 0.684 | 0.631 | 0.888 | 4/4 |
+| Explain matching and ask for the most common record first | 0.682 | 0.618 | 0.846 | 4/4 |
+
+We prioritized consistent retrieval of a bill for the assignment example,
+then nDCG@5. The [selected prompt](../src/wealth_api/infrastructure/query_expansion.md)
+asks for the name of the record without describing what it proves. The first
+matching bill ranked fifth, fifth, fifth and fourth. Postal instructions still
+ranked first in all four runs. All variants returned results for two of the
+four queries that should have returned nothing.
+
+Only the selected prompt ran on the ten validation queries.
+
+| Validation search | nDCG@5 | Recall@5 | MRR@10 | False positives |
+| --- | ---: | ---: | ---: | ---: |
+| Local search | 0.771 | 0.667 | 0.917 | 2/2 |
+| Local search with Luna | 0.784 | 0.771 | 0.900 | 2/2 |
+
+Expansion found more relevant documents in the first five results, with a
+small drop in reciprocal rank. The sample contains only eight positive
+validation queries. Model outputs can vary, and the small differences between
+prompts may change on another run. Expansion remains opt-in. The standard
+evaluation command reproduces the local baseline only.

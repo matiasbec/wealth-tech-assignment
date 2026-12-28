@@ -9,6 +9,7 @@ from wealth_api.api.dependencies import (
     document_encoder,
     document_repository,
     document_search_engine,
+    query_expander,
 )
 from wealth_api.api.schemas import (
     ClientCreate,
@@ -35,6 +36,7 @@ from wealth_api.application.ports import (
     DocumentEncoder,
     DocumentRepository,
     DocumentSearchEngine,
+    QueryExpander,
 )
 from wealth_api.application.search import RESULT_LIMIT, search_documents
 from wealth_api.domain.models import Client, Document
@@ -129,10 +131,17 @@ def get_document(
         200: {
             "description": "Ranked matches, possibly empty.",
             "headers": {
+                "Search-Expansion": {
+                    "description": "Outcome when document query expansion was requested.",
+                    "schema": {
+                        "type": "string",
+                        "enum": ["applied", "unchanged", "unavailable"],
+                    },
+                },
                 "Search-Degraded": {
                     "description": "Present only when query encoding failed and documents were searched by keyword alone.",
                     "schema": {"type": "string", "enum": ["semantic"]},
-                }
+                },
             },
         }
     },
@@ -142,12 +151,19 @@ def search(
     params: Annotated[SearchQuery, Query()],
     repository: Annotated[ClientRepository, Depends(client_repository)],
     engine: Annotated[DocumentSearchEngine, Depends(document_search_engine)],
+    expander: Annotated[QueryExpander | None, Depends(query_expander)],
     encoder: Annotated[DocumentEncoder, Depends(document_encoder)],
 ) -> list[SearchHit]:
     """Return up to 10 hits per type. Follow a document's URL to read its full text.
 
     With `type=document`, pass `client_id` to search only that client's documents.
     An unknown UUID returns an empty array. Other types reject the filter with 422.
+
+    Set `expand=true` to send the search text to the configured LLM for
+    document search. The client filter applies to each alternative.
+    `Search-Expansion` reports `applied`, `unchanged` (no alternative)
+    or `unavailable` (missing credentials or failure, original search only).
+    Client-only searches skip expansion.
 
     If query encoding fails for `all` or `document`, the API returns **200 OK**
     with `Search-Degraded: semantic`. Only keywords contribute to document
@@ -158,12 +174,19 @@ def search(
     if params.type != "client":
         try:
             result = search_documents(
-                engine, encoder, params.q, client_id=params.client_id
+                engine,
+                encoder,
+                params.q,
+                client_id=params.client_id,
+                expand=params.expand,
+                expander=expander,
             )
         except InvalidSearchQuery as exc:
             raise HTTPException(
                 422, f"Document search requires 1 to {CHUNK_TOKENS} query tokens."
             ) from exc
+        if result.expansion:
+            response.headers["Search-Expansion"] = result.expansion
         if result.semantic_unavailable:
             response.headers["Search-Degraded"] = "semantic"
         hits.extend(

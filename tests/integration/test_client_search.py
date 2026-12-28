@@ -93,6 +93,8 @@ def test_search_openapi(api: TestClient) -> None:
     assert fields["type"]["schema"]["enum"] == ["all", "client", "document"]
     assert fields["type"]["schema"]["default"] == "all"
     assert "client" in fields["type"]["description"]
+    assert fields["expand"]["schema"]["default"] is False
+    assert "Search-Expansion" in spec["responses"]["200"]["headers"]
     assert not fields["client_id"]["required"]
     assert "type=document" in fields["client_id"]["description"]
     assert any(

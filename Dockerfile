@@ -15,6 +15,7 @@ COPY src/ src/
 RUN uv sync --locked --no-dev --no-editable
 
 FROM build AS tests
+ENV PYDANTIC_AI_NO_BANNER=1 PYDANTIC_AI_NO_VERSION_CHECK=1
 RUN uv sync --locked --no-editable
 COPY --from=model /model /app/model
 COPY alembic.ini ./
@@ -25,7 +26,9 @@ CMD ["/app/.venv/bin/pytest", "-q"]
 FROM python:3.14-slim AS runtime
 WORKDIR /app
 ENV PATH="/app/.venv/bin:$PATH" \
-    PYTHONDONTWRITEBYTECODE=1
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYDANTIC_AI_NO_BANNER=1 \
+    PYDANTIC_AI_NO_VERSION_CHECK=1
 COPY --from=model /model /app/model
 COPY --from=build /app/.venv /app/.venv
 COPY alembic.ini ./

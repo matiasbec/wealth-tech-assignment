@@ -7,6 +7,7 @@ from wealth_api.application.ports import (
     DocumentEncoder,
     DocumentRepository,
     DocumentSearchEngine,
+    QueryExpander,
 )
 from wealth_api.infrastructure.db.repositories import (
     SQLAlchemyClientRepository,
@@ -26,6 +27,10 @@ def document_repository() -> DocumentRepository:
 
 def document_encoder(request: Request) -> DocumentEncoder:
     return cast(DocumentEncoder, request.app.state.encoder)
+
+
+def query_expander(request: Request) -> QueryExpander | None:
+    return cast(QueryExpander | None, request.app.state.expander)
 
 
 def document_search_engine() -> DocumentSearchEngine:

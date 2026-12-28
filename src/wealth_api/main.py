@@ -6,7 +6,9 @@ from fastapi import FastAPI
 
 from wealth_api.api.routes import router
 from wealth_api.application.documents import CHUNK_TOKENS, OVERLAP_TOKENS
+from wealth_api.config import configured_model
 from wealth_api.infrastructure.embeddings import BgeEncoder
+from wealth_api.infrastructure.query_expansion import PydanticQueryExpander
 
 
 @asynccontextmanager
@@ -14,6 +16,8 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     app.state.encoder = BgeEncoder(
         Path("model"), chunk_tokens=CHUNK_TOKENS, overlap=OVERLAP_TOKENS
     )
+    model = configured_model()
+    app.state.expander = PydanticQueryExpander(model) if model else None
     yield
 
 

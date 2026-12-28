@@ -74,6 +74,13 @@ class SearchQuery(BaseModel):
         default=None,
         description="Restrict results to one client's documents. Requires type=document.",
     )
+    expand: bool = Field(
+        default=False,
+        description=(
+            "Expand q with the configured LLM into up to three alternative document "
+            "queries. Client-only searches always stay local."
+        ),
+    )
 
     @model_validator(mode="after")
     def validate_client_filter(self) -> Self:
