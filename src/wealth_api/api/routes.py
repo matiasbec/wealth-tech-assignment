@@ -48,10 +48,12 @@ from wealth_api.application.ports import (
 )
 from wealth_api.application.search import RESULT_LIMIT, search_documents
 from wealth_api.application.summaries import stream_summary
+from wealth_api.config import MAX_DOCUMENT_BYTES
 from wealth_api.domain.models import Client, Document
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
+DOCUMENT_TOO_LARGE = f"Content exceeds {MAX_DOCUMENT_BYTES:,} UTF-8 bytes"
 
 
 @router.post(
@@ -90,7 +92,7 @@ def register_client(
     response_model=DocumentResponse,
     responses={
         404: {"description": "Client not found."},
-        413: {"description": "Document content exceeds 1,000,000 UTF-8 bytes."},
+        413: {"description": DOCUMENT_TOO_LARGE},
         500: {"description": "The document could not be indexed."},
     },
 )
@@ -108,11 +110,12 @@ def register_document(
             client_id=client_id,
             title=body.title,
             content=body.content,
+            max_content_bytes=MAX_DOCUMENT_BYTES,
         )
     except ClientNotFound as exc:
         raise HTTPException(404, "Client not found") from exc
     except DocumentTooLarge as exc:
-        raise HTTPException(413, "Content exceeds 1,000,000 UTF-8 bytes") from exc
+        raise HTTPException(413, DOCUMENT_TOO_LARGE) from exc
     except EmptyDocument as exc:
         raise HTTPException(422, "Content must contain searchable text") from exc
     except EmbeddingFailed as exc:

@@ -11,7 +11,6 @@ from wealth_api.application.exceptions import (
 from wealth_api.application.ports import DocumentEncoder, DocumentRepository
 from wealth_api.domain.models import Document
 
-MAX_CONTENT_BYTES = 1_000_000
 CHUNK_TOKENS = 256
 OVERLAP_TOKENS = 32
 logger = logging.getLogger(__name__)
@@ -24,8 +23,9 @@ def create_document(
     client_id: UUID,
     title: str,
     content: str,
+    max_content_bytes: int,
 ) -> Document:
-    if len(content.encode("utf-8")) > MAX_CONTENT_BYTES:
+    if len(content.encode("utf-8")) > max_content_bytes:
         raise DocumentTooLarge
     if not content.strip():
         raise EmptyDocument

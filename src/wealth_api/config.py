@@ -17,6 +17,10 @@ def optional_positive_int(name: str) -> int | None:
     return int(value)
 
 
+# Read once so the upload check and the OpenAPI schema use the same limit.
+MAX_DOCUMENT_BYTES = optional_positive_int("MAX_DOCUMENT_BYTES") or 1_000_000
+
+
 def configured_model() -> str | None:
     model = os.getenv("LLM_MODEL", "").strip() or LUNA_MODEL
     provider, _, name = model.partition(":")

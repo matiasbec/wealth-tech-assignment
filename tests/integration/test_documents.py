@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from wealth_api.api.dependencies import document_encoder
 from wealth_api.application.ports import IndexedChunk
+from wealth_api.config import MAX_DOCUMENT_BYTES
 from wealth_api.infrastructure.db.tables import DocumentChunkRow, DocumentRow
 from wealth_api.main import app
 
@@ -134,14 +135,27 @@ def count_documents(sessions: sessionmaker[Session]) -> tuple[int, int]:
         )
 
 
-@pytest.mark.parametrize("size", [999_999, 1_000_000, 1_000_001])
+def test_upload_limit_in_openapi(api: TestClient) -> None:
+    schema = api.get("/openapi.json").json()
+    models = schema["components"]["schemas"]
+    upload = schema["paths"]["/clients/{client_id}/documents"]["post"]
+    limit = f"{MAX_DOCUMENT_BYTES:,} UTF-8 bytes"
+    assert limit in models["DocumentCreate"]["properties"]["content"]["description"]
+    assert limit in upload["responses"]["413"]["description"]
+    assert (
+        limit not in models["DocumentResponse"]["properties"]["content"]["description"]
+    )
+
+
+@pytest.mark.parametrize("offset", [-1, 0, 1])
 def test_content_limit_after_json_decoding(
     api: TestClient,
     client_id: str,
     stub: StubEncoder,
     sessions: sessionmaker[Session],
-    size: int,
+    offset: int,
 ) -> None:
+    size = MAX_DOCUMENT_BYTES + offset
     before = count_documents(sessions)
     content = "é\n" + "a" * (size - 3)
     data = json.dumps({"title": "A", "content": content}, ensure_ascii=True)
@@ -150,8 +164,11 @@ def test_content_limit_after_json_decoding(
         content=data,
         headers={"Content-Type": "application/json"},
     )
-    if size > 1_000_000:
+    if offset > 0:
         assert response.status_code == 413
+        assert response.json() == {
+            "detail": f"Content exceeds {MAX_DOCUMENT_BYTES:,} UTF-8 bytes"
+        }
         assert stub.calls == 0
         assert count_documents(sessions) == before
     else:

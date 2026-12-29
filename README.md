@@ -51,6 +51,21 @@ curl -u "$BASIC_AUTH_USERNAME" "$BASE_URL/documents"
 curl -u "$BASIC_AUTH_USERNAME" -N -X POST "$BASE_URL/documents/$DOCUMENT_ID/summary"
 ```
 
+### Document upload limit
+
+The hosted demo sets `MAX_DOCUMENT_BYTES=50000` at runtime. The default is
+1,000,000 bytes. To reproduce the demo locally, set the same value in `.env`
+and recreate the API container. Swagger shows the active limit on the upload
+request and its 413 response. The limit only applies to new documents.
+
+The demo runs synchronous indexing on 0.2 CPU and 512 MB. In an isolated
+Docker test with those limits, indexing 1,000,000 bytes of synthetic English
+text (762 passages) took 564 seconds. A concurrent document search waited
+554 seconds for the shared encoder. The smaller demo limit reduces this wait.
+Indexing time depends on the token count. For larger documents, run locally
+with the default limit. A future version could store the upload first and
+index it asynchronously with a status endpoint.
+
 ### Embedding resource limits
 
 Set these runtime variables independently of `APP_ENV`. Leave them unset or
@@ -442,9 +457,12 @@ and adds serialization and network costs. If we controlled the contract,
 we could return only `id` and `created_at` with a `Location: /documents/{id}`
 header and let callers fetch the full text on demand.
 
-The limit is **1,000,000 UTF-8 bytes** of decoded content, excluding the title
-and JSON syntax. Larger documents return **413** before inference. Blank fields
-return **422**. An inference failure returns **500** with
+The [upload limit](#document-upload-limit) is **1,000,000 bytes by default**
+and **50,000 bytes on the hosted demo**. It counts the UTF-8 bytes of the
+decoded `content` string, excluding the title and JSON syntax. The exact
+limit is accepted. Larger documents return **413** before inference or writes.
+The demo returns `{"detail":"Content exceeds 50,000 UTF-8 bytes"}`.
+Blank fields return **422**. An inference failure returns **500** with
 `{"detail":"The document could not be indexed."}` and leaves no partial document.
 
 ## Try the summary viewer

@@ -15,6 +15,7 @@ from wealth_api.application.documents import (
     OVERLAP_TOKENS,
     create_document,
 )
+from wealth_api.config import MAX_DOCUMENT_BYTES
 from wealth_api.infrastructure.db.repositories import (
     SQLAlchemyClientRepository,
     SQLAlchemyDocumentRepository,
@@ -122,6 +123,7 @@ def seed(
                 client_id=client_id,
                 title=document.title,
                 content=document.content,
+                max_content_bytes=MAX_DOCUMENT_BYTES,
             )
             titles.add(document.title)
             new_documents += 1

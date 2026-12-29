@@ -11,6 +11,8 @@ from pydantic import (
     model_validator,
 )
 
+from wealth_api.config import MAX_DOCUMENT_BYTES
+
 # PostgreSQL text fields cannot store the NUL character.
 TextValue = Annotated[str, StringConstraints(pattern=r"^[^\u0000]*$")]
 NonBlankText = Annotated[
@@ -43,11 +45,12 @@ class DocumentCreate(BaseModel):
         AfterValidator(non_blank_title),
     ]
     content: TextValue = Field(
-        description="Plain text, up to 1,000,000 UTF-8 bytes after JSON decoding."
+        description=f"Plain text, up to {MAX_DOCUMENT_BYTES:,} UTF-8 bytes after JSON decoding."
     )
 
 
 class DocumentResponse(DocumentCreate):
+    content: TextValue = Field(description="Original document text.")
     id: UUID
     client_id: UUID
     created_at: datetime

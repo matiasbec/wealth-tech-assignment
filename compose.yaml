@@ -35,6 +35,7 @@ services:
     pull_policy: never
     environment:
       <<: *embedding-environment
+      MAX_DOCUMENT_BYTES: ${MAX_DOCUMENT_BYTES:-}
       DATABASE_URL: *database_url
       APP_ENV: local
       LLM_MODEL: ${LLM_MODEL:-}
@@ -58,6 +59,7 @@ services:
     pull_policy: never
     environment:
       <<: *embedding-environment
+      MAX_DOCUMENT_BYTES: ${MAX_DOCUMENT_BYTES:-}
       DATABASE_URL: *database_url
     depends_on:
       migrate:
