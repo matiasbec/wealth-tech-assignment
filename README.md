@@ -31,8 +31,16 @@ and binds the API to loopback. Any other value prevents startup.
    Use a unique, randomly generated password. The hosted app refuses to start
    if either value is missing or blank. The username cannot contain a colon.
 3. Run the image with its default command behind HTTPS on port 8000.
-   Use a TCP probe because all HTTP routes, including `/health`, require
-   credentials. Open `/docs` or `/demo` and sign in at the browser prompt.
+4. In Northflank, open **Configure > More > Health checks** and add a
+   **Readiness Probe** using TCP on port `8000`. The demo uses a 5-second
+   initial delay, a 10-second interval, a 2-second timeout, a failure
+   threshold of 3 and a success threshold of 1.
+5. Wait for the probe to pass, then sign in at `/docs` or `/demo`.
+   Verify that `/health` returns `{"status":"ok"}` and run a document search.
+
+Uvicorn starts listening after the encoder loads. The TCP probe checks that
+the port accepts connections without needing credentials for the protected
+HTTP routes. It does not check PostgreSQL or the LLM provider.
 
 The shared account grants access to every document and write operation.
 Use fictional data only. For curl, pass the username and enter the password
