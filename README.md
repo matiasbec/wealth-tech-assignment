@@ -43,6 +43,25 @@ curl -u "$BASIC_AUTH_USERNAME" "$BASE_URL/documents"
 curl -u "$BASIC_AUTH_USERNAME" -N -X POST "$BASE_URL/documents/$DOCUMENT_ID/summary"
 ```
 
+### Embedding resource limits
+
+Set these runtime variables independently of `APP_ENV`. Leave them unset or
+blank for the defaults. Invalid values (including zero) prevent encoder startup.
+
+| Variable | Default | Hosted demo (0.2 CPU, 512 MB) |
+| --- | --- | --- |
+| `EMBEDDING_BATCH_SIZE` | 16 passages | 1 |
+| `EMBEDDING_MAX_CONCURRENCY` | Unlimited | 1 |
+| `ONNX_INTRA_OP_THREADS` | Automatic | 1 |
+| `ONNX_INTER_OP_THREADS` | Automatic | 1 |
+
+The API, seed and evaluation scripts use the same settings. Each API process
+shares its encoder between document indexing and search. With one slot, a
+query can wait for a whole document to finish encoding. Use one API process
+on the hosted demo to avoid loading multiple copies of the model. Smaller
+batches reduce peak inference memory. Tokenization still covers the full
+document, so large uploads can exceed the demo's resources.
+
 ## Optional demo data
 
 After the first build, run the seed from a second terminal. Normal
@@ -528,7 +547,7 @@ The first Docker build needs internet access to fetch the
 both SHA-256 checksums. ONNX Runtime loads the model once per API process
 at startup and runs on CPU. Document indexing works offline.
 
-The encoder targets English. It processes up to 16 passages per batch, each
+The encoder targets English. By default it processes up to 16 passages per batch, each
 with up to 256 content tokens and a 32-token overlap to retain context at
 boundaries. Each passage stores its text, a normalized 384-dimensional
 embedding and a generated English `tsvector` with a GIN index. Keeping the

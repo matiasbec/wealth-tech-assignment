@@ -1,3 +1,9 @@
+x-embedding-environment: &embedding-environment
+  EMBEDDING_BATCH_SIZE: ${EMBEDDING_BATCH_SIZE:-}
+  EMBEDDING_MAX_CONCURRENCY: ${EMBEDDING_MAX_CONCURRENCY:-}
+  ONNX_INTRA_OP_THREADS: ${ONNX_INTRA_OP_THREADS:-}
+  ONNX_INTER_OP_THREADS: ${ONNX_INTER_OP_THREADS:-}
+
 services:
   db:
     image: pgvector/pgvector:pg18
@@ -28,6 +34,7 @@ services:
     image: wealth-api:local
     pull_policy: never
     environment:
+      <<: *embedding-environment
       DATABASE_URL: *database_url
       APP_ENV: local
       LLM_MODEL: ${LLM_MODEL:-}
@@ -50,6 +57,7 @@ services:
     image: wealth-api:local
     pull_policy: never
     environment:
+      <<: *embedding-environment
       DATABASE_URL: *database_url
     depends_on:
       migrate:
@@ -77,6 +85,7 @@ services:
     profiles: [test]
     build: .
     environment:
+      <<: *embedding-environment
       TEST_DATABASE_URL: postgresql+psycopg://wealth:test_only@test-db:5432/wealth_test
     volumes:
       - ./scripts:/app/scripts:ro
@@ -92,6 +101,7 @@ services:
       context: .
       target: tests
     environment:
+      <<: *embedding-environment
       TEST_DATABASE_URL: postgresql+psycopg://wealth:test_only@test-db:5432/wealth_test
     volumes:
       - ./scripts:/app/scripts:ro

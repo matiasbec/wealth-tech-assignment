@@ -8,6 +8,15 @@ PROVIDER_KEYS = {
 }
 
 
+def optional_positive_int(name: str) -> int | None:
+    value = os.getenv(name, "").strip()
+    if not value:
+        return None
+    if not value.isdecimal() or int(value) < 1:
+        raise RuntimeError(f"{name} must be a positive integer")
+    return int(value)
+
+
 def configured_model() -> str | None:
     model = os.getenv("LLM_MODEL", "").strip() or LUNA_MODEL
     provider, _, name = model.partition(":")
